@@ -1,0 +1,5 @@
+# check_openapi sau khi ghi quyết định SV A1–A15 (P02, 2026-12-03T14:57:20+07:00)
+yaml package 2.8.2 | openapi 3.0.3 | title: EShop API (subset for HW06) — audited
+operations 11 POST /api/register ; POST /api/login ; GET /api/products ; GET /api/cart ; POST /api/cart ; POST /api/checkout ; GET /api/orders/my-orders ; GET /api/orders/{id} ; PUT /api/orders/{id}/cancel ; GET /api/admin/orders ; PUT /api/admin/orders/{id}/status
+schemas 15 | $ref 61 | unresolved 0 []
+operations without responses 0

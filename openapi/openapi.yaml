@@ -4,7 +4,7 @@
 # Audit từng phần tử: openapi/openapi-audit.md. Human review của SV: CHƯA.
 # Oracle = spec (eshop-sut/api_specification.md) + SRS (eshop-sut/README.md).
 # Chỗ spec/SRS im lặng mang `x-assumption: Ax` (bảng B trong openapi-audit.md);
-# giá trị hiện tại = phương án ĐỀ XUẤT, CHƯA được SV chốt. Không chép bug của
+# giá trị = phương án đề xuất, SV ĐÃ CHẤP NHẬN cả 15 (2026-12-03). Không chép bug của
 # implementation vào đây (vd login KHÔNG được có password/reset_token).
 # =============================================================================
 openapi: 3.0.3
@@ -22,6 +22,11 @@ info:
     audit: openapi/openapi-audit.md
     audited: true
     human_reviewed: false
+  x-oracle-assumptions-status:
+    status: accepted
+    decided_by: "SV 23120229"
+    date: "2026-12-03"
+    note: "Trả lời trong chat A, nguyên văn: 'Chấp nhận cả 15'. Nội dung A1–A15 không đổi."
   x-oracle-assumptions:
     A1: "Input sai/thiếu/JSON hỏng → 400; không tồn tại → 404; không lộ stack trace (slide API tr.22, tr.24)"
     A2: "Body lỗi JSON {error: string}; không kiểm nguyên văn câu thông báo"
