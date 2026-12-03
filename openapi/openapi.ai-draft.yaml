@@ -1,0 +1,425 @@
+# =============================================================================
+# HW06 — OpenAPI 3.0 BẢN NHÁP DO AI SINH (bản AI đầu, lưu nguyên văn, CHƯA AUDIT)
+# -----------------------------------------------------------------------------
+# Tác giả: AI — Claude Code (model Opus 5.5), chat thực hiện B, bước P00,
+#          2026-12-03 ~09:36 +07:00 (Asia/Saigon). AI log: EXEC-P00-001.
+# Nguồn DUY NHẤT dùng làm nội dung:
+#   - eshop-sut/api_specification.md (spec)  -> ghi "spec §x.y"
+#   - eshop-sut/README.md (SRS FR-xx, SEC-xx) -> ghi "SRS FR-xx"
+# KHÔNG dùng backend/server.js. Lưu ý trung thực: khi viết bản này, chat B đã
+# chạy probe contract (evidence/setup/api-contract.md) trước đó; để giữ bản
+# nháp chỉ-từ-spec, mọi điều spec/SRS không nói (mã lỗi, response shape...)
+# KHÔNG được điền theo probe mà để ở `default` + `x-spec-gap`. P01 sẽ audit bản
+# này với probe (VALID/INVALID/INCOMPLETE) và lưu bản sửa thành tệp khác.
+# Phạm vi: 3 API đã chốt (login, cancel, admin status) + endpoint precondition.
+# =============================================================================
+openapi: 3.0.3
+info:
+  title: EShop API (subset for HW06) — AI draft from api_specification.md + SRS
+  version: 0.1.0-ai-draft
+  description: |
+    Bản nháp do AI sinh từ `api_specification.md` và SRS (`README.md` v2.0, 2026-05-14).
+    Chỉ chứa endpoint phục vụ HW06: API 1 `POST /api/login` (FR-02), API 2
+    `PUT /api/orders/{id}/cancel` (FR-10, FR-11), API 3 `PUT /api/admin/orders/{id}/status`
+    (FR-18, FR-10) và các endpoint tạo precondition. Mọi điểm spec không nói rõ
+    được đánh dấu `x-spec-gap`.
+  x-provenance:
+    generated_by: "AI (Claude Code, Opus 5.5) — chat B, HW06 P00"
+    sources: ["eshop-sut/api_specification.md", "eshop-sut/README.md"]
+    audited: false
+servers:
+  - url: http://localhost:3000
+    description: "spec: Base URL"
+tags:
+  - name: auth
+  - name: orders
+  - name: admin
+  - name: precondition
+security: []
+paths:
+  /api/register:
+    post:
+      tags: [auth, precondition]
+      summary: Đăng ký tài khoản (spec §1.1, SRS FR-01)
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example: {name: "Nguyen Van A", email: "test@domain.com", password: "Password123!"}
+      responses:
+        '200':
+          description: "spec §1.1: {\"message\": \"User registered successfully\", \"id\": 1}"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi mã/response khi email sai định dạng, email trùng, mật khẩu yếu (SRS FR-01 yêu cầu từ chối nhưng không nêu HTTP status)."
+        - "SRS FR-01 có trường 'Xác nhận mật khẩu' ở UI; spec body không có trường này — không rõ API có nhận/kiểm tra không."
+  /api/login:
+    post:
+      tags: [auth]
+      summary: "API 1 — Đăng nhập & khóa tài khoản (spec §1.2, SRS FR-02)"
+      description: |
+        SRS FR-02: mỗi lần sai tăng bộ đếm đúng 1; sai từ 3 lần liên tiếp → khóa 30 giây;
+        trả thông báo lỗi phù hợp, không lộ chi tiết nguyên nhân. Thành công trả JWT,
+        client gửi lại qua `Authorization: Bearer <token>`.
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example: {email: "test@domain.com", password: "Password123!"}
+      responses:
+        '200':
+          description: "spec §1.2: trả về chuỗi JWT `token` và thông tin `user`"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi HTTP status cho sai mật khẩu, email không tồn tại, thiếu trường, tài khoản đang bị khóa."
+        - "Spec không ghi các trường của `user` (SRS SEC-01, FR-19 gợi ý không được lộ mật khẩu nhưng không định nghĩa shape)."
+        - "Spec không ghi có trường `message` trong response thành công hay không."
+        - "SRS: khóa 30 s sau >=3 lần sai liên tiếp — không rõ bộ đếm reset khi nào (sau đăng nhập đúng? sau hết khóa?) và lần thứ 3 bị từ chối do sai hay do khóa."
+        - "SRS: email phải dùng type=\"email\" (ràng buộc UI); spec không nói API có validate định dạng email ở login không."
+        - "JWT: spec/SRS không nêu claim (role, exp) hay thời hạn token."
+  /api/products:
+    get:
+      tags: [precondition]
+      summary: Danh sách sản phẩm (spec §3.1) — dùng lấy id/giá cho giỏ hàng
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - name: search
+          in: query
+          required: false
+          description: "spec §3.1: ?search=keyword tìm theo tên"
+          schema: {type: string}
+      responses:
+        '200':
+          description: "Danh sách sản phẩm (spec không ghi shape; field lấy theo body Thêm/Sửa ở spec §3.3 + id)"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+      x-spec-gap:
+        - "Spec không ghi response shape của danh sách sản phẩm."
+  /api/cart:
+    get:
+      tags: [precondition]
+      summary: Lấy giỏ hàng (spec §4.1)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      responses:
+        '200':
+          description: "Giỏ hàng (spec không ghi shape)"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi response shape của giỏ hàng (array hay object)."
+    post:
+      tags: [precondition]
+      summary: Thêm vào giỏ hàng (spec §4.2, SRS FR-07)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItem'
+            example: {id: 1, name: "Sản phẩm A", price: 100000, quantity: 2}
+      responses:
+        '200':
+          description: "Thêm thành công (spec không ghi body response)"
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi response body/status khi thêm giỏ."
+        - "SRS FR-07: thêm cùng sản phẩm tăng số lượng, không tạo dòng mới."
+  /api/checkout:
+    post:
+      tags: [precondition]
+      summary: Đặt hàng — tạo đơn `pending` (spec §4.3, SRS FR-08)
+      description: |
+        SRS FR-08: chỉ user đã đăng nhập; backend phải tự tính lại tổng tiền, không
+        chấp nhận `total_amount` client gửi; sau thanh toán giỏ được xóa.
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+            example: {total_amount: 200000, shipping_address: "123 Le Loi, TP.HCM"}
+      responses:
+        '200':
+          description: "Đặt hàng thành công (spec không ghi body; cần id đơn để làm precondition)"
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi response checkout, kể cả tên trường id đơn mới — collection phải lấy id qua my-orders nếu không có."
+        - "Spec không ghi trạng thái khởi tạo của đơn; SRS FR-10 ngầm định trạng thái đầu là `pending`."
+        - "Spec không ghi hành vi checkout khi giỏ trống."
+  /api/orders/my-orders:
+    get:
+      tags: [precondition, orders]
+      summary: Lịch sử đơn hàng cá nhân (spec §4.4, SRS FR-11)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      responses:
+        '200':
+          description: "Danh sách đơn của chính user (SRS FR-11: chỉ đơn của mình)"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi response shape; SRS FR-11 chỉ nêu thông tin hiển thị (mã đơn, ngày đặt, tổng tiền, trạng thái), không nêu tên trường JSON."
+  /api/orders/{id}:
+    get:
+      tags: [precondition, orders]
+      summary: Chi tiết một đơn hàng (spec §4.5) — dùng đọc lại trạng thái sau cancel/admin status
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: "Chi tiết đơn (spec không ghi shape)"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi mã khi đơn không tồn tại hoặc thuộc user khác (SRS FR-11: user chỉ xem đơn của mình; SEC-02 yêu cầu token)."
+  /api/orders/{id}/cancel:
+    put:
+      tags: [orders]
+      summary: "API 2 — User hủy đơn hàng (spec §4.6, SRS FR-10, FR-11)"
+      description: |
+        spec §4.6: chuyển trạng thái đơn sang `canceled`; chỉ thực hiện khi đơn chưa giao.
+        SRS FR-10: user/admin hủy được khi `pending` hoặc `confirmed`; khi `shipping` user
+        KHÔNG được tự hủy; `delivered`, `canceled` là trạng thái kết thúc; mọi chuyển đổi
+        không hợp lệ phải trả lỗi với thông báo phù hợp. SRS FR-11 + SEC-02: user chỉ thao
+        tác trên đơn của mình, cần JWT hợp lệ.
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: "Hủy thành công, đơn chuyển sang `canceled` (spec không ghi body)"
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không có request body và không ghi response body thành công."
+        - "Spec không ghi mã lỗi cho: chuyển không hợp lệ (shipping/delivered/canceled), đơn của user khác, đơn không tồn tại, thiếu/sai token."
+        - "Spec §4.6 'chưa giao' vs SRS FR-10 (cấm user hủy khi shipping): 'chưa giao' có thể hiểu gồm cả shipping — mâu thuẫn tiềm ẩn, SRS là oracle."
+        - "Không rõ admin có được dùng endpoint này để hủy đơn của người khác không."
+  /api/admin/orders:
+    get:
+      tags: [admin, precondition]
+      summary: Admin lấy danh sách đơn toàn hệ thống (spec §6.2, SRS FR-18)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      responses:
+        '200':
+          description: "Danh sách tất cả đơn (spec không ghi shape)"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec §6 + SRS FR-12/SEC-03: yêu cầu token và role admin — không ghi mã khi user thường gọi."
+  /api/admin/orders/{id}/status:
+    put:
+      tags: [admin]
+      summary: "API 3 — Admin cập nhật trạng thái đơn (spec §6.2, SRS FR-18, FR-10, FR-12)"
+      description: |
+        Body `{"status": "confirmed"}`; trạng thái hợp lệ: pending, confirmed, shipping,
+        delivered, canceled (spec §6.2). SRS FR-10 chuyển hợp lệ: pending→confirmed,
+        confirmed→shipping, shipping→delivered, pending→canceled, confirmed→canceled
+        (user/admin); khi shipping chỉ admin thao tác. delivered/canceled là trạng thái
+        kết thúc. Chuyển không hợp lệ phải trả lỗi. SRS FR-12/SEC-03: cần JWT hợp lệ và
+        role = 'admin' trong token.
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusUpdateRequest'
+            example: {status: "confirmed"}
+      responses:
+        '200':
+          description: "Cập nhật thành công (spec không ghi body)"
+        default:
+          $ref: '#/components/responses/UnspecifiedError'
+      x-spec-gap:
+        - "Spec không ghi response body thành công và mọi mã lỗi (status ngoài tập, thiếu status, chuyển không hợp lệ, đơn không tồn tại, không token, token role user)."
+        - "SRS FR-10 sơ đồ không có cạnh shipping→canceled, nhưng có câu 'khi shipping ... chỉ Admin mới có thể thao tác' — không rõ admin có được hủy đơn shipping không."
+        - "Không rõ đặt trạng thái trùng trạng thái hiện tại (vd pending→pending) là hợp lệ hay lỗi."
+        - "Không rõ giá trị status có phân biệt hoa/thường không."
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "spec §2, §4, §6: Authorization: Bearer <token>; SRS FR-02, SEC-02, SEC-03"
+  parameters:
+    XStudentId:
+      name: X-Student-Id
+      in: header
+      required: true
+      description: "Yêu cầu của đề HW06 §6.4 (không thuộc spec SUT): mọi request mang MSSV."
+      schema: {type: string, example: "23120229"}
+    OrderId:
+      name: id
+      in: path
+      required: true
+      description: "ID đơn hàng (spec §4.5, §4.6, §6.2 dùng `:id`; spec không ghi kiểu — giả định số nguyên dương)"
+      schema: {type: integer, minimum: 1}
+      x-spec-gap: ["Spec không ghi kiểu/miền của id."]
+  responses:
+    UnspecifiedError:
+      description: |
+        Spec/SRS không định nghĩa mã lỗi và cấu trúc lỗi cho endpoint này
+        (SRS FR-10 chỉ yêu cầu "trả về lỗi với thông báo phù hợp"). Để audit ở P01.
+      content:
+        application/json:
+          schema: {}
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name: {type: string, description: "SRS FR-01: Họ Tên (bắt buộc)"}
+        email: {type: string, format: email, description: "SRS FR-01: định dạng user@domain.com, duy nhất"}
+        password:
+          type: string
+          minLength: 8
+          pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$'
+          description: "SRS FR-01: >=8 ký tự, >=1 hoa, >=1 thường, >=1 số, >=1 ký tự đặc biệt trong @ $ ! % * ? &"
+    RegisterResponse:
+      type: object
+      required: [message, id]
+      properties:
+        message: {type: string, example: "User registered successfully"}
+        id: {type: integer, example: 1}
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email}
+        password: {type: string}
+    LoginResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token: {type: string, description: "JWT (spec §1.2)"}
+        user:
+          $ref: '#/components/schemas/UserPublic'
+      x-spec-gap: ["Spec chỉ nêu `token` và `user`; không nói có `message` hay trường khác."]
+    UserPublic:
+      type: object
+      description: |
+        Spec không định nghĩa `user`. Suy từ SRS: có định danh, họ tên, email, role
+        (FR-12 nói role 'admin'), shipping_address/phone (spec §2.2). Theo SEC-01 và FR-19
+        (không lộ mật khẩu) bản nháp đặt `password` là KHÔNG được xuất hiện.
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        email: {type: string, format: email}
+        role: {type: string, enum: [user, admin]}
+        shipping_address: {type: string, nullable: true}
+        phone: {type: string, nullable: true}
+      not:
+        required: [password]
+      x-spec-gap: ["Toàn bộ shape `user` là suy luận của AI từ SRS, không có trong spec."]
+    Product:
+      type: object
+      properties:
+        id: {type: integer}
+        name: {type: string, maxLength: 255, description: "SRS FR-15: bắt buộc, <=255"}
+        price: {type: number, exclusiveMinimum: true, minimum: 0, description: "SRS FR-15: số dương > 0; spec ví dụ 100000 (number)"}
+        description: {type: string}
+        imageUrl: {type: string}
+        category_id: {type: integer}
+      x-spec-gap: ["Spec không ghi kiểu `price` khi trả về (number hay string) — ví dụ body dùng number."]
+    CartItem:
+      type: object
+      required: [id, quantity]
+      properties:
+        id: {type: integer, description: "id sản phẩm (spec §4.2)"}
+        name: {type: string}
+        price: {type: number}
+        quantity: {type: integer, minimum: 1}
+      x-spec-gap: ["Spec không ghi trường nào bắt buộc và miền của quantity."]
+    CheckoutRequest:
+      type: object
+      required: [shipping_address]
+      properties:
+        total_amount:
+          type: number
+          description: "spec §4.3 có trong body; SRS FR-08: backend phải bỏ qua và tự tính lại"
+        shipping_address: {type: string}
+    Order:
+      type: object
+      description: "Spec không định nghĩa object đơn hàng; tên trường suy từ body checkout (spec §4.3) và SRS FR-10/FR-11."
+      properties:
+        id: {type: integer}
+        user_id: {type: integer}
+        total_amount: {type: number}
+        status: {$ref: '#/components/schemas/OrderStatus'}
+        shipping_address: {type: string}
+        created_at: {type: string, description: "SRS FR-11 'Ngày đặt' — định dạng không ghi"}
+      x-spec-gap: ["Tên trường id/user_id/created_at là giả định của AI."]
+    OrderStatus:
+      type: string
+      enum: [pending, confirmed, shipping, delivered, canceled]
+      description: "spec §6.2, SRS FR-10"
+    StatusUpdateRequest:
+      type: object
+      required: [status]
+      properties:
+        status: {$ref: '#/components/schemas/OrderStatus'}
