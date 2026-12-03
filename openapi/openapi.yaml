@@ -1,0 +1,491 @@
+# =============================================================================
+# HW06 — OpenAPI 3.0 ĐÃ AUDIT (bản sửa của openapi.ai-draft.yaml)
+# Sửa bởi AI (Claude Code, Opus 5.5, chat B, P01, 2026-12-03 +07:00), log EXEC-P01-001.
+# Audit từng phần tử: openapi/openapi-audit.md. Human review của SV: CHƯA.
+# Oracle = spec (eshop-sut/api_specification.md) + SRS (eshop-sut/README.md).
+# Chỗ spec/SRS im lặng mang `x-assumption: Ax` (bảng B trong openapi-audit.md);
+# giá trị hiện tại = phương án ĐỀ XUẤT, CHƯA được SV chốt. Không chép bug của
+# implementation vào đây (vd login KHÔNG được có password/reset_token).
+# =============================================================================
+openapi: 3.0.3
+info:
+  title: EShop API (subset for HW06) — audited
+  version: 0.2.0-audited
+  description: |
+    Bản sửa sau audit của `openapi.ai-draft.yaml`. Phạm vi: API 1 `POST /api/login` (FR-02),
+    API 2 `PUT /api/orders/{id}/cancel` (FR-10, FR-11), API 3 `PUT /api/admin/orders/{id}/status`
+    (FR-18, FR-10, FR-12) và endpoint precondition. Dùng làm oracle schema cho collection Postman.
+  x-provenance:
+    generated_by: "AI (Claude Code, Opus 5.5) — chat B; draft P00, audit + sửa P01"
+    sources: ["eshop-sut/api_specification.md", "eshop-sut/README.md"]
+    draft: openapi/openapi.ai-draft.yaml
+    audit: openapi/openapi-audit.md
+    audited: true
+    human_reviewed: false
+  x-oracle-assumptions:
+    A1: "Input sai/thiếu/JSON hỏng → 400; không tồn tại → 404; không lộ stack trace (slide API tr.22, tr.24)"
+    A2: "Body lỗi JSON {error: string}; không kiểm nguyên văn câu thông báo"
+    A3: "Không token / token không hợp lệ → 401; token hợp lệ sai role → 403 (slide API tr.17, tr.24)"
+    A4: "Đơn của user khác (hủy/xem) → 404 (chấp nhận 403)"
+    A5: "id path không phải số nguyên dương → 400 (chấp nhận 404)"
+    A6: "user trong login: chỉ cấm password, reset_token; login_attempts/locked_until không cấm"
+    A7: "Login email sai định dạng → 401 cùng thông báo (chấp nhận 400)"
+    A8: "Shape checkout/order chỉ dùng cho fixture/read-back; chỉ chấm id, status, total_amount"
+    A9: "Chuyển trạng thái không hợp lệ → 400 (chấp nhận 409)"
+    A10: "Admin shipping → canceled là KHÔNG hợp lệ"
+    A11: "Đặt trạng thái trùng hiện tại hoặc sai hoa/thường → 400"
+    A12: "Admin gọi endpoint hủy của user trên đơn người khác: không làm oracle"
+    A13: "Không có case token hết hạn thật (JWT không exp); token sai chữ ký/rác → 401"
+    A14: "Lần sai 1–2 → 401; lần sai thứ 3 kích hoạt khóa; mọi lần thử trong 30 s sau đó → mã khóa"
+    A15: "Mã khóa 403 (chấp nhận 423/429); đăng nhập đúng reset bộ đếm; thiếu password bị từ chối do validation, không tính vào bộ đếm"
+servers:
+  - url: http://localhost:3000
+    description: "spec: Base URL"
+tags:
+  - name: auth
+  - name: orders
+  - name: admin
+  - name: precondition
+security: []
+paths:
+  /api/register:
+    post:
+      tags: [auth, precondition]
+      summary: Đăng ký tài khoản (spec §1.1, SRS FR-01) — precondition
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RegisterRequest'}
+      responses:
+        '200':
+          description: "spec §1.1"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RegisterResponse'}
+        '400':
+          $ref: '#/components/responses/BadRequest400'
+        '409':
+          description: "Email đã tồn tại (SRS FR-01 email duy nhất; mã là giả định)"
+          x-assumption: [A1, A2]
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+  /api/login:
+    post:
+      tags: [auth]
+      summary: "API 1 — Đăng nhập & khóa tài khoản (spec §1.2, SRS FR-02)"
+      description: |
+        SRS FR-02: mỗi lần sai tăng bộ đếm đúng 1; sai từ 3 lần trở lên liên tiếp → khóa 30 giây;
+        thông báo lỗi không lộ chi tiết nguyên nhân (cùng thông báo cho email không tồn tại và sai
+        mật khẩu — S11.1 tr.7). Thành công trả JWT dùng cho `Authorization: Bearer`.
+      x-state-machine:
+        source: "SRS FR-02; slide S06.1 tr.4–5 (mô hình login 1st/2nd/3rd try → blocked)"
+        states: [S0_no_failure, S1_one_failure, S2_two_failures, LOCKED]
+        transitions:
+          - {from: any_unlocked, event: correct_password, to: S0_no_failure, response: '200', x-assumption: A15}
+          - {from: S0_no_failure, event: wrong_password, to: S1_one_failure, response: '401'}
+          - {from: S1_one_failure, event: wrong_password, to: S2_two_failures, response: '401'}
+          - {from: S2_two_failures, event: wrong_password, to: LOCKED, response: "401 hoặc mã khóa", x-assumption: A14}
+          - {from: LOCKED, event: any_attempt_within_30s, to: LOCKED, response: "mã khóa (403)", x-assumption: A15}
+          - {from: LOCKED, event: correct_password_after_30s, to: S0_no_failure, response: '200'}
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LoginRequest'}
+            example: {email: "test@domain.com", password: "Password123!"}
+      responses:
+        '200':
+          description: "spec §1.2: JWT `token` + `user`; `user` theo SRS (không có password, reset_token)"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LoginResponse'}
+        '400':
+          $ref: '#/components/responses/BadRequest400'
+        '401':
+          description: "Sai thông tin đăng nhập (email không tồn tại hoặc sai mật khẩu) — cùng thông báo (FR-02)"
+          x-assumption: [A3, A7, A2]
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+        '403':
+          $ref: '#/components/responses/Locked403'
+  /api/products:
+    get:
+      tags: [precondition]
+      summary: Danh sách sản phẩm (spec §3.1)
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - {name: search, in: query, required: false, schema: {type: string}, description: "spec §3.1"}
+      responses:
+        '200':
+          description: "Danh sách sản phẩm"
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Product'}
+  /api/cart:
+    get:
+      tags: [precondition]
+      summary: Lấy giỏ hàng (spec §4.1)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      responses:
+        '200':
+          description: "Giỏ hàng"
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/CartItem'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+    post:
+      tags: [precondition]
+      summary: Thêm vào giỏ hàng (spec §4.2, SRS FR-07)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CartItem'}
+      responses:
+        '200':
+          description: "Thêm thành công"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MessageResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+  /api/checkout:
+    post:
+      tags: [precondition]
+      summary: Đặt hàng — tạo đơn `pending` (spec §4.3, SRS FR-08)
+      description: "SRS FR-08: chỉ user đã đăng nhập; backend tự tính lại tổng, bỏ qua total_amount client; giỏ được xóa sau thanh toán."
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckoutRequest'}
+      responses:
+        '200':
+          description: "Đặt hàng thành công"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CheckoutResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+  /api/orders/my-orders:
+    get:
+      tags: [precondition, orders]
+      summary: Lịch sử đơn hàng cá nhân (spec §4.4, SRS FR-11)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      responses:
+        '200':
+          description: "Chỉ đơn của chính user (FR-11)"
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Order'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+  /api/orders/{id}:
+    get:
+      tags: [precondition, orders]
+      summary: Chi tiết một đơn hàng (spec §4.5) — đọc lại trạng thái
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: "Đơn của chính user"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Order'}
+        '400': {$ref: '#/components/responses/BadRequest400'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+        '404':
+          $ref: '#/components/responses/NotFoundOrNotOwner404'
+  /api/orders/{id}/cancel:
+    put:
+      tags: [orders]
+      summary: "API 2 — User hủy đơn hàng (spec §4.6, SRS FR-10, FR-11, FR-20)"
+      description: |
+        Chuyển đơn sang `canceled`. SRS FR-10/FR-20: chỉ hủy khi `pending` hoặc `confirmed`;
+        `shipping` → user KHÔNG được hủy; `delivered`, `canceled` là trạng thái kết thúc;
+        chuyển không hợp lệ phải trả lỗi kèm thông báo. FR-11 + SEC-02: chỉ đơn của chính
+        user, cần JWT hợp lệ. Spec §4.6 "chưa giao" được hiểu theo SRS (không gồm `shipping`).
+      x-state-machine:
+        source: "SRS FR-10, FR-20"
+        actor: user (chủ đơn)
+        allowed: {pending: canceled, confirmed: canceled}
+        rejected: [shipping, delivered, canceled]
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: "Hủy thành công; read-back `GET /api/orders/{id}` có status `canceled`"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MessageResponse'}
+        '400':
+          $ref: '#/components/responses/InvalidTransition400'
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+        '404':
+          $ref: '#/components/responses/NotFoundOrNotOwner404'
+      x-assumption-notes:
+        A12: "Admin gọi endpoint này trên đơn người khác: chưa là oracle"
+  /api/admin/orders:
+    get:
+      tags: [admin, precondition]
+      summary: Admin lấy danh sách đơn toàn hệ thống (spec §6.2, SRS FR-18, FR-12)
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+      responses:
+        '200':
+          description: "Tất cả đơn"
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/AdminOrder'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+        '403': {$ref: '#/components/responses/Forbidden403'}
+  /api/admin/orders/{id}/status:
+    put:
+      tags: [admin]
+      summary: "API 3 — Admin cập nhật trạng thái đơn (spec §6.2, SRS FR-18, FR-10, FR-12, SEC-03)"
+      description: |
+        Body `{"status": ...}` ∈ {pending, confirmed, shipping, delivered, canceled}. Chỉ cho phép
+        các cạnh trong sơ đồ FR-10; `delivered`, `canceled` là trạng thái kết thúc. Cần JWT hợp lệ
+        với `role = 'admin'` (FR-12, SEC-03).
+      x-state-machine:
+        source: "SRS FR-10 sơ đồ"
+        actor: admin
+        allowed:
+          pending: [confirmed, canceled]
+          confirmed: [shipping, canceled]
+          shipping: [delivered]
+          delivered: []
+          canceled: []
+        x-assumption: [A10, A11]
+      security: [{bearerAuth: []}]
+      parameters:
+        - $ref: '#/components/parameters/XStudentId'
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/StatusUpdateRequest'}
+            example: {status: "confirmed"}
+      responses:
+        '200':
+          description: "Cập nhật thành công; read-back có status mới"
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MessageResponse'}
+        '400':
+          description: "status thiếu/ngoài tập (A1) hoặc chuyển không hợp lệ (A9)"
+          x-assumption: [A1, A9, A11, A2]
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized401'}
+        '403': {$ref: '#/components/responses/Forbidden403'}
+        '404':
+          description: "Đơn không tồn tại"
+          x-assumption: [A1, A2]
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "spec §2, §4, §6; SRS FR-02, SEC-02, SEC-03. Spec/SRS không nêu thời hạn token (A13)."
+  parameters:
+    XStudentId:
+      name: X-Student-Id
+      in: header
+      required: true
+      description: "Yêu cầu của đề HW06 §6.4 (không thuộc spec SUT)"
+      schema: {type: string, example: "23120229"}
+    OrderId:
+      name: id
+      in: path
+      required: true
+      description: "ID đơn hàng (spec dùng `:id`, không ghi kiểu)"
+      schema: {type: integer, minimum: 1}
+      x-assumption: [A5]
+  responses:
+    BadRequest400:
+      description: "Input sai định dạng/thiếu/JSON hỏng — JSON, không lộ stack trace"
+      x-assumption: [A1, A2]
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    Unauthorized401:
+      description: "Không có token hoặc token không hợp lệ (SEC-02)"
+      x-assumption: [A3, A13, A2]
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    Forbidden403:
+      description: "Token hợp lệ nhưng role không phải admin (FR-12, SEC-03)"
+      x-assumption: [A3, A2]
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    NotFoundOrNotOwner404:
+      description: "Đơn không tồn tại hoặc thuộc user khác (FR-11, OWASP API1)"
+      x-assumption: [A1, A4, A2]
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    InvalidTransition400:
+      description: "Chuyển trạng thái không hợp lệ theo FR-10 — có thông báo lỗi"
+      x-assumption: [A9, A2]
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    Locked403:
+      description: "Tài khoản đang bị khóa (FR-02) — thông báo không lộ chi tiết"
+      x-assumption: [A14, A15, A2]
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string, minLength: 1}
+      x-assumption: [A2]
+    MessageResponse:
+      type: object
+      properties:
+        message: {type: string}
+      description: "Spec không ghi body thành công; chỉ kiểm nếu có thì `message` là chuỗi"
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name: {type: string, minLength: 1}
+        email: {type: string, format: email}
+        password:
+          type: string
+          minLength: 8
+          pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$'
+          description: "SRS FR-01"
+    RegisterResponse:
+      type: object
+      required: [message, id]
+      properties:
+        message: {type: string}
+        id: {type: integer}
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email, x-assumption: [A7]}
+        password: {type: string, minLength: 1}
+    LoginResponse:
+      type: object
+      required: [token, user]
+      properties:
+        message: {type: string}
+        token: {type: string, minLength: 1, description: "JWT (spec §1.2)"}
+        user: {$ref: '#/components/schemas/UserPublic'}
+    UserPublic:
+      type: object
+      required: [id, email, role]
+      description: |
+        Shape theo SRS: định danh, họ tên, email, role (FR-12), shipping_address/phone (spec §2.2).
+        KHÔNG được có `password` (SEC-01, FR-19, OWASP API3) và `reset_token` (SEC-07).
+        Trường nội bộ khác (login_attempts, locked_until) không bị cấm theo A6.
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        email: {type: string, format: email}
+        role: {type: string, enum: [user, admin]}
+        shipping_address: {type: string, nullable: true}
+        phone: {type: string, nullable: true}
+      not:
+        anyOf:
+          - required: [password]
+          - required: [reset_token]
+      x-assumption: [A6]
+    Product:
+      type: object
+      required: [id, name, price]
+      properties:
+        id: {type: integer}
+        name: {type: string, maxLength: 255}
+        price: {type: number, minimum: 0, exclusiveMinimum: true}
+        description: {type: string}
+        imageUrl: {type: string}
+        category_id: {type: integer}
+    CartItem:
+      type: object
+      required: [id, name, price, quantity]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        price: {type: number}
+        quantity: {type: integer, minimum: 1}
+    CheckoutRequest:
+      type: object
+      required: [shipping_address]
+      properties:
+        total_amount: {type: number, description: "SRS FR-08: backend phải bỏ qua"}
+        shipping_address: {type: string}
+    CheckoutResponse:
+      type: object
+      required: [orderId]
+      properties:
+        message: {type: string}
+        orderId: {type: integer}
+      x-assumption: [A8]
+    Order:
+      type: object
+      required: [id, status, total_amount]
+      properties:
+        id: {type: integer}
+        user_id: {type: integer}
+        total_amount: {type: number}
+        status: {$ref: '#/components/schemas/OrderStatus'}
+        shipping_address: {type: string}
+        created_at: {type: string}
+      x-assumption: [A8]
+    AdminOrder:
+      allOf:
+        - $ref: '#/components/schemas/Order'
+        - type: object
+          properties:
+            user_name: {type: string}
+    OrderStatus:
+      type: string
+      enum: [pending, confirmed, shipping, delivered, canceled]
+    StatusUpdateRequest:
+      type: object
+      required: [status]
+      properties:
+        status: {$ref: '#/components/schemas/OrderStatus'}
