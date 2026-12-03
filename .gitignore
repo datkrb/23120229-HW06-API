@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Scratch / tạm (output tạm đặt ở D:/KI7/testing/_tools/HW06/work, không trong repo)
+scratch/
+tmp/
+*.tmp
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Postman local (không commit secret/cookie)
+*.postman_globals.json
+
+# Tài liệu điều phối của chat A và PDF đề: chat A quyết định có commit hay không
+# (không ignore ở đây để không che giấu; chat B chỉ không stage chúng)
+
+# KHÔNG ignore report Newman chính thức (reports/, evidence/)
