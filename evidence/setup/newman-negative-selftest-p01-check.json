@@ -1,0 +1,22 @@
+{
+ "executions": 42,
+ "requests_sent": 42,
+ "with_X_Student_Id": 42,
+ "header_coverage": "100.0%",
+ "hosts": [
+  "localhost:3000"
+ ],
+ "assertions": 113,
+ "failed": 1,
+ "failed_names": [
+  "NEGATIVE-SELFTEST — response matches schema ErrorResponse :: expected data to satisfy schema but found following errors: \ndata should be object"
+ ],
+ "skipped": [],
+ "run_stats": {
+  "total": 42,
+  "pending": 0,
+  "failed": 0
+ },
+ "started": 1796269552808,
+ "completed": 1796269558214
+}

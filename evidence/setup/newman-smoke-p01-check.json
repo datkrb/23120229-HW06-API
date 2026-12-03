@@ -1,0 +1,20 @@
+{
+ "executions": 41,
+ "requests_sent": 41,
+ "with_X_Student_Id": 41,
+ "header_coverage": "100.0%",
+ "hosts": [
+  "localhost:3000"
+ ],
+ "assertions": 110,
+ "failed": 0,
+ "failed_names": [],
+ "skipped": [],
+ "run_stats": {
+  "total": 41,
+  "pending": 0,
+  "failed": 0
+ },
+ "started": 1796269517284,
+ "completed": 1796269522670
+}
