@@ -2,7 +2,9 @@
 
 | Tệp | Vai trò | Trạng thái |
 |---|---|---|
-| `openapi.ai-draft.yaml` | **Bản AI đầu, nguyên văn** (Claude Code Opus 5.5, chat B, P00, 2026-12-03 ~09:36 +07:00; log `EXEC-P00-001`). Sinh **chỉ từ** `eshop-sut/api_specification.md` + SRS `eshop-sut/README.md`, không từ `server.js`. SHA-256 `ed3c9731e49d97bae706f5c8cb2115ad12e346df6b1516564cdc9623ba50607b` | chưa audit — không sửa tệp này; bản audit/sửa sẽ là tệp khác ở P01 |
+| `openapi.ai-draft.yaml` | **Bản AI đầu, nguyên văn** (Claude Code Opus 5.5, chat B, P00, 2026-12-03 ~09:36 +07:00; log `EXEC-P00-001`). Sinh **chỉ từ** `eshop-sut/api_specification.md` + SRS `eshop-sut/README.md`, không từ `server.js`. SHA-256 `ed3c9731e49d97bae706f5c8cb2115ad12e346df6b1516564cdc9623ba50607b` | bản AI đầu — giữ nguyên, không sửa |
+| `openapi-audit.md` | Audit nháp của AI (P01, `EXEC-P01-001`): 36 phần tử, VALID 20 / INVALID 0 / INCOMPLETE 16; bảng giả định oracle A1–A15 chờ SV; bug candidate C1–C9 | chờ SV review |
+| `openapi.yaml` | **Bản đã sửa** theo audit (P01): login 200 theo SRS (cấm `password`, `reset_token`), response lỗi dùng lại có `x-assumption`, `x-state-machine` FR-02/FR-10. `check_openapi.js`: parse OK, 11 operation, 15 schema, 61 `$ref`, 0 hỏng | chờ SV review; giả định A* chưa chốt |
 
 Kiểm tra cú pháp (P00): `node _tools/HW06/check_openapi.js HW06/openapi/openapi.ai-draft.yaml` — parser `yaml` 2.8.2 (bản có sẵn trong npm global của máy, không cài mới): parse OK, OpenAPI 3.0.3, 11 operation, 11 schema, 39 `$ref`, 0 `$ref` không phân giải, mọi operation có `responses`. **Chưa** chạy validator OpenAPI đầy đủ (chưa có trên máy; cài thêm cần SV cho phép).
 

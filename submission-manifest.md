@@ -12,7 +12,7 @@ Lập ở P00 (chat thực hiện B) ngày 2026-12-03, Asia/Saigon. Nguồn: đ�
 | ID | Yêu cầu | Nguồn §/trang | Sản phẩm dự kiến | Mức | Trạng thái |
 |---|---|---|---|---|---|
 | M01 | AI-first: dẫn AI qua **từng bước** kỹ thuật, không 1 prompt chung | §2 tr.1 | prompt từng bước trong AI log | bắt buộc | chưa làm |
-| M02 | Human review mọi kết quả AI; không nộp output thô | §2 tr.1–2 | bảng audit + bản sửa + checklist SV | bắt buộc | SV làm (AI soạn nháp) |
+| M02 | Human review mọi kết quả AI; không nộp output thô | §2 tr.1–2 | bảng audit + bản sửa + checklist SV | bắt buộc | SV làm (AI soạn nháp); checklist P01 `review/p01-student-checklist.md` |
 | M03 | Log đầy đủ quá trình dùng AI; khuyến khích Agent Skill tự động hóa | §2 tr.2 | `ai-log/execution/chat-b/` | bắt buộc (log) | đang làm (EXEC-P00) |
 | M04 | Toàn bộ quy trình viết dạng text (Markdown) | §2 tr.2; Policies "File Format" | các `.md` | bắt buộc | đang làm |
 | M05 | SUT EShop, spec `api_specification.md`, SEC-01…SEC-07 | §4 tr.2–3 | `evidence/setup/api-contract.md` | bối cảnh | xong (AI) P00 |
@@ -20,16 +20,16 @@ Lập ở P00 (chat thực hiện B) ngày 2026-12-03, Asia/Saigon. Nguồn: đ�
 | M07 | Mỗi API: AI sinh test case từng bước, mục tiêu **≥35/API**; phủ domain partition mọi tham số, state transition (FR-10 + hủy), security SEC-01…07 (SQLi, IDOR, role escalation), schema validation | §6.1 tr.4 | `ai-draft/` bản AI đầu nguyên văn ×3 | bắt buộc | chưa làm |
 | M08 | Audit: gắn VALID/INVALID/INCOMPLETE + lý do; sửa case sai/thiếu | §6.2 tr.4 | bảng audit ×3 + bản sửa | bắt buộc | chưa làm |
 | M09 | Extend: **≥5 case/API** tự thêm (nhất là security/state) + giải thích vì sao AI bỏ sót | §6.3 tr.4 | bảng extend ×3 | bắt buộc | chưa làm |
-| M10 | Execute bằng Postman + Newman; **mọi request** có `X-Student-Id: 23120229` (pre-request script); Newman/HTML report | §6.4 tr.4 | collection `.json`, environment, Newman HTML | bắt buộc | chưa làm |
+| M10 | Execute bằng Postman + Newman; **mọi request** có `X-Student-Id: 23120229` (pre-request script); Newman/HTML report | §6.4 tr.4 | collection `.json`, environment, Newman HTML | bắt buộc | đang làm: khung collection + env + pre-request `X-Student-Id` + Setup fixture (P01, smoke 41 req/110 assertion/0 fail, 100% header); test case chưa có |
 | M11 | Bug thật (kể cả bug AI bỏ sót) → Markdown + GitHub Issues, **mỗi issue có ảnh** | §6.5 tr.5 | `bug-report.md` + issue | bắt buộc | chưa làm; đăng issue chỉ khi SV đồng ý |
-| M12 | Dùng càng nhiều tính năng Postman càng tốt (workspace, collection, variables, environment, data-driven Collection Runner + data file, monitor, mock server) và **liệt kê** trong report | §6 tr.5 | danh sách feature + bằng chứng | khuyến khích dùng; liệt kê bắt buộc (§14) | chưa làm; monitor/mock cần Postman cloud → SV |
+| M12 | Dùng càng nhiều tính năng Postman càng tốt (workspace, collection, variables, environment, data-driven Collection Runner + data file, monitor, mock server) và **liệt kê** trong report | §6 tr.5 | danh sách feature + bằng chứng | khuyến khích dùng; liệt kê bắt buộc (§14) | đang làm: đã dùng collection, collection/environment variables, pre-request/test script cấp collection, `setNextRequest` loop, `skipRequest`, JSON schema assertion, data file template; workspace/monitor/mock chờ SV quyết định (`review/p01-student-checklist.md`) |
 | M13 | CI/CD: đưa test API vào pipeline (vd Newman trên GitHub Actions); CI report ngắn: cấu hình + 2 run, ảnh + link; 2 commit mẫu: 1 run all-pass, 1 run có 1 case fail | §6 tr.5; §14 tr.7 | `.github/workflows/*.yml`, `ci-report.md` | bắt buộc | chưa làm; repo public/push do chat A |
 | M14 | Thiết kế AI-driven API test generator: **sơ đồ tự vẽ** + pseudocode | §7 tr.5; §11 tr.6 | PNG/Mermaid + `.md`/`.py` | bắt buộc (10đ) | sơ đồ: SV làm; pseudocode: chưa làm |
 | M15 | Agent Skill tái dùng + video demo YouTube sinh test cho 1 API | §7 tr.5 | skill + link | khuyến khích | chưa làm |
 | M16 | Khai báo công cụ (AI tool, Postman/Newman, LLM-testing tool nếu có) trong AI Audit Report | §8 tr.5 | mục công cụ trong audit | bắt buộc | đang làm |
 | M17 | AI Audit Report (phụ lục): câu khai báo "I use AI tools for the following tasks" + mỗi tương tác: tên tool, ngày giờ, prompt, output | §9 tr.6; template AI-02 | `ai-audit.md` (+PDF) | bắt buộc | chưa làm |
 | M18 | AI Critique 200–300 từ (AI sai/thiên lệch/thiếu ở đâu, vì sao, nguyên tắc rút ra) | §10 tr.6 | `ai-critique.md` (+PDF) | bắt buộc | chưa làm; SV duyệt |
-| M19 | Anti-cheat: ảnh console pre-request có `X-Student-Id`; Newman output hostname khớp deployment (localhost/127.0.0.1); sơ đồ generator tự vẽ | §11 tr.6 | ảnh console, Newman log | bắt buộc | SV làm (ảnh, sơ đồ) |
+| M19 | Anti-cheat: ảnh console pre-request có `X-Student-Id`; Newman output hostname khớp deployment (localhost/127.0.0.1); sơ đồ generator tự vẽ | §11 tr.6 | ảnh console, Newman log | bắt buộc | SV làm (ảnh, sơ đồ); hướng dẫn chụp console ở `review/p01-student-checklist.md` (b) |
 | M20 | Commit mỗi bước (generation, audit, extension, execution mỗi API); git log dạng text | §12 tr.6–7; Policies "Git" | `git-log.txt` | bắt buộc | đang làm (repo local P00) |
 | M21 | Oral defense 5–7 phút (30% ngẫu nhiên) | §13 tr.7 | — | sự kiện | SV chuẩn bị |
 | M22 | Tên ZIP `23120229_HW06_AI_API_<grade>.zip` (grade 3 chữ số 000–100) | §14 tr.7 | ZIP | bắt buộc | chưa làm |
@@ -39,7 +39,7 @@ Lập ở P00 (chat thực hiện B) ngày 2026-12-03, Asia/Saigon. Nguồn: đ�
 | M26 | ZIP: CI/CD report ngắn + 2 run mẫu (ảnh, link) | §14 tr.7 | `ci-report.md` | bắt buộc | chưa làm |
 | M27 | ZIP: **Excel** test case + test summary (Policies: bảng Excel phải chép vào Markdown) | §14 tr.7; Policies "Format Transitions" | `.xlsx` + bảng MD | bắt buộc | chưa làm |
 | M28 | ZIP: sơ đồ generator + pseudocode (PNG/Mermaid + `.md`/`.py`) | §14 tr.7 | `generator/` | bắt buộc | SV vẽ sơ đồ |
-| M29 | ZIP: OpenAPI từ spec (`.yaml`/`.json`); nếu AI sinh thì **audit** | §14 tr.7 | `openapi/openapi.ai-draft.yaml` → bản audit | tùy chọn | xong (AI) bản nháp P00; audit P01 |
+| M29 | ZIP: OpenAPI từ spec (`.yaml`/`.json`); nếu AI sinh thì **audit** | §14 tr.7 | `openapi/openapi.ai-draft.yaml` → bản audit | tùy chọn | xong (AI): draft P00 + audit `openapi/openapi-audit.md` + bản sửa `openapi/openapi.yaml` (P01); chờ SV review + quyết định giả định A1–A15 |
 | M30 | ZIP: bug report + ảnh issue trên GitHub Issues | §14 tr.7 | `bug-report.md`, ảnh | bắt buộc | chưa làm |
 | M31 | ZIP: AI Critique + AI Audit Report (MD + PDF) | §14 tr.7 | `ai-critique.*`, `ai-audit.*` | bắt buộc | chưa làm |
 | M32 | ZIP: git commit log (text) | §14 tr.7 | `git-log.txt` | bắt buộc | chưa làm |

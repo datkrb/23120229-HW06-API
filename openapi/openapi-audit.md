@@ -92,4 +92,4 @@ Chi tiết + ID probe ở `evidence/setup/api-contract.md` §6, §7, §8. Chưa 
 
 ## D. Lockout (P01) — dùng cho A14/A15
 
-Xem `evidence/setup/api-contract.md` §8 (số liệu đo).
+Xem `evidence/setup/api-contract.md` §8 (số liệu đo 2026-12-03 10:39–10:42). Tóm tắt quan sát: lần thử thứ 3 sau 2 lần sai đã bị 403 (kể cả mật khẩu đúng); thời lượng khóa ∈ (178.0; 180.0] s; đăng nhập đúng reset bộ đếm; thiếu/rỗng `password` được tính là sai; hết khóa không reset bộ đếm (1 lần sai khóa lại). So với FR-02 (oracle): ngưỡng và thời lượng lệch → C2; quy tắc thiếu `password` thuộc giả định A15.
