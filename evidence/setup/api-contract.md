@@ -122,3 +122,28 @@ Script `_tools/HW06/recheck_canceled_final.py`, `recheck_canceled_final2.py`; ou
 Ghi chú: các đơn 8–10 checkout với giỏ còn tồn từ lượt trước và `total_amount: 1` → 200 (thêm bằng chứng cho 6.6).
 
 Spec không ghi mã lỗi/response của cancel và admin status → các mã 400/401/403/404 ở trên là **contract thực tế**, dùng để audit OpenAPI nháp ở P01, không tự động thành expected.
+
+## 8. Lockout đo lại (P01, 2026-12-03 10:39:09–10:42:33 +07:00)
+
+- **Đây là quan sát implementation; oracle vẫn là SRS FR-02 (khóa khi sai ≥3 lần liên tiếp, 30 giây).**
+- SUT reset ngay trước đo bằng `_tools/HW06/reset_sut.ps1` (log `evidence/setup/reset-log-p01-lockout.txt`, backend khởi động 10:38:58). Script `_tools/HW06/probe_lockout.py`; kết quả `evidence/setup/lockout-probe-20261203.json` (bản gốc `_tools/HW06/work/lockout/`). Mỗi phép đo dùng **một user tự đăng ký riêng** (email `lk<tag>103909@hw06.test`), không dùng tài khoản seed; mọi request có `X-Student-Id: 23120229`. Sai = mật khẩu `Wrong1234!`.
+- t0 = thời điểm gửi lần sai thứ 2. Đo thời lượng khóa: mỗi user chỉ thử **đúng một lần** ở mốc d giây sau t0 (để lần thử không ảnh hưởng phép đo khác).
+
+| Phép đo | Chuỗi thao tác | Status quan sát | Kết luận quan sát |
+|---|---|---|---|
+| E1 | sai ×4 → đúng | 401, 401, **403**, 403, 403 | Khóa sau **2** lần sai: lần thử thứ 3 bị từ chối vì khóa (SRS: lần sai thứ 3 mới khóa) |
+| E3d | sai → đúng | 401, 200 | 1 lần sai không khóa |
+| D5 | sai ×2 → đúng sau 5 s | 401, 401, **403** | Sau 2 lần sai, mật khẩu đúng cũng bị từ chối (SRS: 2 lần sai chưa khóa → phải 200) |
+| E2 | sai → đúng → sai → đúng | 401, 200, 401, 200 | Đăng nhập đúng **reset** bộ đếm |
+| E3a | thiếu trường `password` → sai → đúng | 401, 401, **403** | Request thiếu `password` **được tính** là 1 lần sai |
+| E3b | `password: ""` → sai → đúng | 401, 401, **403** | Mật khẩu rỗng được tính là 1 lần sai |
+| D5…D178 | khóa → đúng ở 5, 25, 29, 31, 35, 60, 120, 170, 175, 178.0 s | 403 tất cả | còn khóa tới ít nhất 178.0 s |
+| D180…D190 | khóa → đúng ở 180.0, 182, 185, 190 s | 200 tất cả | đã hết khóa tại 180.0 s |
+| **Thời lượng khóa** | | | **∈ (178.0 s; 180.0 s]** (≈180 s; SRS 30 s). Khớp đo HW05 (175.5; 180.6] |
+| W1 | khóa → sai ở 60 s (403) → đúng ở 200 s | 403, **200** | Lần thử trong lúc khóa không kéo dài khóa quá 200 s (nếu reset mốc 60 s thì phải khóa tới ≈240 s) |
+| X1 | khóa → hết hạn → sai ở 200 s → đúng ở 201 s | 401, **403** | Hết khóa **không reset** bộ đếm: chỉ 1 lần sai nữa là khóa lại |
+| X2 | khóa → hết hạn → đúng (200) → sai → sai → đúng | 200, 401, 401, 403 | Sau đăng nhập đúng, lại khóa sau 2 lần sai |
+
+Thông báo: sai `{"error":"Invalid email or password"}` (401); khóa `{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}` (403). Mô hình implementation quan sát được: bộ đếm +1 mỗi request có email tồn tại mà mật khẩu không khớp (kể cả thiếu/rỗng); khóa ≈180 s khi bộ đếm ≥2; đăng nhập đúng (khi không khóa) đưa bộ đếm về 0; hết khóa không đưa bộ đếm về 0.
+
+Bug candidate (so với FR-02, chưa kiểm trùng issue): (a) ngưỡng khóa 2 thay vì 3; (b) thời lượng ≈180 s thay vì 30 s; (c) hết khóa không reset bộ đếm → 1 lần sai khóa lại ngay (SRS: "sai từ 3 lần trở lên **liên tiếp**"). Việc thiếu `password` bị tính là sai: SRS im lặng → giả định A15 trong `openapi/openapi-audit.md`.

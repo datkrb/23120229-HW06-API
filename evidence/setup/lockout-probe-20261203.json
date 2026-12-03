@@ -1,0 +1,926 @@
+{
+  "generated": "2026-12-03T10:42:33.115+07:00",
+  "run": "103909",
+  "oracle": "SRS FR-02: +1 per wrong; lock 30 s when >= 3 consecutive wrong",
+  "summary": {
+    "E1_4wrong_then_correct": [
+      401,
+      401,
+      403,
+      403,
+      403
+    ],
+    "E2_wrong_correct_wrong_correct": [
+      401,
+      200,
+      401,
+      200
+    ],
+    "E3a_missing_wrong_correct": [
+      401,
+      401,
+      403
+    ],
+    "E3b_empty_wrong_correct": [
+      401,
+      401,
+      403
+    ],
+    "E3d_single_wrong_then_correct": [
+      401,
+      200
+    ],
+    "D_probes_since_t0": {
+      "D5": [
+        5.0,
+        403
+      ],
+      "D25": [
+        25.0,
+        403
+      ],
+      "D29": [
+        29.001,
+        403
+      ],
+      "D31": [
+        31.001,
+        403
+      ],
+      "D35": [
+        35.001,
+        403
+      ],
+      "D60": [
+        60.001,
+        403
+      ],
+      "D120": [
+        120.001,
+        403
+      ],
+      "D170": [
+        170.001,
+        403
+      ],
+      "D175": [
+        175.001,
+        403
+      ],
+      "D178": [
+        178.001,
+        403
+      ],
+      "D180": [
+        180.0,
+        200
+      ],
+      "D182": [
+        182.001,
+        200
+      ],
+      "D185": [
+        185.001,
+        200
+      ],
+      "D190": [
+        190.001,
+        200
+      ]
+    },
+    "lock_duration_bounds_s": {
+      "lower_exclusive_max_locked": 178.001,
+      "upper_inclusive_min_free": 180.0
+    },
+    "X1": [
+      [
+        "wrong",
+        401,
+        null
+      ],
+      [
+        "wrong",
+        401,
+        null
+      ],
+      [
+        "wrong",
+        401,
+        200.001
+      ],
+      [
+        "correct",
+        403,
+        201.001
+      ]
+    ],
+    "X2": [
+      [
+        "wrong",
+        401,
+        null
+      ],
+      [
+        "wrong",
+        401,
+        null
+      ],
+      [
+        "correct",
+        200,
+        200.001
+      ],
+      [
+        "wrong",
+        401,
+        201.001
+      ],
+      [
+        "wrong",
+        401,
+        202.001
+      ],
+      [
+        "correct",
+        403,
+        203.0
+      ]
+    ],
+    "W1": [
+      [
+        "wrong",
+        401,
+        null
+      ],
+      [
+        "wrong",
+        401,
+        null
+      ],
+      [
+        "wrong",
+        403,
+        60.001
+      ],
+      [
+        "correct",
+        200,
+        200.0
+      ]
+    ]
+  },
+  "events": [
+    {
+      "exp": "E1",
+      "time": "2026-12-03T10:39:09.301+07:00",
+      "epoch": 1796269149.293,
+      "user": "lke1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "wrong #1"
+    },
+    {
+      "exp": "E1",
+      "time": "2026-12-03T10:39:09.310+07:00",
+      "epoch": 1796269149.303,
+      "user": "lke1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "wrong #2"
+    },
+    {
+      "exp": "E1",
+      "time": "2026-12-03T10:39:09.332+07:00",
+      "epoch": 1796269149.311,
+      "user": "lke1103909@hw06.test",
+      "password": "wrong",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "wrong #3"
+    },
+    {
+      "exp": "E1",
+      "time": "2026-12-03T10:39:09.339+07:00",
+      "epoch": 1796269149.333,
+      "user": "lke1103909@hw06.test",
+      "password": "wrong",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "wrong #4"
+    },
+    {
+      "exp": "E1",
+      "time": "2026-12-03T10:39:09.346+07:00",
+      "epoch": 1796269149.34,
+      "user": "lke1103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "correct"
+    },
+    {
+      "exp": "E2",
+      "time": "2026-12-03T10:39:09.364+07:00",
+      "epoch": 1796269149.355,
+      "user": "lke2103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E2",
+      "time": "2026-12-03T10:39:09.379+07:00",
+      "epoch": 1796269149.365,
+      "user": "lke2103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": ""
+    },
+    {
+      "exp": "E2",
+      "time": "2026-12-03T10:39:09.408+07:00",
+      "epoch": 1796269149.379,
+      "user": "lke2103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E2",
+      "time": "2026-12-03T10:39:09.416+07:00",
+      "epoch": 1796269149.408,
+      "user": "lke2103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": ""
+    },
+    {
+      "exp": "E3a",
+      "time": "2026-12-03T10:39:09.431+07:00",
+      "epoch": 1796269149.426,
+      "user": "lke3a103909@hw06.test",
+      "password": "missing",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E3a",
+      "time": "2026-12-03T10:39:09.438+07:00",
+      "epoch": 1796269149.432,
+      "user": "lke3a103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E3a",
+      "time": "2026-12-03T10:39:09.444+07:00",
+      "epoch": 1796269149.439,
+      "user": "lke3a103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": ""
+    },
+    {
+      "exp": "E3b",
+      "time": "2026-12-03T10:39:09.459+07:00",
+      "epoch": 1796269149.455,
+      "user": "lke3b103909@hw06.test",
+      "password": "empty",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E3b",
+      "time": "2026-12-03T10:39:09.466+07:00",
+      "epoch": 1796269149.46,
+      "user": "lke3b103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E3b",
+      "time": "2026-12-03T10:39:09.484+07:00",
+      "epoch": 1796269149.467,
+      "user": "lke3b103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": ""
+    },
+    {
+      "exp": "E3d",
+      "time": "2026-12-03T10:39:09.499+07:00",
+      "epoch": 1796269149.493,
+      "user": "lke3d103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": ""
+    },
+    {
+      "exp": "E3d",
+      "time": "2026-12-03T10:39:09.507+07:00",
+      "epoch": 1796269149.501,
+      "user": "lke3d103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": ""
+    },
+    {
+      "exp": "D5",
+      "time": "2026-12-03T10:39:09.779+07:00",
+      "epoch": 1796269149.761,
+      "user": "lkd5103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D5",
+      "time": "2026-12-03T10:39:09.787+07:00",
+      "epoch": 1796269149.78,
+      "user": "lkd5103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D25",
+      "time": "2026-12-03T10:39:09.810+07:00",
+      "epoch": 1796269149.787,
+      "user": "lkd25103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D25",
+      "time": "2026-12-03T10:39:09.817+07:00",
+      "epoch": 1796269149.81,
+      "user": "lkd25103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D29",
+      "time": "2026-12-03T10:39:09.824+07:00",
+      "epoch": 1796269149.817,
+      "user": "lkd29103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D29",
+      "time": "2026-12-03T10:39:09.831+07:00",
+      "epoch": 1796269149.824,
+      "user": "lkd29103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D31",
+      "time": "2026-12-03T10:39:09.838+07:00",
+      "epoch": 1796269149.831,
+      "user": "lkd31103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D31",
+      "time": "2026-12-03T10:39:09.845+07:00",
+      "epoch": 1796269149.839,
+      "user": "lkd31103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D35",
+      "time": "2026-12-03T10:39:09.851+07:00",
+      "epoch": 1796269149.845,
+      "user": "lkd35103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D35",
+      "time": "2026-12-03T10:39:09.858+07:00",
+      "epoch": 1796269149.852,
+      "user": "lkd35103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D60",
+      "time": "2026-12-03T10:39:09.864+07:00",
+      "epoch": 1796269149.859,
+      "user": "lkd60103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D60",
+      "time": "2026-12-03T10:39:09.872+07:00",
+      "epoch": 1796269149.865,
+      "user": "lkd60103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D120",
+      "time": "2026-12-03T10:39:09.902+07:00",
+      "epoch": 1796269149.872,
+      "user": "lkd120103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D120",
+      "time": "2026-12-03T10:39:09.934+07:00",
+      "epoch": 1796269149.903,
+      "user": "lkd120103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D170",
+      "time": "2026-12-03T10:39:09.941+07:00",
+      "epoch": 1796269149.935,
+      "user": "lkd170103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D170",
+      "time": "2026-12-03T10:39:09.964+07:00",
+      "epoch": 1796269149.941,
+      "user": "lkd170103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D175",
+      "time": "2026-12-03T10:39:09.971+07:00",
+      "epoch": 1796269149.965,
+      "user": "lkd175103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D175",
+      "time": "2026-12-03T10:39:09.978+07:00",
+      "epoch": 1796269149.971,
+      "user": "lkd175103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D178",
+      "time": "2026-12-03T10:39:09.985+07:00",
+      "epoch": 1796269149.978,
+      "user": "lkd178103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D178",
+      "time": "2026-12-03T10:39:09.990+07:00",
+      "epoch": 1796269149.985,
+      "user": "lkd178103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D180",
+      "time": "2026-12-03T10:39:09.997+07:00",
+      "epoch": 1796269149.991,
+      "user": "lkd180103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D180",
+      "time": "2026-12-03T10:39:10.003+07:00",
+      "epoch": 1796269149.997,
+      "user": "lkd180103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D182",
+      "time": "2026-12-03T10:39:10.010+07:00",
+      "epoch": 1796269150.003,
+      "user": "lkd182103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D182",
+      "time": "2026-12-03T10:39:10.041+07:00",
+      "epoch": 1796269150.011,
+      "user": "lkd182103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D185",
+      "time": "2026-12-03T10:39:10.049+07:00",
+      "epoch": 1796269150.042,
+      "user": "lkd185103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D185",
+      "time": "2026-12-03T10:39:10.074+07:00",
+      "epoch": 1796269150.049,
+      "user": "lkd185103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D190",
+      "time": "2026-12-03T10:39:10.081+07:00",
+      "epoch": 1796269150.074,
+      "user": "lkd190103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "D190",
+      "time": "2026-12-03T10:39:10.088+07:00",
+      "epoch": 1796269150.082,
+      "user": "lkd190103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "X1",
+      "time": "2026-12-03T10:39:10.095+07:00",
+      "epoch": 1796269150.089,
+      "user": "lkx1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "X1",
+      "time": "2026-12-03T10:39:10.102+07:00",
+      "epoch": 1796269150.096,
+      "user": "lkx1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "X2",
+      "time": "2026-12-03T10:39:10.108+07:00",
+      "epoch": 1796269150.103,
+      "user": "lkx2103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "X2",
+      "time": "2026-12-03T10:39:10.115+07:00",
+      "epoch": 1796269150.108,
+      "user": "lkx2103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "W1",
+      "time": "2026-12-03T10:39:10.122+07:00",
+      "epoch": 1796269150.115,
+      "user": "lkw1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #1"
+    },
+    {
+      "exp": "W1",
+      "time": "2026-12-03T10:39:10.128+07:00",
+      "epoch": 1796269150.122,
+      "user": "lkw1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "lock wrong #2 (t0)"
+    },
+    {
+      "exp": "D5",
+      "time": "2026-12-03T10:39:14.786+07:00",
+      "epoch": 1796269154.78,
+      "user": "lkd5103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 5.0
+    },
+    {
+      "exp": "D25",
+      "time": "2026-12-03T10:39:34.816+07:00",
+      "epoch": 1796269174.811,
+      "user": "lkd25103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 25.0
+    },
+    {
+      "exp": "D29",
+      "time": "2026-12-03T10:39:38.831+07:00",
+      "epoch": 1796269178.825,
+      "user": "lkd29103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 29.001
+    },
+    {
+      "exp": "D31",
+      "time": "2026-12-03T10:39:40.845+07:00",
+      "epoch": 1796269180.84,
+      "user": "lkd31103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 31.001
+    },
+    {
+      "exp": "D35",
+      "time": "2026-12-03T10:39:44.859+07:00",
+      "epoch": 1796269184.853,
+      "user": "lkd35103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 35.001
+    },
+    {
+      "exp": "D60",
+      "time": "2026-12-03T10:40:09.872+07:00",
+      "epoch": 1796269209.866,
+      "user": "lkd60103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 60.001
+    },
+    {
+      "exp": "W1",
+      "time": "2026-12-03T10:40:10.130+07:00",
+      "epoch": 1796269210.123,
+      "user": "lkw1103909@hw06.test",
+      "password": "wrong",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "wrong while locked",
+      "since_t0_s": 60.001
+    },
+    {
+      "exp": "D120",
+      "time": "2026-12-03T10:41:09.910+07:00",
+      "epoch": 1796269269.904,
+      "user": "lkd120103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 120.001
+    },
+    {
+      "exp": "D170",
+      "time": "2026-12-03T10:41:59.968+07:00",
+      "epoch": 1796269319.942,
+      "user": "lkd170103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 170.001
+    },
+    {
+      "exp": "D175",
+      "time": "2026-12-03T10:42:04.978+07:00",
+      "epoch": 1796269324.972,
+      "user": "lkd175103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 175.001
+    },
+    {
+      "exp": "D178",
+      "time": "2026-12-03T10:42:07.992+07:00",
+      "epoch": 1796269327.986,
+      "user": "lkd178103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "single correct probe",
+      "since_t0_s": 178.001
+    },
+    {
+      "exp": "D180",
+      "time": "2026-12-03T10:42:10.004+07:00",
+      "epoch": 1796269329.998,
+      "user": "lkd180103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": "single correct probe",
+      "since_t0_s": 180.0
+    },
+    {
+      "exp": "D182",
+      "time": "2026-12-03T10:42:12.018+07:00",
+      "epoch": 1796269332.012,
+      "user": "lkd182103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": "single correct probe",
+      "since_t0_s": 182.001
+    },
+    {
+      "exp": "D185",
+      "time": "2026-12-03T10:42:15.056+07:00",
+      "epoch": 1796269335.05,
+      "user": "lkd185103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": "single correct probe",
+      "since_t0_s": 185.001
+    },
+    {
+      "exp": "D190",
+      "time": "2026-12-03T10:42:20.088+07:00",
+      "epoch": 1796269340.083,
+      "user": "lkd190103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": "single correct probe",
+      "since_t0_s": 190.001
+    },
+    {
+      "exp": "X1",
+      "time": "2026-12-03T10:42:30.103+07:00",
+      "epoch": 1796269350.097,
+      "user": "lkx1103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "after expiry: wrong",
+      "since_t0_s": 200.001
+    },
+    {
+      "exp": "X2",
+      "time": "2026-12-03T10:42:30.115+07:00",
+      "epoch": 1796269350.109,
+      "user": "lkx2103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": "after expiry step 1",
+      "since_t0_s": 200.001
+    },
+    {
+      "exp": "W1",
+      "time": "2026-12-03T10:42:30.129+07:00",
+      "epoch": 1796269350.122,
+      "user": "lkw1103909@hw06.test",
+      "password": "correct",
+      "status": 200,
+      "message": "Login successful",
+      "note": "correct at t0+200",
+      "since_t0_s": 200.0
+    },
+    {
+      "exp": "X1",
+      "time": "2026-12-03T10:42:31.103+07:00",
+      "epoch": 1796269351.097,
+      "user": "lkx1103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "after expiry: correct",
+      "since_t0_s": 201.001
+    },
+    {
+      "exp": "X2",
+      "time": "2026-12-03T10:42:31.113+07:00",
+      "epoch": 1796269351.109,
+      "user": "lkx2103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "after expiry step 2",
+      "since_t0_s": 201.001
+    },
+    {
+      "exp": "X2",
+      "time": "2026-12-03T10:42:32.116+07:00",
+      "epoch": 1796269352.109,
+      "user": "lkx2103909@hw06.test",
+      "password": "wrong",
+      "status": 401,
+      "message": "Invalid email or password",
+      "note": "after expiry step 3",
+      "since_t0_s": 202.001
+    },
+    {
+      "exp": "X2",
+      "time": "2026-12-03T10:42:33.115+07:00",
+      "epoch": 1796269353.109,
+      "user": "lkx2103909@hw06.test",
+      "password": "correct",
+      "status": 403,
+      "message": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "note": "after expiry step 4",
+      "since_t0_s": 203.0
+    }
+  ]
+}

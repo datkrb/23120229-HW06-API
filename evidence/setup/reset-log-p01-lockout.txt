@@ -1,0 +1,4 @@
+﻿2026-12-03T10:38:51.9276920+07:00 | 1. Tiến trình Newman đang chạy: 0
+2026-12-03T10:38:55.5153890+07:00 | 2. stop.ps1 xong; cổng 3000 LISTEN: False
+2026-12-03T10:39:03.8396196+07:00 | 3. start.ps1 xong; backend PID 6096 khởi động lúc 2026-12-03T10:38:58.1487438+07:00
+2026-12-03T10:39:03.9930845+07:00 | 4. GET /api/products -> 5 sản phẩm (kỳ vọng 5 sau seed)
