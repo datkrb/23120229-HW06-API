@@ -13,11 +13,11 @@ Lập ở P00 (chat thực hiện B) ngày 2026-12-03, Asia/Saigon. Nguồn: đ�
 |---|---|---|---|---|---|
 | M01 | AI-first: dẫn AI qua **từng bước** kỹ thuật, không 1 prompt chung | §2 tr.1 | prompt từng bước trong AI log | bắt buộc | chưa làm |
 | M02 | Human review mọi kết quả AI; không nộp output thô | §2 tr.1–2 | bảng audit + bản sửa + checklist SV | bắt buộc | SV làm (AI soạn nháp); checklist P01 `review/p01-student-checklist.md` |
-| M03 | Log đầy đủ quá trình dùng AI; khuyến khích Agent Skill tự động hóa | §2 tr.2 | `ai-log/execution/chat-b/` | bắt buộc (log) | đang làm (EXEC-P00) |
+| M03 | Log đầy đủ quá trình dùng AI; khuyến khích Agent Skill tự động hóa | §2 tr.2 | `ai-log/execution/chat-b/` | bắt buộc (log) | đang làm (EXEC-P00, P01, P02; prompt/output subagent P02 ở `ai-draft/api1-login/step*.md`) |
 | M04 | Toàn bộ quy trình viết dạng text (Markdown) | §2 tr.2; Policies "File Format" | các `.md` | bắt buộc | đang làm |
 | M05 | SUT EShop, spec `api_specification.md`, SEC-01…SEC-07 | §4 tr.2–3 | `evidence/setup/api-contract.md` | bối cảnh | xong (AI) P00 |
 | M06 | Chọn 3 API, mỗi API 1 pool A/B/C (không Pool D); không trùng bộ ba với thành viên nhóm | §5 tr.3–4 | bảng chọn API trong report | bắt buộc | đã chốt; **SV xác nhận không trùng nhóm** |
-| M07 | Mỗi API: AI sinh test case từng bước, mục tiêu **≥35/API**; phủ domain partition mọi tham số, state transition (FR-10 + hủy), security SEC-01…07 (SQLi, IDOR, role escalation), schema validation | §6.1 tr.4 | `ai-draft/` bản AI đầu nguyên văn ×3 | bắt buộc | chưa làm |
+| M07 | Mỗi API: AI sinh test case từng bước, mục tiêu **≥35/API**; phủ domain partition mọi tham số, state transition (FR-10 + hủy), security SEC-01…07 (SQLi, IDOR, role escalation), schema validation | §6.1 tr.4 | `ai-draft/` bản AI đầu nguyên văn ×3 | bắt buộc | đang làm: API 1 bản AI đầu xong (P02) — `ai-draft/api1-login/` 5 bước nguyên văn, 43 case `API1-AI-001…043`, `api1-ai-draft.json`, `coverage-check.md`; subagent cô lập (chỉ đọc spec/SRS/openapi.yaml/A1–A15 trích/slide-notes). API 2, 3 chưa làm |
 | M08 | Audit: gắn VALID/INVALID/INCOMPLETE + lý do; sửa case sai/thiếu | §6.2 tr.4 | bảng audit ×3 + bản sửa | bắt buộc | chưa làm |
 | M09 | Extend: **≥5 case/API** tự thêm (nhất là security/state) + giải thích vì sao AI bỏ sót | §6.3 tr.4 | bảng extend ×3 | bắt buộc | chưa làm |
 | M10 | Execute bằng Postman + Newman; **mọi request** có `X-Student-Id: 23120229` (pre-request script); Newman/HTML report | §6.4 tr.4 | collection `.json`, environment, Newman HTML | bắt buộc | đang làm: khung collection + env + pre-request `X-Student-Id` + Setup fixture (P01, smoke 41 req/110 assertion/0 fail, 100% header); test case chưa có |
@@ -39,7 +39,7 @@ Lập ở P00 (chat thực hiện B) ngày 2026-12-03, Asia/Saigon. Nguồn: đ�
 | M26 | ZIP: CI/CD report ngắn + 2 run mẫu (ảnh, link) | §14 tr.7 | `ci-report.md` | bắt buộc | chưa làm |
 | M27 | ZIP: **Excel** test case + test summary (Policies: bảng Excel phải chép vào Markdown) | §14 tr.7; Policies "Format Transitions" | `.xlsx` + bảng MD | bắt buộc | chưa làm |
 | M28 | ZIP: sơ đồ generator + pseudocode (PNG/Mermaid + `.md`/`.py`) | §14 tr.7 | `generator/` | bắt buộc | SV vẽ sơ đồ |
-| M29 | ZIP: OpenAPI từ spec (`.yaml`/`.json`); nếu AI sinh thì **audit** | §14 tr.7 | `openapi/openapi.ai-draft.yaml` → bản audit | tùy chọn | xong (AI): draft P00 + audit `openapi/openapi-audit.md` + bản sửa `openapi/openapi.yaml` (P01); chờ SV review + quyết định giả định A1–A15 |
+| M29 | ZIP: OpenAPI từ spec (`.yaml`/`.json`); nếu AI sinh thì **audit** | §14 tr.7 | `openapi/openapi.ai-draft.yaml` → bản audit | tùy chọn | xong (AI): draft P00 + audit `openapi/openapi-audit.md` + bản sửa `openapi/openapi.yaml` (P01); giả định A1–A15 SV chấp nhận cả 15 (2026-12-03, P02); audit §A chờ SV review |
 | M30 | ZIP: bug report + ảnh issue trên GitHub Issues | §14 tr.7 | `bug-report.md`, ảnh | bắt buộc | chưa làm |
 | M31 | ZIP: AI Critique + AI Audit Report (MD + PDF) | §14 tr.7 | `ai-critique.*`, `ai-audit.*` | bắt buộc | chưa làm |
 | M32 | ZIP: git commit log (text) | §14 tr.7 | `git-log.txt` | bắt buộc | chưa làm |
