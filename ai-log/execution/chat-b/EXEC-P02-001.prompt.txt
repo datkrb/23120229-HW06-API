@@ -1,0 +1,30 @@
+Vai trò: Chat thực hiện. HW06 — bước P02 (tiếp nối P01, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P02-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P01 và chấp nhận (commit `d6c6cb7…646e710`; audit 36 phần tử; smoke 41 request / 110 assertion / 0 fail).
+
+**Quyết định của sinh viên (2026-12-03, trả lời trong chat A, nguyên văn: "Chấp nhận cả 15"):** chấp nhận cả 15 giả định oracle A1–A15 trong `openapi/openapi-audit.md` §B theo đúng phương án đề xuất, không đổi mục nào.
+
+Bước này (P02 — **API 1 `POST /api/login` (Pool A, FR-02): chỉ sinh bản AI đầu**; chưa audit, chưa extend, chưa chạy):
+
+1. **Ghi quyết định SV** vào `review/p01-student-checklist.md` (mục (a): trạng thái "SV chấp nhận cả 15 — 2026-12-03, trả lời trong chat A") và `openapi/openapi-audit.md` §B (cột/ghi chú trạng thái `accepted`); trong `openapi/openapi.yaml` đổi trạng thái `x-assumption` sang accepted (không đổi nội dung oracle); chạy lại `_tools/HW06/check_openapi.js`. Commit `docs(review): student accepts oracle assumptions A1-A15`.
+
+2. **Sinh test case bằng subagent cô lập** (đề §6.1: sinh từng bước, không một prompt chung):
+   - Tạo một subagent ngữ cảnh trắng (Agent tool, general-purpose). Chỉ cho phép đọc: `eshop-sut/api_specification.md`, `eshop-sut/README.md` (FR-02 và bảng SEC-01…SEC-07), `HW06/openapi/openapi.yaml`, `HW06/openapi/openapi-audit.md` §B (giả định đã chấp nhận), `HW06/docs/slide-notes.md` (kỹ thuật). **Cấm** đọc: `backend/server.js` và mọi mã SUT, `evidence/setup/api-contract.md`, `_tools/HW06/work/`, probe/kết quả Newman, thư mục HW05, Postman collection. Nói rõ điều cấm trong prompt và yêu cầu subagent liệt kê tệp đã đọc ở cuối mỗi bước. Mục đích: bản AI đầu không bị dẫn bởi hành vi thật/bug đã biết, để P03 trả lời được "AI bỏ sót gì, vì sao".
+   - Năm bước, **mỗi bước một prompt riêng** gửi tiếp cho cùng subagent (SendMessage), input bước sau = output bước trước:
+     1. Mô hình tham số + domain partition (email, password, body/Content-Type, header): lớp hợp lệ/không hợp lệ, biên, giá trị đại diện.
+     2. Mô hình trạng thái lockout theo FR-02 (3 lần sai liên tiếp, khóa 30 s, đăng nhập đúng reset bộ đếm, sau khi hết khóa) + A14/A15: bảng trạng thái, chuyển hợp lệ/không hợp lệ, đường cần phủ.
+     3. Ma trận security SEC-01…SEC-07 + OWASP API Top 10 áp dụng cho login (SQLi, lộ dữ liệu nhạy cảm trong response, user enumeration, brute force, JWT…); mục không áp dụng ghi N/A có lý do.
+     4. Schema/contract response (200, 400, 401, 403-khóa) từ `openapi.yaml`: trường bắt buộc, kiểu, trường cấm (`password`, `reset_token`), Content-Type.
+     5. Gộp thành bộ test case **≥35**: `ID (API1-AI-001…) | kỹ thuật | FR/SEC | precondition | request (header + body) | bước | expected status | expected body/schema | nguồn oracle (SRS/spec/A#) | priority`. Ca phụ thuộc thời gian (khóa 30 s) ghi rõ thời điểm chờ.
+   - Lưu **nguyên văn** từng prompt và output vào `HW06/ai-draft/api1-login/` (`step1-partition.md` … `step5-test-cases.md`, mỗi tệp có phần Prompt + Output), bản máy đọc `api1-ai-draft.json` (hoặc CSV) chuyển từ bước 5 — không sửa nội dung. Ghi model/công cụ và thời gian Asia/Saigon thật.
+   - Bạn **không** tự viết/sửa case. Nếu bước 5 ra <35 case hoặc sai định dạng, được gửi **một** prompt bổ sung cho subagent (lưu `step5b-...md`, ghi lý do).
+
+3. **Kiểm độ phủ (không phải audit)** `ai-draft/api1-login/coverage-check.md`: số case theo kỹ thuật; partition nào của bước 1 có/không có case; chuyển trạng thái nào của bước 2 có/không có case; SEC-01…07 → case ID; schema 200/lỗi → case ID; giả định A# được dùng ở case nào. Chỉ liệt kê khoảng trống làm đầu vào P03, **không** gán VALID/INVALID/INCOMPLETE và không đối chiếu hành vi thật.
+
+4. Cập nhật `working-context.md`, `submission-manifest.md`. Commit `feat(api1): ai generated test cases (draft)` (tách commit cho bước 1 nếu cần).
+
+Không: chạy case với SUT, thêm request vào collection, audit/extend, push, đăng issue, sửa SUT, cài gói mới.
+
+Tiêu chí kiểm tra: quyết định SV đã ghi + `check_openapi` OK; 5 bước có 5 prompt riêng, lưu nguyên văn; subagent không đọc tệp bị cấm (danh sách tệp đã đọc); bản AI đầu ≥35 case đủ cột; coverage-check chỉ ra khoảng trống; commit từng bước.
+AI log: thêm `EXEC-P02-001`… (prompt nguyên văn này, output nguyên văn của bạn; prompt/output của subagent tham chiếu tới tệp trong `ai-draft/api1-login/`), thời gian thật, `partial` + `missing` nếu thiếu.
+Checkpoint: tệp tạo/sửa, số case theo kỹ thuật, khoảng trống phủ chính, xác nhận cô lập subagent, giới hạn, việc của SV, log ID, commit hash. Dừng sau P02.
