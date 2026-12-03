@@ -1,0 +1,35 @@
+Vai trò: Chat thực hiện. HW06 — bước P01 (tiếp nối P00, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P01-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P00 và chấp nhận (6 commit `a832547…993a291`; check_openapi chạy lại OK; SUT không đổi). Hai điểm cần lưu ý từ P00: thời gian khóa tài khoản chưa đo lại; OpenAPI mới chỉ kiểm cú pháp.
+
+Bước này (P01 — audit OpenAPI + khung collection; **chưa** sinh test case cho 3 API):
+
+1. **Đo lại lockout** (cần cho test trạng thái API 1): một user tự đăng ký riêng, đo số lần sai tới 403, thời gian khóa (khoảng chặn trên/dưới), việc đăng nhập đúng có reset bộ đếm không, request thiếu `password` có tính là sai không, và hành vi sau khi hết khóa. Script ở `_tools/HW06/`, kết quả bổ sung vào `evidence/setup/api-contract.md` (mục mới, giữ nguyên các mục cũ). Ghi đây là quan sát, oracle vẫn là FR-02 (3 lần, 30 s).
+
+2. **Audit OpenAPI nháp** (`openapi/openapi.ai-draft.yaml` giữ nguyên làm bản AI đầu):
+   - Lập `openapi/openapi-audit.md`: mỗi operation/schema (ít nhất 3 API đã chốt + precondition) một dòng `phần tử | nội dung bản AI | VALID/INVALID/INCOMPLETE | lý do có nguồn (spec mục, SRS FR/SEC, slide trang, probe ID) | bản sửa`. Phân biệt rõ: lệch với **spec/SRS** (sửa) và lệch với **implementation** (không sửa OpenAPI theo bug; ghi là bug candidate).
+   - Chỗ spec/SRS không quy định (mã lỗi 400/401/403/404, 403 vs 404 khi hủy đơn người khác, kiểu id sai, thông báo lỗi, response khi bị khóa…): **không tự chốt thành oracle**. Đưa vào bảng `Giả định oracle cần SV quyết định` trong `openapi/openapi-audit.md`, mỗi mục có phương án đề xuất + căn cứ (chuẩn HTTP/slide API tr.17, tr.22, tr.24, OWASP) và hệ quả đối với test (case nào sẽ phụ thuộc).
+   - Sinh `openapi/openapi.yaml` (bản đã sửa) — mục giả định ghi bằng `x-assumption` hoặc mô tả, để sau khi SV quyết định chỉ cần cập nhật một chỗ. Response 200 của login phải mô tả shape **theo SRS** (không có `password`/`reset_token`), không chép shape implementation.
+   - Kiểm cú pháp bằng `_tools/HW06/check_openapi.js`; cài validator OpenAPI đầy đủ thì **không** (chưa được phép) — ghi giới hạn.
+   - Commit riêng: `docs(openapi): audit ai draft` rồi `feat(openapi): corrected spec`.
+
+3. **Khung Postman collection** (Collection v2.1, chỉnh được trong Postman app, chạy được bằng Newman):
+   - `postman/HW06-23120229.postman_collection.json`, `postman/local.postman_environment.json` (`baseUrl=http://localhost:3000`, `studentId=23120229`, tài khoản seed; không đưa secret thật nào khác).
+   - **Pre-request script cấp collection**: gắn header `X-Student-Id: {{studentId}}` cho mọi request và `console.log` giá trị header + method + URL (để SV chụp Postman Console). Test script cấp collection kiểm header đã được gửi (`pm.request.headers`).
+   - Biến/helper dùng chung (collection variables hoặc script cấp collection): schema JSON lấy từ `openapi/openapi.yaml` cho các response cần (login 200/lỗi, cancel, admin status, order) để test dùng `pm.response.to.have.jsonSchema(...)`; hàm tiện ích tạo user/đơn.
+   - Folder `00 Setup` (fixture tự đủ, không phụ thuộc id cố định): đăng ký user A/B riêng mỗi run (email có hậu tố run-id), login user A, B, admin, tạo đơn ở **đủ 5 trạng thái** (pending, confirmed, shipping, delivered, canceled) cho cả API 2 và API 3, lưu id vào biến. Ghi chú: precondition dùng chính API 3 nên nếu API 3 lỗi thì case phụ thuộc phải báo blocked, không phải pass/fail — đưa cơ chế này vào helper (vd. biến `fixtureOk`).
+   - Folder trống có mô tả cho `API1 Login`, `API2 Cancel`, `API3 Admin status` (test case sẽ thêm ở P02+).
+   - Mẫu data file `postman/data/` (CSV/JSON) cho data-driven run sau này — chỉ khung cột, chưa có dữ liệu test.
+   - Script reset SUT `_tools/HW06/reset_sut.ps1` (stop → start, chờ `:3000`, ghi log bước) — tái dùng ý `_tools/HW05/reset_sut.ps1` nếu phù hợp.
+   - Smoke: reset SUT rồi chạy `npx newman run … -e … -r cli,htmlextra,json` (report vào `_tools/HW06/work/newman-smoke-p01/`, không phải report nộp). Kiểm: mọi request của Setup thành công, header có mặt trong mọi request (đọc từ JSON report), schema helper hoạt động (thêm 1 assertion âm tạm thời để chứng minh nó bắt lỗi rồi bỏ, ghi lại).
+   - Commit: `feat(postman): collection skeleton, env, X-Student-Id pre-request`, `test(postman): setup fixtures smoke`.
+
+4. **Checklist SV** `review/p01-student-checklist.md`: (a) duyệt bảng giả định oracle; (b) hướng dẫn **SV tự** import collection + environment vào Postman app, chạy 1 request, mở Postman Console và chụp ảnh header `X-Student-Id` (đề §11 — AI không chụp thay); (c) quyết định dùng Postman cloud (workspace/monitor/mock) hay không.
+
+5. Cập nhật `working-context.md` và `submission-manifest.md` (trạng thái các mục liên quan).
+
+Không: sinh test case 3 API, push, đăng issue, đăng nhập Postman cloud, sửa SUT, cài gói mới ngoài `HW06/package.json` hiện có (nếu cần gói khác, dừng và hỏi qua checkpoint).
+
+Tiêu chí kiểm tra: lockout có số liệu thật; mỗi phần tử OpenAPI có verdict + nguồn; `openapi.yaml` parse OK, 0 `$ref` hỏng; login 200 theo SRS; giả định oracle tách riêng, không ngầm chốt; collection import được bằng Newman, Setup tạo đủ 5 trạng thái đơn, 100% request có `X-Student-Id`; schema helper bắt được ca âm; commit từng bước.
+AI log: thêm `EXEC-P01-001`… vào `prompt_log.jsonl` (prompt nguyên văn này, output nguyên văn, thời gian Asia/Saigon thật, `partial` + `missing` nếu thiếu).
+Checkpoint: tệp tạo/sửa, kết quả lockout, thống kê verdict OpenAPI, danh sách giả định chờ SV, kết quả smoke Newman (số request/assertion, pass/fail), giới hạn, việc của SV, log ID, commit hash. Dừng sau P01.
