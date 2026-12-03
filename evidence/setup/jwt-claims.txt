@@ -1,0 +1,2 @@
+test@eshop.com header: {'alg': 'HS256', 'typ': 'JWT'} payload: {'id': 2, 'role': 'user', 'iat': 1796265132}
+admin@eshop.com header: {'alg': 'HS256', 'typ': 'JWT'} payload: {'id': 1, 'role': 'admin', 'iat': 1796265132}

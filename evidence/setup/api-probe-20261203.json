@@ -1,0 +1,1401 @@
+{
+  "meta": {
+    "run": "093146",
+    "base": "http://localhost:3000",
+    "x_student_id": "23120229",
+    "accounts": {
+      "A": "p00a093146@hw06.test",
+      "B": "p00b093146@hw06.test",
+      "C": "p00c093146@hw06.test",
+      "password_registered": "Hw06Probe1!",
+      "seed_user": "test@eshop.com",
+      "seed_admin": "admin@eshop.com"
+    },
+    "orders": {
+      "o1": 2,
+      "o2": 3,
+      "o3": 4,
+      "o4": 5,
+      "o5": 6
+    },
+    "started": "2026-12-03T09:31:46+07:00",
+    "finished": "2026-12-03T09:31:46+07:00"
+  },
+  "steps": [
+    {
+      "id": "R1",
+      "group": "register",
+      "name": "register user A",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/register",
+        "body": {
+          "name": "HW06 Probe A",
+          "email": "p00a093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 142.41,
+      "response": "{\"message\":\"User registered successfully\",\"id\":3}"
+    },
+    {
+      "id": "R2",
+      "group": "register",
+      "name": "register duplicate email A",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/register",
+        "body": {
+          "name": "HW06 Probe A",
+          "email": "p00a093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 8.82,
+      "response": "{\"message\":\"User registered successfully\",\"id\":4}"
+    },
+    {
+      "id": "R3",
+      "group": "register",
+      "name": "register user B",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/register",
+        "body": {
+          "name": "HW06 Probe B",
+          "email": "p00b093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 8.54,
+      "response": "{\"message\":\"User registered successfully\",\"id\":5}"
+    },
+    {
+      "id": "R4",
+      "group": "register",
+      "name": "register user C (lockout probe)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/register",
+        "body": {
+          "name": "HW06 Probe C",
+          "email": "p00c093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 28.03,
+      "response": "{\"message\":\"User registered successfully\",\"id\":6}"
+    },
+    {
+      "id": "L1",
+      "group": "login",
+      "name": "login user A (registered) OK",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00a093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 33.07,
+      "response": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOi...<JWT-REDACTED>\",\"user\":{\"id\":3,\"name\":\"HW06 Probe A\",\"email\":\"p00a093146@hw06.test\",\"password\":\"Hw06Probe1!\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+    },
+    {
+      "id": "L2",
+      "group": "login",
+      "name": "login user B OK",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00b093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 26.22,
+      "response": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOi...<JWT-REDACTED>\",\"user\":{\"id\":5,\"name\":\"HW06 Probe B\",\"email\":\"p00b093146@hw06.test\",\"password\":\"Hw06Probe1!\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+    },
+    {
+      "id": "L3",
+      "group": "login",
+      "name": "login seed user test@eshop.com OK",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "test@eshop.com",
+          "password": "Test1234!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 7.41,
+      "response": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOi...<JWT-REDACTED>\",\"user\":{\"id\":2,\"name\":\"Test User\",\"email\":\"test@eshop.com\",\"password\":\"Test1234!\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+    },
+    {
+      "id": "L4",
+      "group": "login",
+      "name": "login seed admin OK",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "admin@eshop.com",
+          "password": "Admin123!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.05,
+      "response": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOi...<JWT-REDACTED>\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+    },
+    {
+      "id": "L5",
+      "group": "login",
+      "name": "login unknown email",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "nobody093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 8.82,
+      "response": "{\"error\":\"Invalid email or password\"}"
+    },
+    {
+      "id": "L6",
+      "group": "login",
+      "name": "login empty body {}",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {},
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.41,
+      "response": "{\"error\":\"Invalid email or password\"}"
+    },
+    {
+      "id": "L7",
+      "group": "login",
+      "name": "login missing password",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00c093146@hw06.test"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 7.16,
+      "response": "{\"error\":\"Invalid email or password\"}"
+    },
+    {
+      "id": "L8",
+      "group": "login",
+      "name": "login malformed JSON",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": "{\"email\": \"x@y.z\", ",
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 400,
+      "content_type": "text/html; charset=utf-8",
+      "elapsed_ms": 10.62,
+      "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>SyntaxError: Expected double-quoted property name in JSON at position 19 (line 1 column 20)<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at parse (D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\body-parser\\lib\\types\\json.js:72:19)<br> &nbsp; &nbsp;at D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\body-parser\\lib\\read.js:162:18<br> &nbsp; &nbsp;at AsyncResource.runInAsyncScope (node:async_hooks:214:14)<br> &nbsp; &nbsp;at invokeCallback (D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\raw-body\\index.js:238:16)<br> &nbsp; &nbsp;at done (D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\raw-body\\index.js:227:7)<br> &nbsp; &nbsp;at IncomingMessage.onEnd (D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\raw-body\\index.js:287:7)<br> &nbsp; &nbsp;at IncomingMessage.emit (node:events:519:28)<br> &nbsp; &nbsp;at endReadableNT (node:internal/streams/readable:1698:12)<br> &nbsp; &nbsp;at process.processTicksAndRejections (node:internal/process/task_queues:90:21)</pre>\n</body>\n</html>\n"
+    },
+    {
+      "id": "L9",
+      "group": "login",
+      "name": "user C wrong password #1",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00c093146@hw06.test",
+          "password": "Wrong1234!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.32,
+      "response": "{\"error\":\"Invalid email or password\"}"
+    },
+    {
+      "id": "L10",
+      "group": "login",
+      "name": "user C wrong password #2",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00c093146@hw06.test",
+          "password": "Wrong1234!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 17.91,
+      "response": "{\"error\":\"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"}"
+    },
+    {
+      "id": "L11",
+      "group": "login",
+      "name": "user C wrong password #3",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00c093146@hw06.test",
+          "password": "Wrong1234!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.24,
+      "response": "{\"error\":\"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"}"
+    },
+    {
+      "id": "L12",
+      "group": "login",
+      "name": "user C correct password right after 3 wrong",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "p00c093146@hw06.test",
+          "password": "Hw06Probe1!"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.06,
+      "response": "{\"error\":\"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"}"
+    },
+    {
+      "id": "P1",
+      "group": "products",
+      "name": "list products",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/products",
+        "body": null,
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.91,
+      "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+    },
+    {
+      "id": "C1",
+      "group": "cart",
+      "name": "add to cart no token",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.35,
+      "response": "{\"error\":\"Unauthorized\"}"
+    },
+    {
+      "id": "K0",
+      "group": "checkout",
+      "name": "checkout with empty cart (user B)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "total_amount": 1000,
+          "shipping_address": "x"
+        },
+        "auth": "Bearer <JWT-REDACTED:B>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 31.35,
+      "response": "{\"message\":\"Checkout successful\",\"orderId\":1}"
+    },
+    {
+      "id": "C-o1",
+      "group": "cart",
+      "name": "add to cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 24.99,
+      "response": "{\"message\":\"Added to cart\"}"
+    },
+    {
+      "id": "C-o1g",
+      "group": "cart",
+      "name": "get cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/cart",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.19,
+      "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}]"
+    },
+    {
+      "id": "K-o1",
+      "group": "checkout",
+      "name": "checkout (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "total_amount": 30000000,
+          "shipping_address": "227 Nguyen Van Cu, Q5, TP.HCM"
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 11.21,
+      "response": "{\"message\":\"Checkout successful\",\"orderId\":2}"
+    },
+    {
+      "id": "M1",
+      "group": "orders",
+      "name": "my-orders user A",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/my-orders",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.64,
+      "response": "[{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}]"
+    },
+    {
+      "id": "M2",
+      "group": "orders",
+      "name": "my-orders no token",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/my-orders",
+        "body": null,
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.14,
+      "response": "{\"error\":\"Unauthorized\"}"
+    },
+    {
+      "id": "G1",
+      "group": "orders",
+      "name": "GET own order (A→o1)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/2",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.24,
+      "response": "{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "G2",
+      "group": "orders",
+      "name": "GET other's order (B→o1) [BOLA read]",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/2",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:B>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.03,
+      "response": "{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "G3",
+      "group": "orders",
+      "name": "GET nonexistent order",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/999999",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.72,
+      "response": "{\"error\":\"Order not found\"}"
+    },
+    {
+      "id": "G4",
+      "group": "orders",
+      "name": "GET order no token",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/2",
+        "body": null,
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 15.07,
+      "response": "{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "X1",
+      "group": "cancel",
+      "name": "cancel no token (o1)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/2/cancel",
+        "body": null,
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 14.35,
+      "response": "{\"error\":\"Unauthorized\"}"
+    },
+    {
+      "id": "X2",
+      "group": "cancel",
+      "name": "cancel by other user B (o1 pending) [BOLA]",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/2/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:B>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.51,
+      "response": "{\"error\":\"Order not found\"}"
+    },
+    {
+      "id": "X2r",
+      "group": "cancel",
+      "name": "read back o1 after X2",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/2",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.85,
+      "response": "{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "C-o2",
+      "group": "cart",
+      "name": "add to cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.99,
+      "response": "{\"message\":\"Added to cart\"}"
+    },
+    {
+      "id": "C-o2g",
+      "group": "cart",
+      "name": "get cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/cart",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.79,
+      "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}]"
+    },
+    {
+      "id": "K-o2",
+      "group": "checkout",
+      "name": "checkout (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "total_amount": 30000000,
+          "shipping_address": "227 Nguyen Van Cu, Q5, TP.HCM"
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 11.47,
+      "response": "{\"message\":\"Checkout successful\",\"orderId\":3}"
+    },
+    {
+      "id": "X3",
+      "group": "cancel",
+      "name": "cancel own pending (A→o2)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/3/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 33.27,
+      "response": "{\"message\":\"Order canceled successfully\"}"
+    },
+    {
+      "id": "X3r",
+      "group": "cancel",
+      "name": "read back o2",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/3",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.0,
+      "response": "{\"id\":3,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "X4",
+      "group": "cancel",
+      "name": "cancel again already canceled (o2)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/3/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 400,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.91,
+      "response": "{\"error\":\"Cannot cancel this order.\"}"
+    },
+    {
+      "id": "X5",
+      "group": "cancel",
+      "name": "cancel nonexistent id",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/999999/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 15.33,
+      "response": "{\"error\":\"Order not found\"}"
+    },
+    {
+      "id": "X6",
+      "group": "cancel",
+      "name": "cancel non-numeric id",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/abc/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.43,
+      "response": "{\"error\":\"Order not found\"}"
+    },
+    {
+      "id": "C-o3",
+      "group": "cart",
+      "name": "add to cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.68,
+      "response": "{\"message\":\"Added to cart\"}"
+    },
+    {
+      "id": "C-o3g",
+      "group": "cart",
+      "name": "get cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/cart",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.94,
+      "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}]"
+    },
+    {
+      "id": "K-o3",
+      "group": "checkout",
+      "name": "checkout (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "total_amount": 30000000,
+          "shipping_address": "227 Nguyen Van Cu, Q5, TP.HCM"
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.14,
+      "response": "{\"message\":\"Checkout successful\",\"orderId\":4}"
+    },
+    {
+      "id": "S1",
+      "group": "admin-status",
+      "name": "no token",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/4/status",
+        "body": {
+          "status": "confirmed"
+        },
+        "auth": null,
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.41,
+      "response": "{\"error\":\"Unauthorized\"}"
+    },
+    {
+      "id": "S2",
+      "group": "admin-status",
+      "name": "user token (role user) → confirmed [SEC-03]",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/4/status",
+        "body": {
+          "status": "confirmed"
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.78,
+      "response": "{\"message\":\"Order status updated\"}"
+    },
+    {
+      "id": "S2r",
+      "group": "admin-status",
+      "name": "read back o3 after S2",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/4",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.03,
+      "response": "{\"id\":4,\"user_id\":3,\"total_amount\":30000000,\"status\":\"confirmed\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "S3",
+      "group": "admin-status",
+      "name": "admin GET /api/admin/orders",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/orders",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.55,
+      "response": "[{\"id\":4,\"user_id\":3,\"total_amount\":30000000,\"status\":\"confirmed\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":3,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":1,\"user_id\":5,\"total_amount\":1000,\"status\":\"pending\",\"shipping_address\":\"x\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe B\"}]"
+    },
+    {
+      "id": "S3u",
+      "group": "admin-status",
+      "name": "user GET /api/admin/orders",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/orders",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.65,
+      "response": "[{\"id\":4,\"user_id\":3,\"total_amount\":30000000,\"status\":\"confirmed\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":3,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":1,\"user_id\":5,\"total_amount\":1000,\"status\":\"pending\",\"shipping_address\":\"x\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe B\"}]"
+    },
+    {
+      "id": "C-o4",
+      "group": "cart",
+      "name": "add to cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.81,
+      "response": "{\"message\":\"Added to cart\"}"
+    },
+    {
+      "id": "C-o4g",
+      "group": "cart",
+      "name": "get cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/cart",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.57,
+      "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}]"
+    },
+    {
+      "id": "K-o4",
+      "group": "checkout",
+      "name": "checkout (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "total_amount": 30000000,
+          "shipping_address": "227 Nguyen Van Cu, Q5, TP.HCM"
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 8.93,
+      "response": "{\"message\":\"Checkout successful\",\"orderId\":5}"
+    },
+    {
+      "id": "S4",
+      "group": "admin-status",
+      "name": "admin pending→confirmed (o4)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/5/status",
+        "body": {
+          "status": "confirmed"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.28,
+      "response": "{\"message\":\"Order status updated\"}"
+    },
+    {
+      "id": "S4c",
+      "group": "cancel",
+      "name": "user cancel confirmed (A→o4)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/5/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 26.49,
+      "response": "{\"message\":\"Order canceled successfully\"}"
+    },
+    {
+      "id": "S4r",
+      "group": "cancel",
+      "name": "read back o4",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/5",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.77,
+      "response": "{\"id\":5,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "C-o5",
+      "group": "cart",
+      "name": "add to cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.13,
+      "response": "{\"message\":\"Added to cart\"}"
+    },
+    {
+      "id": "C-o5g",
+      "group": "cart",
+      "name": "get cart (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/cart",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.69,
+      "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}]"
+    },
+    {
+      "id": "K-o5",
+      "group": "checkout",
+      "name": "checkout (A)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "total_amount": 30000000,
+          "shipping_address": "227 Nguyen Van Cu, Q5, TP.HCM"
+        },
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 10.36,
+      "response": "{\"message\":\"Checkout successful\",\"orderId\":6}"
+    },
+    {
+      "id": "S5",
+      "group": "admin-status",
+      "name": "admin pending→confirmed (o5)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/6/status",
+        "body": {
+          "status": "confirmed"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.84,
+      "response": "{\"message\":\"Order status updated\"}"
+    },
+    {
+      "id": "S6",
+      "group": "admin-status",
+      "name": "admin confirmed→shipping (o5)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/6/status",
+        "body": {
+          "status": "shipping"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.42,
+      "response": "{\"message\":\"Order status updated\"}"
+    },
+    {
+      "id": "S6c",
+      "group": "cancel",
+      "name": "user cancel shipping (A→o5)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/orders/6/cancel",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.29,
+      "response": "{\"message\":\"Order canceled successfully\"}"
+    },
+    {
+      "id": "S6r",
+      "group": "cancel",
+      "name": "read back o5",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/6",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.93,
+      "response": "{\"id\":6,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "S7",
+      "group": "admin-status",
+      "name": "admin shipping→delivered (o5)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/6/status",
+        "body": {
+          "status": "delivered"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 9.19,
+      "response": "{\"message\":\"Order status updated\"}"
+    },
+    {
+      "id": "S8",
+      "group": "admin-status",
+      "name": "admin delivered→pending (o5, final state)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/6/status",
+        "body": {
+          "status": "pending"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 400,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.93,
+      "response": "{\"error\":\"Invalid state transition from delivered to pending\"}"
+    },
+    {
+      "id": "S8r",
+      "group": "admin-status",
+      "name": "read back o5",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/6",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 4.8,
+      "response": "{\"id\":6,\"user_id\":3,\"total_amount\":30000000,\"status\":\"delivered\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "S9",
+      "group": "admin-status",
+      "name": "admin invalid status 'foo' (o3)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/4/status",
+        "body": {
+          "status": "foo"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 400,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.83,
+      "response": "{\"error\":\"Invalid state transition from confirmed to foo\"}"
+    },
+    {
+      "id": "S10",
+      "group": "admin-status",
+      "name": "admin missing status body {} (o3)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/4/status",
+        "body": {},
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 400,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 5.81,
+      "response": "{\"error\":\"Invalid state transition from confirmed to undefined\"}"
+    },
+    {
+      "id": "S11",
+      "group": "admin-status",
+      "name": "admin nonexistent id",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/999999/status",
+        "body": {
+          "status": "confirmed"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 6.25,
+      "response": "{\"error\":\"Order not found\"}"
+    },
+    {
+      "id": "S12",
+      "group": "admin-status",
+      "name": "admin pending→delivered skip (o3)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/4/status",
+        "body": {
+          "status": "delivered"
+        },
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 400,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 8.26,
+      "response": "{\"error\":\"Invalid state transition from confirmed to delivered\"}"
+    },
+    {
+      "id": "S12r",
+      "group": "admin-status",
+      "name": "read back o3",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/orders/4",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:A>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 24.11,
+      "response": "{\"id\":4,\"user_id\":3,\"total_amount\":30000000,\"status\":\"confirmed\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\"}"
+    },
+    {
+      "id": "S13",
+      "group": "admin-status",
+      "name": "admin forged token string",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/orders/4/status",
+        "body": {
+          "status": "confirmed"
+        },
+        "auth": "Bearer <JWT-REDACTED:forged>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 15.54,
+      "response": "{\"error\":\"Forbidden\"}"
+    },
+    {
+      "id": "S14",
+      "group": "admin-status",
+      "name": "admin GET /api/admin/orders (final)",
+      "time": "2026-12-03T09:31:46+07:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/orders",
+        "body": null,
+        "auth": "Bearer <JWT-REDACTED:admin>",
+        "extra_headers": null,
+        "x_student_id": "23120229"
+      },
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 16.21,
+      "response": "[{\"id\":6,\"user_id\":3,\"total_amount\":30000000,\"status\":\"delivered\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":5,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":4,\"user_id\":3,\"total_amount\":30000000,\"status\":\"confirmed\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":3,\"user_id\":3,\"total_amount\":30000000,\"status\":\"canceled\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":2,\"user_id\":3,\"total_amount\":30000000,\"status\":\"pending\",\"shipping_address\":\"227 Nguyen Van Cu, Q5, TP.HCM\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe A\"},{\"id\":1,\"user_id\":5,\"total_amount\":1000,\"status\":\"pending\",\"shipping_address\":\"x\",\"created_at\":\"2026-12-03 02:31:46\",\"user_name\":\"HW06 Probe B\"}]"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "POST /api/login",
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "auth": null,
+    "status": 200,
+    "resp": "<contains token, omitted>"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "POST /api/login",
+    "body": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!"
+    },
+    "auth": null,
+    "status": 200,
+    "resp": "<contains token, omitted>"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "POST /api/cart",
+    "body": {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "quantity": 1
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Added to cart\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "POST /api/checkout",
+    "body": {
+      "total_amount": 28000000,
+      "shipping_address": "recheck"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Checkout successful\",\"orderId\":7}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "PUT /api/orders/7/cancel",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order canceled successfully\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "PUT /api/admin/orders/7/status",
+    "body": {
+      "status": "confirmed"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 400,
+    "resp": "{\"error\":\"Invalid state transition from canceled to confirmed\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "GET /api/orders/7",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"id\":7,\"user_id\":2,\"total_amount\":28000000,\"status\":\"canceled\",\"shipping_address\":\"recheck\",\"created_at\":\"2026-12-03 02:33:08\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "POST /api/checkout",
+    "body": {
+      "total_amount": 28000000,
+      "shipping_address": "recheck2"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Checkout successful\",\"orderId\":8}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "PUT /api/admin/orders/8/status",
+    "body": {
+      "status": "canceled"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order status updated\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "PUT /api/admin/orders/8/status",
+    "body": {
+      "status": "pending"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 400,
+    "resp": "{\"error\":\"Invalid state transition from canceled to pending\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:08+07:00",
+    "req": "GET /api/orders/8",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"id\":8,\"user_id\":2,\"total_amount\":28000000,\"status\":\"canceled\",\"shipping_address\":\"recheck2\",\"created_at\":\"2026-12-03 02:33:08\"}"
+  }
+]

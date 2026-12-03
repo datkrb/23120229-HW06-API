@@ -1,0 +1,128 @@
+[
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "POST /api/login",
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "auth": null,
+    "status": 200,
+    "resp": "<contains token, omitted>"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "POST /api/login",
+    "body": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!"
+    },
+    "auth": null,
+    "status": 200,
+    "resp": "<contains token, omitted>"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "POST /api/checkout",
+    "body": {
+      "total_amount": 1,
+      "shipping_address": "pend-cancel"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Checkout successful\",\"orderId\":9}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/orders/9/cancel",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order canceled successfully\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/admin/orders/9/status",
+    "body": {
+      "status": "shipping"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 400,
+    "resp": "{\"error\":\"Invalid state transition from canceled to shipping\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/admin/orders/9/status",
+    "body": {
+      "status": "delivered"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order status updated\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "GET /api/orders/9",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"id\":9,\"user_id\":2,\"total_amount\":1,\"status\":\"delivered\",\"shipping_address\":\"pend-cancel\",\"created_at\":\"2026-12-03 02:33:19\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "POST /api/checkout",
+    "body": {
+      "total_amount": 1,
+      "shipping_address": "ship-cancel"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Checkout successful\",\"orderId\":10}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/admin/orders/10/status",
+    "body": {
+      "status": "confirmed"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order status updated\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/admin/orders/10/status",
+    "body": {
+      "status": "shipping"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order status updated\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/orders/10/cancel",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order canceled successfully\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "PUT /api/admin/orders/10/status",
+    "body": {
+      "status": "delivered"
+    },
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"message\":\"Order status updated\"}"
+  },
+  {
+    "time": "2026-12-03T09:33:19+07:00",
+    "req": "GET /api/orders/10",
+    "body": null,
+    "auth": "Bearer <JWT-REDACTED>",
+    "status": 200,
+    "resp": "{\"id\":10,\"user_id\":2,\"total_amount\":1,\"status\":\"delivered\",\"shipping_address\":\"ship-cancel\",\"created_at\":\"2026-12-03 02:33:19\"}"
+  }
+]
