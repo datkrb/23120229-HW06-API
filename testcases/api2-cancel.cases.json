@@ -36,8 +36,8 @@
  "summary": {
   "total": 49,
   "by_source": {
-   "ai": 29,
-   "ai-fixed": 14,
+   "ai": 37,
+   "ai-fixed": 6,
    "extended": 6
   },
   "gate_true": 39,
@@ -370,7 +370,7 @@
   },
   {
    "id": "API2-AI-020",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "Security",
    "fr_sec": "FR-10",
    "precondition": "U1; FX-P(U1); pre-check RB(pending), sai → BLOCKED",
@@ -382,7 +382,7 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
@@ -506,7 +506,7 @@
   },
   {
    "id": "API2-AI-028",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "EP",
    "fr_sec": "—",
    "precondition": "U1; FX-P(U1); pre-check RB(pending), sai → BLOCKED",
@@ -518,12 +518,12 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
    "id": "API2-AI-029",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "EP",
    "fr_sec": "—",
    "precondition": "Như 021",
@@ -535,7 +535,7 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
@@ -642,7 +642,7 @@
   },
   {
    "id": "API2-AI-036",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "Security",
    "fr_sec": "FR-11",
    "precondition": "U1; FX-P(U1); pre-check RB(pending), sai → BLOCKED",
@@ -654,12 +654,12 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
    "id": "API2-AI-037",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "Security",
    "fr_sec": "SEC-06",
    "precondition": "U1; FX-P(U1); `GET /api/users/me` lưu `role` ban đầu",
@@ -671,7 +671,7 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
@@ -710,7 +710,7 @@
   },
   {
    "id": "API2-AI-040",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "Security+State",
    "fr_sec": "FR-10",
    "precondition": "U1; FX-P(U1); pre-check RB(pending), sai → BLOCKED",
@@ -722,12 +722,12 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
    "id": "API2-AI-041",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "Security",
    "fr_sec": "—",
    "precondition": "U1; FX-P(U1); pre-check RB(pending), sai → BLOCKED",
@@ -739,7 +739,7 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
@@ -761,7 +761,7 @@
   },
   {
    "id": "API2-AI-043",
-   "source": "ai-fixed",
+   "source": "ai",
    "technique": "EP",
    "fr_sec": "—",
    "precondition": "U1; FX-P(U1); pre-check RB(pending), sai → BLOCKED",
@@ -773,7 +773,7 @@
    "priority": "Low",
    "gate": false,
    "audit_verdict": "VALID",
-   "change_note": "Giữ nguyên, quan sát",
+   "change_note": "Giữ nguyên",
    "status": "active"
   },
   {
