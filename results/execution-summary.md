@@ -1,6 +1,6 @@
 # Kết quả thực thi P05 (Newman)
 
-> Sinh bởi `_tools/HW06/triage_p05.js` từ report `reports/newman/p05-*-20261208-1605.*` (AI). Phân loại Fail là đề xuất của AI — SV duyệt. Expected không đổi theo SUT; chỗ oracle cần quyết ghi "cần SV/chat A quyết".
+> Sinh bởi `_tools/HW06/triage_p05.js` từ report `reports/newman/p05-*-20261208-1605.*` (AI). Phân loại Fail là đề xuất của AI — SV duyệt. Expected không đổi theo SUT; chỗ oracle cần quyết đã được chat A quyết ngày 2026-12-08 (§9).
 
 ## 1. Các lần chạy
 
@@ -252,7 +252,7 @@ Kết quả từng case (và danh sách assertion fail) **giống nhau** giữa 
 
 - **Test error**: 0 case Fail do test (không assertion "lỗi script test"; không case nào phải đổi expected). Lỗi phía công cụ đã sửa trước run chính thức (không đổi expected): (1) parser mã tách sai ở dấu `;` trong payload SQLi của cột steps (API1-AI-030) — chỉ tách `;` ở cột expected_status; (2) CLI log PowerShell ghi UTF-16 → chuyển UTF-8; (3) JSON reporter Newman lặp execution và ghi đè request/response bước chính bằng request phụ `pm.sendRequest` cuối → dedupe theo execution+response id, request/response bước chính đọc từ dòng `[X-Student-Id-SENT] … MAIN` trong CLI log; (4) bỏ override mã thừa ở API2-EXT-002.
 - **Lệch so với mô tả case (do cách hiện thực, cần SV duyệt)**: pre-check fixture API 2 dùng `GET /api/admin/orders` (RBA) thay cho RB bằng token chủ đơn; U2 = user B email `hw06b.<runId>@hw06.test` (case ghi `api2.u2.{{run}}@domain.com`); API3-AI-059 dựng 2 đơn pending trước SNAP; API2-AI-040/EXT-005, API3-EXT-005 "đồng thời" = `Promise.all` của `pm.sendRequest` (không đảm bảo trùng thời điểm tuyệt đối).
-- **Cần SV/chat A quyết**: (a) C11 chỉ có ở case quan sát (API2-EXT-005, gate:false) — repro `evidence/p05/bug-repro-20261208.json` cho 4/5 lần cả hai 200 và trạng thái cuối `shipping` sau khi user nhận "canceled" → có nâng thành case gate không; (b) API3-EXT-002 B4 Fail là hệ quả của B2 (đơn đã thành `delivered`) — giữ chung C10; (c) API1-AI-013 #3 nhận 403 vì 2 request sai kiểu trước đó bị tính là lần sai (C02+C03) — expected 400 giữ theo A15; (d) JSON report run chính lưu `.json.gz` (bản thô 122 MB vượt giới hạn GitHub/Moodle).
+- **Quyết định của chat A (2026-12-08, P06)** — trước đây ghi "cần SV/chat A quyết": (a) C11 (lost update) giữ API2-EXT-005 là case quan sát (`gate: false`, không vào CI) nhưng vẫn là bug candidate BC-11 kèm repro `evidence/p05/bug-repro-20261208.json` (4/5 lần cả hai 200, trạng thái cuối `shipping` sau khi user nhận "canceled"); (b) API3-EXT-002 B4 (hệ quả của B2, đơn đã `delivered`) giữ chung C10; (c) API1-AI-013 #3 (nhận 403 vì 2 request sai kiểu trước đó bị tính là lần sai, C02+C03) giữ expected 400 theo A15; (d) JSON report run chính lưu `.json.gz` (bản thô 122 MB) — chấp nhận.
 
 ## 10. Data-driven
 

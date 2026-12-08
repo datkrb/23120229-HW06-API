@@ -35,11 +35,11 @@ Ghi chú: collection lớn (~1.1 MB, 436 request); case lockout trong `API1 Logi
 
 ## 3. Mục "cần SV/chat A quyết"
 
-- [ ] **BC-11 / API2-EXT-005**: case đang là quan sát (gate:false) nhưng repro cho 4/5 lần lost update → có nâng thành case gate (và đưa vào CI) không?
-- [ ] **API3-EXT-002 B4** Fail là hệ quả của B2 (token user đã đặt `delivered`) → giữ chung BC-10 (đề xuất) hay tách?
-- [ ] **API1-AI-013 #3** nhận 403 do 2 request sai kiểu trước đó bị tính là lần sai → giữ expected 400 theo A15 (đề xuất).
+- [x] *(chat A quyết 2026-12-08: giữ quan sát, không vào CI; BC-11 vẫn là bug candidate)* **BC-11 / API2-EXT-005**: case đang là quan sát (gate:false) nhưng repro cho 4/5 lần lost update → có nâng thành case gate (và đưa vào CI) không?
+- [x] *(chat A quyết 2026-12-08: giữ chung C10)* **API3-EXT-002 B4** Fail là hệ quả của B2 (token user đã đặt `delivered`) → giữ chung BC-10 (đề xuất) hay tách?
+- [x] *(chat A quyết 2026-12-08: giữ expected 400 theo A15)* **API1-AI-013 #3** nhận 403 do 2 request sai kiểu trước đó bị tính là lần sai → giữ expected 400 theo A15 (đề xuất).
 - [ ] Cách hiện thực lệch mô tả case (`results/execution-summary.md` §9): pre-check fixture API 2 bằng admin list (RBA) thay vì token chủ đơn; email U2 `hw06b.<runId>@hw06.test`; "đồng thời" = `Promise.all` của `pm.sendRequest` → chấp nhận?
-- [ ] JSON report run chính nộp dạng `.json.gz` (bản thô 122 MB vượt giới hạn GitHub 100 MB và Moodle 20 MB); report HTML 12.8 MB là bản đọc chính → đồng ý?
+- [x] *(chat A chấp nhận 2026-12-08)* JSON report run chính nộp dạng `.json.gz` (bản thô 122 MB vượt giới hạn GitHub 100 MB và Moodle 20 MB); report HTML 12.8 MB là bản đọc chính → đồng ý?
 - [ ] Postman cloud (workspace, monitor, mock server) — dùng hay ghi "không dùng" trong `postman/features.md`.
 
 ## 4. Đầu vào P06 (CI)

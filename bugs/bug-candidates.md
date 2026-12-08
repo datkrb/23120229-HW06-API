@@ -104,4 +104,4 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 - **API:** `PUT /api/orders/:id/cancel` ‖ `PUT /api/admin/orders/:id/status`. **Vi phạm:** FR-10 (đơn đã hủy không thể chuyển tiếp). **Mức:** Major.
 - **Repro:** đơn `confirmed`; gửi đồng thời (a) user cancel và (b) admin `{"status":"shipping"}`; đọc lại.
 - **Expected:** đúng một request 200, trạng thái cuối khớp request đó. **Actual:** 4/5 lần cả hai 200 và trạng thái cuối `shipping` (user đã nhận "Order canceled successfully"). Chạy tuần tự thì (b) bị từ chối 400 đúng.
-- **Bằng chứng:** repro tag `C11#1…#5`, `C11 đối chứng tuần tự`; API2-EXT-005 (case quan sát, kiểm cứng "không được cả hai cùng 200" fail). **Cần SV/chat A quyết** có nâng thành case gate không.
+- **Bằng chứng:** repro tag `C11#1…#5`, `C11 đối chứng tuần tự`; API2-EXT-005 (case quan sát, kiểm cứng "không được cả hai cùng 200" fail). **Quyết định chat A (2026-12-08):** giữ API2-EXT-005 là case quan sát (`gate: false`, không vào CI), BC-11 vẫn là bug candidate kèm repro.
