@@ -1,0 +1,88 @@
+# HW06 API Testing (SV 23120229) — Newman regression trên GitHub Actions (đề §6).
+# Dựng SUT EShop (ttbhanh/eshop-sut, public) ngay trong runner, chạy collection CI
+# (postman/HW06-23120229.ci.postman_collection.json = 00 Setup + các case trong ci/ci-cases.txt),
+# xuất report cli/htmlextra/junit/json và upload làm artifact. Newman có assertion fail → job fail.
+# Không dùng secret: tài khoản seed là dữ liệu công khai trong SRS, env chỉ trỏ localhost:3000.
+name: newman-ci
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUT_REF: 85af3ba875c88283615e22cb108f13e2fccaf0e9 # commit SUT dùng ở P05 (main của ttbhanh/eshop-sut)
+      REPORT_DIR: reports/ci
+    steps:
+      - name: Checkout repo bài
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT ttbhanh/eshop-sut
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          ref: ${{ env.SUT_REF }}
+          path: eshop-sut
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: npm ci (backend SUT)
+        working-directory: eshop-sut/backend
+        run: npm ci
+
+      - name: Khởi động backend SUT (nền) và chờ cổng 3000
+        working-directory: eshop-sut/backend
+        run: |
+          # Backend DROP + seed lại DB SQLite khi khởi động → mỗi run bắt đầu từ dữ liệu seed.
+          nohup node server.js > "$RUNNER_TEMP/sut-backend.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/sut-backend.pid"
+          for i in $(seq 1 60); do
+            if curl -sf -H 'X-Student-Id: 23120229' http://localhost:3000/api/products > /dev/null; then
+              echo "SUT sẵn sàng sau ${i}s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::SUT không phản hồi http://localhost:3000 sau 60s"
+          cat "$RUNNER_TEMP/sut-backend.log"
+          exit 1
+
+      - name: npm ci (repo bài — newman, htmlextra)
+        run: npm ci
+
+      - name: Chạy Newman (collection CI + env local)
+        run: |
+          mkdir -p "$REPORT_DIR"
+          npx newman run postman/HW06-23120229.ci.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            -r cli,htmlextra,junit,json \
+            --reporter-htmlextra-export "$REPORT_DIR/newman-ci.html" \
+            --reporter-htmlextra-title "HW06 23120229 CI run ${{ github.run_number }} (${{ github.sha }})" \
+            --reporter-junit-export "$REPORT_DIR/newman-ci.xml" \
+            --reporter-json-export "$REPORT_DIR/newman-ci.json"
+
+      - name: Lưu log backend SUT
+        if: always()
+        run: |
+          mkdir -p "$REPORT_DIR"
+          cp "$RUNNER_TEMP/sut-backend.log" "$REPORT_DIR/sut-backend.log" || true
+
+      - name: Upload report Newman (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report-${{ github.run_number }}
+          path: ${{ env.REPORT_DIR }}/
+          retention-days: 30
+
+      - name: Dừng backend SUT
+        if: always()
+        run: kill "$(cat "$RUNNER_TEMP/sut-backend.pid")" 2>/dev/null || true
