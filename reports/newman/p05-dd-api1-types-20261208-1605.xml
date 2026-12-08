@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06-23120229 EShop API Testing" tests="12" time="0.077">
+  <testsuite name="DD Data-driven / DD api1-types / DD api1-types {{case_id}}" id="dfa9ff92-a2ed-41e6-aa94-cc4c6d437175" timestamp="2026-12-08T09:16:01.326Z" tests="8" failures="29" errors="0" time="0.004">
+    <testcase name="[common] X-Student-Id header sent = 23120229" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #1 [DD 1] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 6 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-008 #1 [DD 1] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-008 #1 [DD 1] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #1 [DD 1] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #1 [DD 1] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #1 [DD 1] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #1 [DD 1] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #1 [DD 1] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #2 [DD 2] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-008 #2 [DD 2] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-008 #2 [DD 2] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #2 [DD 2] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #2 [DD 2] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #2 [DD 2] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #2 [DD 2] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #2 [DD 2] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #3 [DD 3] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-008 #3 [DD 3] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-008 #3 [DD 3] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #3 [DD 3] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #3 [DD 3] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #3 [DD 3] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #3 [DD 3] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #3 [DD 3] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #4 [DD 4] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-008 #4 [DD 4] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-008 #4 [DD 4] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #4 [DD 4] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #4 [DD 4] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #4 [DD 4] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #4 [DD 4] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #4 [DD 4] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #5 [DD 5] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-008 #5 [DD 5] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-008 #5 [DD 5] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #5 [DD 5] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #5 [DD 5] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #5 [DD 5] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #5 [DD 5] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-008 #5 [DD 5] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #1 [DD 6] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-013 #1 [DD 6] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-013 #1 [DD 6] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #1 [DD 6] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #1 [DD 6] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #1 [DD 6] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #1 [DD 6] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #1 [DD 6] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #2 [DD 7] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-013 #2 [DD 7] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-013 #2 [DD 7] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #2 [DD 7] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #2 [DD 7] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #2 [DD 7] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #2 [DD 7] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #2 [DD 7] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #3 [DD 8] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-013 #3 [DD 8] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-013 #3 [DD 8] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #3 [DD 8] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #3 [DD 8] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #3 [DD 8] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #3 [DD 8] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-013 #3 [DD 8] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #1 [DD 9] status ∈ [400] (nhận 401)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #1 [DD 9] status ∈ [400] (nhận 401).]]>
+        <![CDATA[Error message: expected [ 400 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 401
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #1 [DD 9] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #1 [DD 9] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #1 [DD 9] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #1 [DD 9] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #1 [DD 9] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #1 [DD 9] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #2 [DD 10] status ∈ [400] (nhận 400)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #2 [DD 10] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #2 [DD 10] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to include 'application/json'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #2 [DD 10] Content-Type JSON.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to include 'application/json'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to include 'application/json'
+   at Object.eval sandbox-script.js:3:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #2 [DD 10] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected undefined to be an object">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #2 [DD 10] body là JSON object.]]>
+        <![CDATA[Error message: expected undefined to be an object.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an object
+   at Object.eval sandbox-script.js:4:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #2 [DD 10] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="&lt;!DOCTYPE html>&#xA;&lt;html lang=&quot;en&quot;>&#xA;&lt;head>&#xA;&lt;meta charset=&quot;utf-8&quot;>&#xA;&lt;title>Error&lt;/title>&#xA;&lt;/head>&#xA;&lt;body>&#xA;&lt;pre>SyntaxError: Unexpected token &amp;#39;&amp;quot;&amp;#39;, &amp;quot;&amp;q: expected true to deeply equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #2 [DD 10] không stack trace / lỗi nội bộ (A1).]]>
+        <![CDATA[Error message: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;&quot;&#39;, &quot;&q: expected true to deeply equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;&quot;&#39;, &quot;&q: expected true to deeply equal false
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #2 [DD 10] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="error/message: expected false to deeply equal true">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #2 [DD 10] ErrorResponse: error/message là string không rỗng (A2).]]>
+        <![CDATA[Error message: error/message: expected false to deeply equal true.]]>
+        <![CDATA[Stacktrace: AssertionError: error/message: expected false to deeply equal true
+   at Object.eval sandbox-script.js:6:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #2 [DD 10] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #3 [DD 11] status ∈ [400] (nhận 400)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #3 [DD 11] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #3 [DD 11] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to include 'application/json'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #3 [DD 11] Content-Type JSON.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to include 'application/json'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to include 'application/json'
+   at Object.eval sandbox-script.js:3:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #3 [DD 11] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected undefined to be an object">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #3 [DD 11] body là JSON object.]]>
+        <![CDATA[Error message: expected undefined to be an object.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an object
+   at Object.eval sandbox-script.js:4:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #3 [DD 11] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="&lt;!DOCTYPE html>&#xA;&lt;html lang=&quot;en&quot;>&#xA;&lt;head>&#xA;&lt;meta charset=&quot;utf-8&quot;>&#xA;&lt;title>Error&lt;/title>&#xA;&lt;/head>&#xA;&lt;body>&#xA;&lt;pre>SyntaxError: Unexpected token &amp;#39;1&amp;#39;, &amp;quot;123&amp;quo: expected true to deeply equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #3 [DD 11] không stack trace / lỗi nội bộ (A1).]]>
+        <![CDATA[Error message: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;1&#39;, &quot;123&quo: expected true to deeply equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;1&#39;, &quot;123&quo: expected true to deeply equal false
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #3 [DD 11] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="error/message: expected false to deeply equal true">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #3 [DD 11] ErrorResponse: error/message là string không rỗng (A2).]]>
+        <![CDATA[Error message: error/message: expected false to deeply equal true.]]>
+        <![CDATA[Stacktrace: AssertionError: error/message: expected false to deeply equal true
+   at Object.eval sandbox-script.js:6:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #3 [DD 11] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #4 [DD 12] status ∈ [400] (nhận 400)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #4 [DD 12] không 5xx (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+    <testcase name="API1-AI-017 #4 [DD 12] Content-Type JSON" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to include 'application/json'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #4 [DD 12] Content-Type JSON.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to include 'application/json'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to include 'application/json'
+   at Object.eval sandbox-script.js:3:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #4 [DD 12] body là JSON object" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="expected undefined to be an object">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #4 [DD 12] body là JSON object.]]>
+        <![CDATA[Error message: expected undefined to be an object.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an object
+   at Object.eval sandbox-script.js:4:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #4 [DD 12] không stack trace / lỗi nội bộ (A1)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="&lt;!DOCTYPE html>&#xA;&lt;html lang=&quot;en&quot;>&#xA;&lt;head>&#xA;&lt;meta charset=&quot;utf-8&quot;>&#xA;&lt;title>Error&lt;/title>&#xA;&lt;/head>&#xA;&lt;body>&#xA;&lt;pre>SyntaxError: Unexpected token &amp;#39;n&amp;#39;, &amp;quot;null&amp;qu: expected true to deeply equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #4 [DD 12] không stack trace / lỗi nội bộ (A1).]]>
+        <![CDATA[Error message: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;n&#39;, &quot;null&qu: expected true to deeply equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected token &#39;n&#39;, &quot;null&qu: expected true to deeply equal false
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #4 [DD 12] ErrorResponse: error/message là string không rỗng (A2)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId">
+      <failure type="AssertionFailure" message="error/message: expected false to deeply equal true">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2776abfd-e2e7-478f-9132-096039a60318.]]>
+        <![CDATA[Collection name: HW06-23120229 EShop API Testing.]]>
+        <![CDATA[Request name: DD Data-driven / DD api1-types / DD api1-types {{case_id}}.]]>
+        <![CDATA[Test description: API1-AI-017 #4 [DD 12] ErrorResponse: error/message là string không rỗng (A2).]]>
+        <![CDATA[Error message: error/message: expected false to deeply equal true.]]>
+        <![CDATA[Stacktrace: AssertionError: error/message: expected false to deeply equal true
+   at Object.eval sandbox-script.js:6:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-AI-017 #4 [DD 12] không có khóa token (G-05)" time="0.002" classname="DdDataDrivenDdApi1TypesDdApi1TypesCaseId"/>
+  </testsuite>
+</testsuites>

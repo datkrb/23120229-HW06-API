@@ -1,0 +1,153 @@
+newman
+
+HW06-23120229 EShop API Testing
+
+Iteration 1/4
+
+□ DD Data-driven / DD api1-sqli-email
+└ DD api1-sqli-email {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-026 [DD 1/4] 2026-12-08T09:16:10
+  │ .377Z'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 34ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/products
+  │  | 200 | 48ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 26ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 11ms'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 16ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 651B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 16ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 5ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 5ms'
+  └
+  √  API1-AI-026 #1 [DD 1] status ∈ [401,400] (nhận 401)
+  √  API1-AI-026 #1 [DD 1] không 5xx (A1)
+  √  API1-AI-026 #1 [DD 1] Content-Type JSON
+  √  API1-AI-026 #1 [DD 1] body là JSON object
+  √  API1-AI-026 #1 [DD 1] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-026 #1 [DD 1] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-026 #1 [DD 1] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-026 [DD 1] 189ms'
+  └
+
+Iteration 2/4
+
+└ DD api1-sqli-email {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-026 [DD 2/4] 2026-12-08T09:16:10
+  │ .615Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  √  API1-AI-026 #2 [DD 2] status ∈ [401,400] (nhận 401)
+  √  API1-AI-026 #2 [DD 2] không 5xx (A1)
+  √  API1-AI-026 #2 [DD 2] Content-Type JSON
+  √  API1-AI-026 #2 [DD 2] body là JSON object
+  √  API1-AI-026 #2 [DD 2] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-026 #2 [DD 2] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-026 #2 [DD 2] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-026 [DD 2] 52ms'
+  └
+
+Iteration 3/4
+
+└ DD api1-sqli-email {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-026 [DD 3/4] 2026-12-08T09:16:10
+  │ .724Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  √  API1-AI-026 #3 [DD 3] status ∈ [401,400] (nhận 401)
+  √  API1-AI-026 #3 [DD 3] không 5xx (A1)
+  √  API1-AI-026 #3 [DD 3] Content-Type JSON
+  √  API1-AI-026 #3 [DD 3] body là JSON object
+  √  API1-AI-026 #3 [DD 3] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-026 #3 [DD 3] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-026 #3 [DD 3] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-026 [DD 3] 64ms'
+  └
+
+Iteration 4/4
+
+└ DD api1-sqli-email {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-026 [DD 4/4] 2026-12-08T09:16:10
+  │ .847Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 6ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 6ms'
+  └
+  √  API1-AI-026 #4 [DD 4] status ∈ [401,400] (nhận 401)
+  √  API1-AI-026 #4 [DD 4] không 5xx (A1)
+  √  API1-AI-026 #4 [DD 4] Content-Type JSON
+  √  API1-AI-026 #4 [DD 4] body là JSON object
+  √  API1-AI-026 #4 [DD 4] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-026 #4 [DD 4] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-026 #4 [DD 4] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-026 [DD 4] 50ms'
+  └
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               4 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               9 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               8 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               8 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              32 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 601ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.29kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 4ms, max: 34ms, s.d.: 9ms] │
+└─────────────────────────────────────────────────────────────┘

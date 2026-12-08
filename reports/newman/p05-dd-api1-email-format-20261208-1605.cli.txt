@@ -1,0 +1,209 @@
+newman
+
+HW06-23120229 EShop API Testing
+
+Iteration 1/5
+
+□ DD Data-driven / DD api1-email-format
+└ DD api1-email-format {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-004 [DD 1/5] 2026-12-08T09:15:57
+  │ .558Z'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 33ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/products
+  │  | 200 | 46ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 25ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 12ms'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 13ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 22ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 651B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 23ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  401 | 14ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  √  API1-AI-004 1 [DD 1] status ∈ [401,400] (nhận 401)
+  √  API1-AI-004 1 [DD 1] không 5xx (A1)
+  √  API1-AI-004 1 [DD 1] Content-Type JSON
+  √  API1-AI-004 1 [DD 1] body là JSON object
+  √  API1-AI-004 1 [DD 1] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-004 1 [DD 1] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-004 1 [DD 1] không có khóa token (G-05)
+  √  API1-AI-004 1 [DD 1] msgOf == m0 (không lộ nguyên nhân)
+  ┌
+  │ '[CASE-END] API1-AI-004 [DD 1] 211ms'
+  └
+
+Iteration 2/5
+
+└ DD api1-email-format {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-004 [DD 2/5] 2026-12-08T09:15:57
+  │ .823Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  401 | 23ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 5ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 5ms'
+  └
+  √  API1-AI-004 2 [DD 2] status ∈ [401,400] (nhận 401)
+  √  API1-AI-004 2 [DD 2] không 5xx (A1)
+  √  API1-AI-004 2 [DD 2] Content-Type JSON
+  √  API1-AI-004 2 [DD 2] body là JSON object
+  √  API1-AI-004 2 [DD 2] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-004 2 [DD 2] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-004 2 [DD 2] không có khóa token (G-05)
+  √  API1-AI-004 2 [DD 2] msgOf == m0 (không lộ nguyên nhân)
+  ┌
+  │ '[CASE-END] API1-AI-004 [DD 2] 82ms'
+  └
+
+Iteration 3/5
+
+└ DD api1-email-format {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-004 [DD 3/5] 2026-12-08T09:15:57
+  │ .962Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  401 | 9ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  √  API1-AI-004 3 [DD 3] status ∈ [401,400] (nhận 401)
+  √  API1-AI-004 3 [DD 3] không 5xx (A1)
+  √  API1-AI-004 3 [DD 3] Content-Type JSON
+  √  API1-AI-004 3 [DD 3] body là JSON object
+  √  API1-AI-004 3 [DD 3] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-004 3 [DD 3] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-004 3 [DD 3] không có khóa token (G-05)
+  √  API1-AI-004 3 [DD 3] msgOf == m0 (không lộ nguyên nhân)
+  ┌
+  │ '[CASE-END] API1-AI-004 [DD 3] 65ms'
+  └
+
+Iteration 4/5
+
+└ DD api1-email-format {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-004 [DD 4/5] 2026-12-08T09:15:58
+  │ .070Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  401 | 11ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  √  API1-AI-004 4 [DD 4] status ∈ [401,400] (nhận 401)
+  √  API1-AI-004 4 [DD 4] không 5xx (A1)
+  √  API1-AI-004 4 [DD 4] Content-Type JSON
+  √  API1-AI-004 4 [DD 4] body là JSON object
+  √  API1-AI-004 4 [DD 4] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-004 4 [DD 4] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-004 4 [DD 4] không có khóa token (G-05)
+  √  API1-AI-004 4 [DD 4] msgOf == m0 (không lộ nguyên nhân)
+  ┌
+  │ '[CASE-END] API1-AI-004 [DD 4] 68ms'
+  └
+
+Iteration 5/5
+
+└ DD api1-email-format {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-004 [DD 5/5] 2026-12-08T09:15:58
+  │ .179Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 10ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  401 | 17ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 3ms'
+  └
+  √  API1-AI-004 5 [DD 5] status ∈ [401,400] (nhận 401)
+  √  API1-AI-004 5 [DD 5] không 5xx (A1)
+  √  API1-AI-004 5 [DD 5] Content-Type JSON
+  √  API1-AI-004 5 [DD 5] body là JSON object
+  √  API1-AI-004 5 [DD 5] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-004 5 [DD 5] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-004 5 [DD 5] không có khóa token (G-05)
+  √  API1-AI-004 5 [DD 5] msgOf == m0 (không lộ nguyên nhân)
+  ┌
+  │ '[CASE-END] API1-AI-004 [DD 5] 66ms'
+  └
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              15 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              45 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 762ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.51kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 7ms [min: 3ms, max: 33ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

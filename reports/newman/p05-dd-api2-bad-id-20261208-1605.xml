@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06-23120229 EShop API Testing" tests="5" time="0.041">
+  <testsuite name="DD Data-driven / DD api2-bad-id / DD api2-bad-id {{case_id}}" id="a3ea8e75-33e6-4168-9b50-c557f41731f4" timestamp="2026-12-08T09:16:14.039Z" tests="7" failures="0" errors="0" time="0.004">
+    <testcase name="[common] X-Student-Id header sent = 23120229" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-021 [DD 1] status ∈ [400,404] (nhận 404)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-021 [DD 1] không 5xx (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-021 [DD 1] Content-Type JSON" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-021 [DD 1] body là JSON object" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-021 [DD 1] không stack trace / lỗi nội bộ (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-021 [DD 1] ErrorResponse: error/message là string không rỗng (A2)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-022 [DD 2] status ∈ [400,404] (nhận 404)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-022 [DD 2] không 5xx (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-022 [DD 2] Content-Type JSON" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-022 [DD 2] body là JSON object" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-022 [DD 2] không stack trace / lỗi nội bộ (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-022 [DD 2] ErrorResponse: error/message là string không rỗng (A2)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-023 [DD 3] status ∈ [400,404] (nhận 404)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-023 [DD 3] không 5xx (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-023 [DD 3] Content-Type JSON" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-023 [DD 3] body là JSON object" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-023 [DD 3] không stack trace / lỗi nội bộ (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-023 [DD 3] ErrorResponse: error/message là string không rỗng (A2)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-024 [DD 4] status ∈ [400,404] (nhận 404)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-024 [DD 4] không 5xx (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-024 [DD 4] Content-Type JSON" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-024 [DD 4] body là JSON object" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-024 [DD 4] không stack trace / lỗi nội bộ (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-024 [DD 4] ErrorResponse: error/message là string không rỗng (A2)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-027 [DD 5] status ∈ [400,404] (nhận 404)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-027 [DD 5] không 5xx (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-027 [DD 5] Content-Type JSON" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-027 [DD 5] body là JSON object" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-027 [DD 5] không stack trace / lỗi nội bộ (A1)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+    <testcase name="API2-AI-027 [DD 5] ErrorResponse: error/message là string không rỗng (A2)" time="0.004" classname="DdDataDrivenDdApi2BadIdDdApi2BadIdCaseId"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,174 @@
+newman
+
+HW06-23120229 EShop API Testing
+
+Iteration 1/5
+
+□ DD Data-driven / DD api2-bad-id
+└ DD api2-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000{{
+  │ ddPath}}'
+  │ '[CASE-BEGIN] API2-AI-021 [DD 1/5] 2026-12-08T09:16:14
+  │ .088Z'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 35ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/products
+  │  | 200 | 47ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 26ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 11ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 20ms'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 26ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 651B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 14ms'
+  └
+  PUT http://localhost:3000/api/orders/abc/cancel [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/orders/a
+  │ bc/cancel | 404 | 4ms'
+  └
+  √  API2-AI-021 [DD 1] status ∈ [400,404] (nhận 404)
+  √  API2-AI-021 [DD 1] không 5xx (A1)
+  √  API2-AI-021 [DD 1] Content-Type JSON
+  √  API2-AI-021 [DD 1] body là JSON object
+  √  API2-AI-021 [DD 1] không stack trace / lỗi nội bộ (A1)
+  √  API2-AI-021 [DD 1] ErrorResponse: error/message là string không rỗng (A2)
+  ┌
+  │ '[CASE-END] API2-AI-021 [DD 1] 196ms'
+  └
+
+Iteration 2/5
+
+└ DD api2-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/orders/abc/cancel'
+  │ '[CASE-BEGIN] API2-AI-022 [DD 2/5] 2026-12-08T09:16:14
+  │ .339Z'
+  └
+  PUT http://localhost:3000/api/orders/0/cancel [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/orders/0
+  │ /cancel | 404 | 4ms'
+  └
+  √  API2-AI-022 [DD 2] status ∈ [400,404] (nhận 404)
+  √  API2-AI-022 [DD 2] không 5xx (A1)
+  √  API2-AI-022 [DD 2] Content-Type JSON
+  √  API2-AI-022 [DD 2] body là JSON object
+  √  API2-AI-022 [DD 2] không stack trace / lỗi nội bộ (A1)
+  √  API2-AI-022 [DD 2] ErrorResponse: error/message là string không rỗng (A2)
+  ┌
+  │ '[CASE-END] API2-AI-022 [DD 2] 56ms'
+  └
+
+Iteration 3/5
+
+└ DD api2-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/orders/0/cancel'
+  │ '[CASE-BEGIN] API2-AI-023 [DD 3/5] 2026-12-08T09:16:14
+  │ .448Z'
+  └
+  PUT http://localhost:3000/api/orders/-1/cancel [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/orders/-
+  │ 1/cancel | 404 | 4ms'
+  └
+  √  API2-AI-023 [DD 3] status ∈ [400,404] (nhận 404)
+  √  API2-AI-023 [DD 3] không 5xx (A1)
+  √  API2-AI-023 [DD 3] Content-Type JSON
+  √  API2-AI-023 [DD 3] body là JSON object
+  √  API2-AI-023 [DD 3] không stack trace / lỗi nội bộ (A1)
+  √  API2-AI-023 [DD 3] ErrorResponse: error/message là string không rỗng (A2)
+  ┌
+  │ '[CASE-END] API2-AI-023 [DD 3] 51ms'
+  └
+
+Iteration 4/5
+
+└ DD api2-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/orders/-1/cancel'
+  │ '[CASE-BEGIN] API2-AI-024 [DD 4/5] 2026-12-08T09:16:14
+  │ .557Z'
+  └
+  PUT http://localhost:3000/api/orders/1.5/cancel [404 Not Found, 301B, 5ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/orders/1
+  │ .5/cancel | 404 | 5ms'
+  └
+  √  API2-AI-024 [DD 4] status ∈ [400,404] (nhận 404)
+  √  API2-AI-024 [DD 4] không 5xx (A1)
+  √  API2-AI-024 [DD 4] Content-Type JSON
+  √  API2-AI-024 [DD 4] body là JSON object
+  √  API2-AI-024 [DD 4] không stack trace / lỗi nội bộ (A1)
+  √  API2-AI-024 [DD 4] ErrorResponse: error/message là string không rỗng (A2)
+  ┌
+  │ '[CASE-END] API2-AI-024 [DD 4] 51ms'
+  └
+
+Iteration 5/5
+
+└ DD api2-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/orders/1.5/cancel'
+  │ '[CASE-BEGIN] API2-AI-027 [DD 5/5] 2026-12-08T09:16:14
+  │ .667Z'
+  └
+  PUT http://localhost:3000/api/orders/99999999999999999999/cancel [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/orders/9
+  │ 9999999999999999999/cancel | 404 | 4ms'
+  └
+  √  API2-AI-027 [DD 5] status ∈ [400,404] (nhận 404)
+  √  API2-AI-027 [DD 5] không 5xx (A1)
+  √  API2-AI-027 [DD 5] Content-Type JSON
+  √  API2-AI-027 [DD 5] body là JSON object
+  √  API2-AI-027 [DD 5] không stack trace / lỗi nội bộ (A1)
+  √  API2-AI-027 [DD 5] ErrorResponse: error/message là string không rỗng (A2)
+  ┌
+  │ '[CASE-END] API2-AI-027 [DD 5] 50ms'
+  └
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              35 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 682ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.27kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 4ms, max: 35ms, s.d.: 9ms] │
+└─────────────────────────────────────────────────────────────┘

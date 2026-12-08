@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06-23120229 EShop API Testing" tests="5" time="0.060">
+  <testsuite name="DD Data-driven / DD api1-email-format / DD api1-email-format {{case_id}}" id="04e5ef9d-db81-4822-9e51-63f4b85159b7" timestamp="2026-12-08T09:15:57.502Z" tests="9" failures="0" errors="0" time="0.004">
+    <testcase name="[common] X-Student-Id header sent = 23120229" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] status ∈ [401,400] (nhận 401)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] không 5xx (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] Content-Type JSON" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] body là JSON object" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] không stack trace / lỗi nội bộ (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] ErrorResponse: error/message là string không rỗng (A2)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] không có khóa token (G-05)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 1 [DD 1] msgOf == m0 (không lộ nguyên nhân)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] status ∈ [401,400] (nhận 401)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] không 5xx (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] Content-Type JSON" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] body là JSON object" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] không stack trace / lỗi nội bộ (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] ErrorResponse: error/message là string không rỗng (A2)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] không có khóa token (G-05)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 2 [DD 2] msgOf == m0 (không lộ nguyên nhân)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] status ∈ [401,400] (nhận 401)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] không 5xx (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] Content-Type JSON" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] body là JSON object" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] không stack trace / lỗi nội bộ (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] ErrorResponse: error/message là string không rỗng (A2)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] không có khóa token (G-05)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 3 [DD 3] msgOf == m0 (không lộ nguyên nhân)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] status ∈ [401,400] (nhận 401)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] không 5xx (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] Content-Type JSON" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] body là JSON object" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] không stack trace / lỗi nội bộ (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] ErrorResponse: error/message là string không rỗng (A2)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] không có khóa token (G-05)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 4 [DD 4] msgOf == m0 (không lộ nguyên nhân)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] status ∈ [401,400] (nhận 401)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] không 5xx (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] Content-Type JSON" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] body là JSON object" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] không stack trace / lỗi nội bộ (A1)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] ErrorResponse: error/message là string không rỗng (A2)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] không có khóa token (G-05)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+    <testcase name="API1-AI-004 5 [DD 5] msgOf == m0 (không lộ nguyên nhân)" time="0.003" classname="DdDataDrivenDdApi1EmailFormatDdApi1EmailFormatCaseId"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,13 @@
+﻿2026-12-08T16:05:33.2839488+07:00 | P05 official stamp=20261208-1605 newman=D:\KI7\testing\HW06\node_modules\.bin\newman.cmd
+2026-12-08T16:05:48.4885955+07:00 | reset run1 exit=0 log=D:\KI7\testing\HW06\reports\newman\p05-run1-20261208-1605.reset.txt
+2026-12-08T16:10:45.2539832+07:00 | newman run1 exit=1 295.8s requests=1045 main=460 header_all=0.0% header_main=100.0% failed=161 skipped=0
+2026-12-08T16:10:58.8997715+07:00 | reset run2 exit=0 log=D:\KI7\testing\HW06\reports\newman\p05-run2-20261208-1605.reset.txt
+2026-12-08T16:15:54.6735592+07:00 | newman run2 exit=1 295s requests=1045 main=460 header_all=0.0% header_main=100.0% failed=161 skipped=0
+2026-12-08T16:15:58.5397449+07:00 | newman dd-api1-email-format exit=0 3.8s requests=15 main=5 header_all=0.0% header_main=100.0% failed=0 skipped=0
+2026-12-08T16:16:03.4245116+07:00 | newman dd-api1-types exit=1 4.8s requests=20 main=12 header_all=0.0% header_main=100.0% failed=21 skipped=0
+2026-12-08T16:16:07.5405951+07:00 | newman dd-api1-wrong-password exit=0 4s requests=19 main=7 header_all=0.0% header_main=100.0% failed=0 skipped=0
+2026-12-08T16:16:11.2093283+07:00 | newman dd-api1-sqli-email exit=0 3.6s requests=9 main=4 header_all=0.0% header_main=100.0% failed=0 skipped=0
+2026-12-08T16:16:15.0016323+07:00 | newman dd-api2-bad-id exit=0 3.7s requests=10 main=5 header_all=0.0% header_main=100.0% failed=0 skipped=0
+2026-12-08T16:16:19.8216073+07:00 | newman dd-api3-bad-id exit=0 4.7s requests=29 main=8 header_all=0.0% header_main=100.0% failed=0 skipped=0
+2026-12-08T16:16:25.9715225+07:00 | newman dd-api3-status-domain exit=0 6s requests=77 main=14 header_all=0.0% header_main=100.0% failed=0 skipped=0
+2026-12-08T16:16:25.9745395+07:00 | done

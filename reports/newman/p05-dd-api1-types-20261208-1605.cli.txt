@@ -1,0 +1,504 @@
+newman
+
+HW06-23120229 EShop API Testing
+
+Iteration 1/12
+
+□ DD Data-driven / DD api1-types
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-008 [DD 1/12] 2026-12-08T09:16:0
+  │ 1.371Z'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 33ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/products
+  │  | 200 | 46ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 27ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 12ms'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 16ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 651B, 10ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 18ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  1. API1-AI-008 #1 [DD 1] status ∈ [400] (nhận 401)
+  √  API1-AI-008 #1 [DD 1] không 5xx (A1)
+  √  API1-AI-008 #1 [DD 1] Content-Type JSON
+  √  API1-AI-008 #1 [DD 1] body là JSON object
+  √  API1-AI-008 #1 [DD 1] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-008 #1 [DD 1] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-008 #1 [DD 1] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-008 [DD 1] 203ms'
+  └
+
+Iteration 2/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-008 [DD 2/12] 2026-12-08T09:16:0
+  │ 1.623Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  2. API1-AI-008 #2 [DD 2] status ∈ [400] (nhận 401)
+  √  API1-AI-008 #2 [DD 2] không 5xx (A1)
+  √  API1-AI-008 #2 [DD 2] Content-Type JSON
+  √  API1-AI-008 #2 [DD 2] body là JSON object
+  √  API1-AI-008 #2 [DD 2] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-008 #2 [DD 2] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-008 #2 [DD 2] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-008 [DD 2] 69ms'
+  └
+
+Iteration 3/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-008 [DD 3/12] 2026-12-08T09:16:0
+  │ 1.747Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  3. API1-AI-008 #3 [DD 3] status ∈ [400] (nhận 401)
+  √  API1-AI-008 #3 [DD 3] không 5xx (A1)
+  √  API1-AI-008 #3 [DD 3] Content-Type JSON
+  √  API1-AI-008 #3 [DD 3] body là JSON object
+  √  API1-AI-008 #3 [DD 3] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-008 #3 [DD 3] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-008 #3 [DD 3] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-008 [DD 3] 49ms'
+  └
+
+Iteration 4/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-008 [DD 4/12] 2026-12-08T09:16:0
+  │ 1.856Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 6ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 6ms'
+  └
+  4. API1-AI-008 #4 [DD 4] status ∈ [400] (nhận 401)
+  √  API1-AI-008 #4 [DD 4] không 5xx (A1)
+  √  API1-AI-008 #4 [DD 4] Content-Type JSON
+  √  API1-AI-008 #4 [DD 4] body là JSON object
+  √  API1-AI-008 #4 [DD 4] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-008 #4 [DD 4] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-008 #4 [DD 4] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-008 [DD 4] 50ms'
+  └
+
+Iteration 5/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-008 [DD 5/12] 2026-12-08T09:16:0
+  │ 1.963Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  5. API1-AI-008 #5 [DD 5] status ∈ [400] (nhận 401)
+  √  API1-AI-008 #5 [DD 5] không 5xx (A1)
+  √  API1-AI-008 #5 [DD 5] Content-Type JSON
+  √  API1-AI-008 #5 [DD 5] body là JSON object
+  √  API1-AI-008 #5 [DD 5] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-008 #5 [DD 5] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-008 #5 [DD 5] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-008 [DD 5] 52ms'
+  └
+
+Iteration 6/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-013 [DD 6/12] 2026-12-08T09:16:0
+  │ 2.073Z'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 12ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 3ms'
+  └
+  6. API1-AI-013 #1 [DD 6] status ∈ [400] (nhận 401)
+  √  API1-AI-013 #1 [DD 6] không 5xx (A1)
+  √  API1-AI-013 #1 [DD 6] Content-Type JSON
+  √  API1-AI-013 #1 [DD 6] body là JSON object
+  √  API1-AI-013 #1 [DD 6] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-013 #1 [DD 6] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-013 #1 [DD 6] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-013 [DD 6] 66ms'
+  └
+
+Iteration 7/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-013 [DD 7/12] 2026-12-08T09:16:0
+  │ 2.197Z'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 13ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  7. API1-AI-013 #2 [DD 7] status ∈ [400] (nhận 401)
+  √  API1-AI-013 #2 [DD 7] không 5xx (A1)
+  √  API1-AI-013 #2 [DD 7] Content-Type JSON
+  √  API1-AI-013 #2 [DD 7] body là JSON object
+  √  API1-AI-013 #2 [DD 7] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-013 #2 [DD 7] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-013 #2 [DD 7] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-013 [DD 7] 65ms'
+  └
+
+Iteration 8/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-013 [DD 8/12] 2026-12-08T09:16:0
+  │ 2.305Z'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 15ms'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 4ms'
+  └
+  8. API1-AI-013 #3 [DD 8] status ∈ [400] (nhận 401)
+  √  API1-AI-013 #3 [DD 8] không 5xx (A1)
+  √  API1-AI-013 #3 [DD 8] Content-Type JSON
+  √  API1-AI-013 #3 [DD 8] body là JSON object
+  √  API1-AI-013 #3 [DD 8] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-013 #3 [DD 8] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-013 #3 [DD 8] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-013 [DD 8] 68ms'
+  └
+
+Iteration 9/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-017 [DD 9/12] 2026-12-08T09:16:0
+  │ 2.432Z'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  401 | 3ms'
+  └
+  9. API1-AI-017 #1 [DD 9] status ∈ [400] (nhận 401)
+  √  API1-AI-017 #1 [DD 9] không 5xx (A1)
+  √  API1-AI-017 #1 [DD 9] Content-Type JSON
+  √  API1-AI-017 #1 [DD 9] body là JSON object
+  √  API1-AI-017 #1 [DD 9] không stack trace / lỗi nội bộ (A1)
+  √  API1-AI-017 #1 [DD 9] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-017 #1 [DD 9] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-017 [DD 9] 35ms'
+  └
+
+Iteration 10/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-017 [DD 10/12] 2026-12-08T09:16:
+  │ 02.510Z'
+  └
+  POST http://localhost:3000/api/login [400 Bad Request, 1.45kB, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  400 | 4ms'
+  └
+  √  API1-AI-017 #2 [DD 10] status ∈ [400] (nhận 400)
+  √  API1-AI-017 #2 [DD 10] không 5xx (A1)
+ 10. API1-AI-017 #2 [DD 10] Content-Type JSON
+ 11. API1-AI-017 #2 [DD 10] body là JSON object
+ 12. API1-AI-017 #2 [DD 10] không stack trace / lỗi nội bộ (A1)
+ 13. API1-AI-017 #2 [DD 10] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-017 #2 [DD 10] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-017 [DD 10] 44ms'
+  └
+
+Iteration 11/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-017 [DD 11/12] 2026-12-08T09:16:
+  │ 02.589Z'
+  └
+  POST http://localhost:3000/api/login [400 Bad Request, 1.43kB, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  400 | 4ms'
+  └
+  √  API1-AI-017 #3 [DD 11] status ∈ [400] (nhận 400)
+  √  API1-AI-017 #3 [DD 11] không 5xx (A1)
+ 14. API1-AI-017 #3 [DD 11] Content-Type JSON
+ 15. API1-AI-017 #3 [DD 11] body là JSON object
+ 16. API1-AI-017 #3 [DD 11] không stack trace / lỗi nội bộ (A1)
+ 17. API1-AI-017 #3 [DD 11] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-017 #3 [DD 11] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-017 [DD 11] 54ms'
+  └
+
+Iteration 12/12
+
+└ DD api1-types {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | POST http://localhost:3000/
+  │ api/login'
+  │ '[CASE-BEGIN] API1-AI-017 [DD 12/12] 2026-12-08T09:16:
+  │ 02.698Z'
+  └
+  POST http://localhost:3000/api/login [400 Bad Request, 1.43kB, 2ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN POST /api/login |
+  │  400 | 2ms'
+  └
+  √  API1-AI-017 #4 [DD 12] status ∈ [400] (nhận 400)
+  √  API1-AI-017 #4 [DD 12] không 5xx (A1)
+ 18. API1-AI-017 #4 [DD 12] Content-Type JSON
+ 19. API1-AI-017 #4 [DD 12] body là JSON object
+ 20. API1-AI-017 #4 [DD 12] không stack trace / lỗi nội bộ (A1)
+ 21. API1-AI-017 #4 [DD 12] ErrorResponse: error/message là string không rỗng (A2)
+  √  API1-AI-017 #4 [DD 12] không có khóa token (G-05)
+  ┌
+  │ '[CASE-END] API1-AI-017 [DD 12] 53ms'
+  └
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │              12 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              20 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              24 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              24 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              96 │              21 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 1457ms                                  │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 6.01kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 2ms, max: 33ms, s.d.: 6ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                             [39m
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 01.  AssertionError  API1-AI-008 #1 [DD 1] status ∈ [400] (nhận 401)                                                    
+      iteration: 1    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 02.  AssertionError  API1-AI-008 #2 [DD 2] status ∈ [400] (nhận 401)                                                    
+      iteration: 2    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 03.  AssertionError  API1-AI-008 #3 [DD 3] status ∈ [400] (nhận 401)                                                    
+      iteration: 3    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 04.  AssertionError  API1-AI-008 #4 [DD 4] status ∈ [400] (nhận 401)                                                    
+      iteration: 4    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 05.  AssertionError  API1-AI-008 #5 [DD 5] status ∈ [400] (nhận 401)                                                    
+      iteration: 5    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 06.  AssertionError  API1-AI-013 #1 [DD 6] status ∈ [400] (nhận 401)                                                    
+      iteration: 6    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 07.  AssertionError  API1-AI-013 #2 [DD 7] status ∈ [400] (nhận 401)                                                    
+      iteration: 7    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 08.  AssertionError  API1-AI-013 #3 [DD 8] status ∈ [400] (nhận 401)                                                    
+      iteration: 8    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 09.  AssertionError  API1-AI-017 #1 [DD 9] status ∈ [400] (nhận 401)                                                    
+      iteration: 9    expected [ 400 ] to include 401                                                                    
+                      at assertion:0 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 10.  AssertionError  API1-AI-017 #2 [DD 10] Content-Type JSON                                                           
+      iteration: 10   expected 'text/html; charset=utf-8' to include 'application/json'                                  
+                      at assertion:2 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 11.  AssertionError  API1-AI-017 #2 [DD 10] body là JSON object                                                         
+      iteration: 10   expected undefined to be an object                                                                 
+                      at assertion:3 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 12.  AssertionError  API1-AI-017 #2 [DD 10] không stack trace / lỗi nội bộ (A1)                                         
+      iteration: 10   <!DOCTYPE html>                                                                                    
+                      <html lang="en">                                                                                   
+                      <head>                                                                                             
+                      <meta charset="utf-8">                                                                             
+                      <title>Error</title>                                                                               
+                      </head>                                                                                            
+                      <body>                                                                                             
+                      <pre>SyntaxError: Unexpected token &#39;&quot;&#39;, &quot;&q: expected true to deeply equal false 
+                      at assertion:4 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 13.  AssertionError  API1-AI-017 #2 [DD 10] ErrorResponse: error/message là string không rỗng (A2)                      
+      iteration: 10   error/message: expected false to deeply equal true                                                 
+                      at assertion:5 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 14.  AssertionError  API1-AI-017 #3 [DD 11] Content-Type JSON                                                           
+      iteration: 11   expected 'text/html; charset=utf-8' to include 'application/json'                                  
+                      at assertion:2 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 15.  AssertionError  API1-AI-017 #3 [DD 11] body là JSON object                                                         
+      iteration: 11   expected undefined to be an object                                                                 
+                      at assertion:3 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 16.  AssertionError  API1-AI-017 #3 [DD 11] không stack trace / lỗi nội bộ (A1)                                         
+      iteration: 11   <!DOCTYPE html>                                                                                    
+                      <html lang="en">                                                                                   
+                      <head>                                                                                             
+                      <meta charset="utf-8">                                                                             
+                      <title>Error</title>                                                                               
+                      </head>                                                                                            
+                      <body>                                                                                             
+                      <pre>SyntaxError: Unexpected token &#39;1&#39;, &quot;123&quo: expected true to deeply equal false 
+                      at assertion:4 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 17.  AssertionError  API1-AI-017 #3 [DD 11] ErrorResponse: error/message là string không rỗng (A2)                      
+      iteration: 11   error/message: expected false to deeply equal true                                                 
+                      at assertion:5 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 18.  AssertionError  API1-AI-017 #4 [DD 12] Content-Type JSON                                                           
+      iteration: 12   expected 'text/html; charset=utf-8' to include 'application/json'                                  
+                      at assertion:2 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 19.  AssertionError  API1-AI-017 #4 [DD 12] body là JSON object                                                         
+      iteration: 12   expected undefined to be an object                                                                 
+                      at assertion:3 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 20.  AssertionError  API1-AI-017 #4 [DD 12] không stack trace / lỗi nội bộ (A1)                                         
+      iteration: 12   <!DOCTYPE html>                                                                                    
+                      <html lang="en">                                                                                   
+                      <head>                                                                                             
+                      <meta charset="utf-8">                                                                             
+                      <title>Error</title>                                                                               
+                      </head>                                                                                            
+                      <body>                                                                                             
+                      <pre>SyntaxError: Unexpected token &#39;n&#39;, &quot;null&qu: expected true to deeply equal false 
+                      at assertion:4 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
+[90m     [39m[90m                [39m[90m                                                                                                    [39m
+ 21.  AssertionError  API1-AI-017 #4 [DD 12] ErrorResponse: error/message là string không rỗng (A2)                      
+      iteration: 12   error/message: expected false to deeply equal true                                                 
+                      at assertion:5 in test-script                                                                      
+                      inside "DD Data-driven / DD api1-types / DD api1-types {{case_id}}"                                
