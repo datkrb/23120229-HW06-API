@@ -1,0 +1,6 @@
+case_id,step,path,expected
+API2-AI-021,*,/api/orders/abc/cancel,400|404
+API2-AI-022,*,/api/orders/0/cancel,400|404
+API2-AI-023,*,/api/orders/-1/cancel,400|404
+API2-AI-024,*,/api/orders/1.5/cancel,400|404
+API2-AI-027,*,/api/orders/99999999999999999999/cancel,400|404

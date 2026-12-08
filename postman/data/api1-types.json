@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "API1-AI-008",
+    "step": "#1",
+    "path": "/api/login",
+    "raw": "{\"email\":123,\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-008",
+    "step": "#2",
+    "path": "/api/login",
+    "raw": "{\"email\":true,\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-008",
+    "step": "#3",
+    "path": "/api/login",
+    "raw": "{\"email\":null,\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-008",
+    "step": "#4",
+    "path": "/api/login",
+    "raw": "{\"email\":[],\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-008",
+    "step": "#5",
+    "path": "/api/login",
+    "raw": "{\"email\":{},\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-013",
+    "step": "#1",
+    "path": "/api/login",
+    "raw": "{\"email\":\"{{u_dd}}\",\"password\":\"12345678\"}",
+    "needs_user": true,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-013",
+    "step": "#2",
+    "path": "/api/login",
+    "raw": "{\"email\":\"{{u_dd}}\",\"password\":\"null\"}",
+    "needs_user": true,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-013",
+    "step": "#3",
+    "path": "/api/login",
+    "raw": "{\"email\":\"{{u_dd}}\",\"password\":\"{}\"}",
+    "needs_user": true,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-017",
+    "step": "#1",
+    "path": "/api/login",
+    "raw": "[]",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-017",
+    "step": "#2",
+    "path": "/api/login",
+    "raw": "\"text\"",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-017",
+    "step": "#3",
+    "path": "/api/login",
+    "raw": "123",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-017",
+    "step": "#4",
+    "path": "/api/login",
+    "raw": "null",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  }
+]

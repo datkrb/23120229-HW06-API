@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "API3-AI-032",
+    "step": "*",
+    "path": "/api/admin/orders/0/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-033",
+    "step": "*",
+    "path": "/api/admin/orders/-1/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-034",
+    "step": "*",
+    "path": "/api/admin/orders/1.5/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-035",
+    "step": "*",
+    "path": "/api/admin/orders/abc/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-036",
+    "step": "*",
+    "path": "/api/admin/orders/99999999999999999999/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "404|400",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-059",
+    "step": "#1",
+    "path": "/api/admin/orders/1%20OR%201%3D1/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-059",
+    "step": "#2",
+    "path": "/api/admin/orders/1'--/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  },
+  {
+    "case_id": "API3-AI-059",
+    "step": "#3",
+    "path": "/api/admin/orders/1%3B%20DROP%20TABLE%20orders/status",
+    "raw": "{\"status\":\"confirmed\"}",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": true
+  }
+]

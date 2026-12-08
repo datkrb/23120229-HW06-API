@@ -1,0 +1,128 @@
+[
+  {
+    "case_id": "API3-AI-037",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"completed\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-038",
+    "step": "1",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"Confirmed\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-038",
+    "step": "2",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"CONFIRMED\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-039",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-040",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"   \"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-041",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\" confirmed \"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-043",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":1}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-044",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":true}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-045",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":null}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-046",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":[\"confirmed\"]}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-047",
+    "step": "*",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":{\"value\":\"confirmed\"}}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-060",
+    "step": "#1",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"confirmed' OR '1'='1\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-060",
+    "step": "#2",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"confirmed'; DROP TABLE orders;--\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": false
+  },
+  {
+    "case_id": "API3-AI-060",
+    "step": "#3",
+    "path": "/api/admin/orders/{{cO}}/status",
+    "raw": "{\"status\":\"<script>alert(1)</script>\"}",
+    "needs_user": false,
+    "expected": "400",
+    "snap": true
+  }
+]

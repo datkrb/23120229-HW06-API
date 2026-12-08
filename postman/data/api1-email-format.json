@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "API1-AI-004",
+    "step": "1",
+    "path": "/api/login",
+    "raw": "{\"email\":\"test.domain.com\",\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "401|400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-004",
+    "step": "2",
+    "path": "/api/login",
+    "raw": "{\"email\":\"test@\",\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "401|400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-004",
+    "step": "3",
+    "path": "/api/login",
+    "raw": "{\"email\":\"@domain.com\",\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "401|400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-004",
+    "step": "4",
+    "path": "/api/login",
+    "raw": "{\"email\":\"test@@domain.com\",\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "401|400",
+    "snap": false
+  },
+  {
+    "case_id": "API1-AI-004",
+    "step": "5",
+    "path": "/api/login",
+    "raw": "{\"email\":\"te st@domain.com\",\"password\":\"Password123!\"}",
+    "needs_user": false,
+    "expected": "401|400",
+    "snap": false
+  }
+]

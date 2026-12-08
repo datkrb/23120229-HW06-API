@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "API2-AI-021",
+    "step": "*",
+    "path": "/api/orders/abc/cancel",
+    "raw": "",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": false
+  },
+  {
+    "case_id": "API2-AI-022",
+    "step": "*",
+    "path": "/api/orders/0/cancel",
+    "raw": "",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": false
+  },
+  {
+    "case_id": "API2-AI-023",
+    "step": "*",
+    "path": "/api/orders/-1/cancel",
+    "raw": "",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": false
+  },
+  {
+    "case_id": "API2-AI-024",
+    "step": "*",
+    "path": "/api/orders/1.5/cancel",
+    "raw": "",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": false
+  },
+  {
+    "case_id": "API2-AI-027",
+    "step": "*",
+    "path": "/api/orders/99999999999999999999/cancel",
+    "raw": "",
+    "needs_user": false,
+    "expected": "400|404",
+    "snap": false
+  }
+]
