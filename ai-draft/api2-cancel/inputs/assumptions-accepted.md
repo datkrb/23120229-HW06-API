@@ -1,0 +1,21 @@
+# Giả định oracle đã chấp nhận (A1–A15) — bản trích cho subagent P04
+
+Trích từ `openapi/openapi-audit.md` §B (commit 0c8e739) bởi chat B. **Đã bỏ cột "Thực tế probe"** (hành vi thật của SUT) để bản AI đầu không bị dẫn bởi hành vi/bug đã biết; các cột khác giữ nguyên văn. Trạng thái: SV chấp nhận cả 15 (2026-12-03).
+
+| ID | Câu hỏi | Phương án đã chấp nhận | Căn cứ | Test phụ thuộc |
+|---|---|---|---|---|
+| A1 | Mã cho input sai định dạng / thiếu trường / JSON hỏng / không tồn tại | 400 cho body/tham số sai; 404 cho tài nguyên không tồn tại; lỗi không lộ stack trace | slide API tr.22, tr.24; RFC 9110 §15.5.1, §15.5.5 | API1 partition thiếu/rỗng trường, JSON hỏng; API2/3 id không tồn tại |
+| A2 | Shape body lỗi | JSON `{error: string}` (hoặc có `message`) — chỉ kiểm có thông báo dạng chuỗi, **không** kiểm nguyên văn câu | FR-02, FR-10 "thông báo phù hợp"; slide tr.22 "standardized error body" | mọi case âm có kiểm schema lỗi |
+| A3 | Mã xác thực / phân quyền | không token hoặc token không hợp lệ (sai chữ ký, rác) → **401**; token hợp lệ nhưng sai role → **403** | slide API tr.17 (no token/expired → 401, wrong role → 403), tr.24; RFC 9110 §15.5.2, §15.5.4 | API2/3 SEC-02, SEC-03; API3 role escalation |
+| A4 | Đơn của user khác (BOLA): hủy / xem | **404** (không lộ đơn tồn tại) — chấp nhận 403 nếu SV chọn | slide API tr.17 ví dụ BOLA → 403; OWASP API1:2023 (phép thử là "không được truy cập", mã tùy) | API2 IDOR; read-back |
+| A5 | `:id` không phải số nguyên dương (`abc`, `0`, `-1`, `1.5`) | 400 (tham số sai kiểu) — chấp nhận 404 | slide tr.24; S04 tr.10 (lớp "must be") | API2/3 partition id |
+| A6 | `user` trong login có được chứa `login_attempts`, `locked_until` không | Không bắt buộc cấm (SRS im lặng); chỉ cấm `password`, `reset_token` | SEC-01, SEC-07, FR-19; OWASP API3 | API1 schema; case "lộ thuộc tính nội bộ" chỉ là quan sát |
+| A7 | Login với email sai định dạng | 401 cùng thông báo như sai thông tin (không lộ nguyên nhân) — chấp nhận 400 | FR-02 "không để lộ chi tiết"; `type=email` là UI | API1 partition email |
+| A8 | Shape thành công của checkout/order (`orderId`, tên trường đơn) | Dùng shape probe **chỉ cho fixture/read-back**, không chấm pass/fail trên các trường ngoài `id`,`status`,`total_amount` | spec §4.3–4.5 im lặng | Setup, read-back API2/3 |
+| A9 | Mã cho chuyển trạng thái không hợp lệ | **400** — chấp nhận 409 | FR-10 "trả về lỗi"; slide tr.22 (một case/failure mode), tr.24 không có 409 | API2 hủy shipping/delivered/canceled; API3 bảng 5×5 |
+| A10 | Admin có được `shipping → canceled` không | **Không** (theo sơ đồ FR-10 chỉ có cạnh hủy từ pending/confirmed); câu "chỉ Admin thao tác" hiểu là admin chuyển tiếp `shipping→delivered` | SRS FR-10 sơ đồ; FR-20 "chỉ được hủy khi pending hoặc confirmed" | API3 1 case |
+| A11 | Đặt trạng thái trùng hiện tại (vd `pending→pending`); giá trị hoa/thường (`Confirmed`) | Cả hai là không hợp lệ → 400 | FR-10 chỉ liệt kê các cạnh hợp lệ; spec §6.2 liệt kê chữ thường | API3 2–3 case |
+| A12 | Admin hủy đơn người khác qua `PUT /api/orders/:id/cancel` | Không dùng làm oracle; admin hủy qua API3 (`status: canceled`) | FR-10 "User/Admin hủy" không chỉ định endpoint; spec §4.6 thuộc nhóm user | API2 0–1 case (ghi Inconclusive nếu SV không chọn) |
+| A13 | Token hết hạn | Không thiết kế case "expired" bằng token thật (JWT không có `exp`); kiểm token sai chữ ký/rác → 401 | SRS im lặng về thời hạn; slide tr.17 có "expired → 401" | API2/3 SEC-02 |
+| A14 | Lần sai thứ mấy bị khóa; lần sai thứ 3 tự nó trả gì | Lần sai 1, 2 → 401; lần sai **thứ 3** → bị khóa (trả mã khóa hoặc 401 đều chấp nhận ở chính lần đó); lần thử thứ 4 (kể cả đúng MK) trong 30 s → mã khóa | FR-02 "sai từ 3 lần trở lên liên tiếp → khóa 30 s"; S06.1 tr.4–5 (mô hình 1st/2nd/3rd try → blocked) | API1 state transition, BVA 2/3/4 lần |
+| A15 | Mã + thông báo khi đang bị khóa; bộ đếm có reset khi đăng nhập đúng; thiếu `password` có tính là sai | Mã khóa **403** (chấp nhận 423/429), thông báo không lộ nguyên nhân cụ thể; đăng nhập đúng (khi không khóa) **reset** bộ đếm ("liên tiếp"); request thiếu trường bị từ chối do validation, **không** tính vào bộ đếm | FR-02 "liên tiếp", "+1 mỗi lần sai"; slide tr.24 | API1 state, partition thiếu trường |
