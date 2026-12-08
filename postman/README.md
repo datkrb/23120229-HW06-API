@@ -2,26 +2,36 @@
 
 | Tệp | Nội dung |
 |---|---|
-| `HW06-23120229.postman_collection.json` | Collection v2.1. **Khung P01 do AI sinh** bằng `D:/KI7/testing/_tools/HW06/build_collection.js` từ `openapi/openapi.yaml`. Folder `00 Setup` (10 request, có vòng lặp), `API1 Login`, `API2 Cancel`, `API3 Admin status` (trống, test case thêm từ P02). |
-| `local.postman_environment.json` | `baseUrl=http://localhost:3000`, `studentId=23120229`, tài khoản seed công khai của SUT (README SUT §1), `testPassword` cho user tự đăng ký (giá trị test local). Không có secret khác. |
-| `data/*.template.csv` | Khung cột cho data-driven run (Collection Runner/Newman `-d`) — **chưa có dữ liệu test**. |
+| `HW06-23120229.postman_collection.json` | Collection v2.1 **do AI sinh** bằng `D:/KI7/testing/_tools/HW06/build_collection.js` (P01 khung, P05 case) từ `openapi/openapi.yaml` + `testcases/*.cases.json`. Folder: `00 Setup`, `API1 Login` (51 case), `API2 Cancel` (48 case active; 026 dropped), `API3 Admin status` (75 case), `DD Data-driven` (7 nhóm), `99 Report`. |
+| `local.postman_environment.json` | `baseUrl=http://localhost:3000`, `studentId=23120229`, tài khoản seed công khai của SUT (README SUT §1), `testPassword` cho user tự đăng ký (giá trị test local). |
+| `data/*.json`, `data/api2-bad-id.csv` | Dữ liệu data-driven, **sinh từ cùng spec + mã mong đợi trong case JSON** (thay `*.template.csv` P01). |
+| `case-map.md` | Bảng đối chiếu case → request → mã mong đợi đã parse (nguồn nhãn bước). |
+| `features.md` | Danh sách tính năng Postman/Newman đã dùng + bằng chứng (đề §14). |
 
-## Cơ chế dùng chung
+## Sinh collection (một nguồn sự thật)
 
-- **Pre-request cấp collection**: `pm.request.headers.upsert({key: 'X-Student-Id', value: studentId})` cho mọi request + `console.log('[X-Student-Id] 23120229 | METHOD URL')` (để SV chụp Postman Console — đề §11).
-- **Test cấp collection**: `[common] X-Student-Id header sent = 23120229` trên mọi response.
-- **Biến collection**:
-  - `schemas`: JSON Schema chuyển từ `components.schemas` của `openapi/openapi.yaml` (ErrorResponse, MessageResponse, RegisterResponse, LoginResponse, UserPublic, Product, CheckoutResponse, Order, AdminOrder, CartItem, ProductList, OrderList, AdminOrderList).
-  - `oracle`: mã mong đợi. `SRS_*` lấy từ SRS; khóa `A*` là **phương án đề xuất chờ SV quyết định** (`openapi/openapi-audit.md` §B). Đổi giá trị **ở đây một chỗ** (hoặc trong generator rồi sinh lại) khi SV chọn khác.
-  - `helpers`: mã JS dùng qua `const H = eval(pm.collectionVariables.get('helpers'));` — `H.expectSchema(name)`, `H.fixtureId(key)`, `H.requireFixture([keys])`, `H.uniqueEmail(tag)`, `H.getJSON`, `H.next`.
-- **Fixture** (`00 Setup`): mỗi run tạo user A/B mới (email `hw06a.<runId>@hw06.test`), login A/B/admin, tạo 10 đơn của A và đưa tới trạng thái bằng API 3 theo cạnh hợp lệ FR-10: `api2_pending|confirmed|shipping|delivered|canceled`, `api3_…` tương tự. S10 đọc lại qua `GET /api/admin/orders`, đặt `ok` từng đơn và `fixtureOk`.
-- **Blocked**: test case gọi `H.requireFixture(['api2_shipping'])` trong pre-request; nếu đơn fixture không ở đúng trạng thái (vd API 3 lỗi khi dựng), request bị `pm.execution.skipRequest()` và ghi vào biến `blocked` → báo cáo là **Blocked**, không phải Pass/Fail.
+- **Mã mong đợi**: `build_collection.js` parse `expected_status` của từng case (theo nhãn bước `B1`, `1)`, `a)`, `1–5)`, danh sách theo thứ tự; "Như cột Bước" → đọc mũi tên `→` ở cột steps). `403L` = 403|423|429 (A15). Ngoại lệ ghi `exp` + lý do (chỉ API1-AI-039 bước 4–5). Không parse được mã cho bước có chấm → generator dừng lỗi.
+- **Cách gửi request** (method/path/header/body/thứ tự bước): `_tools/HW06/case_specs.js` — vì cột request/steps là văn bản tự do. Generator kiểm mọi case `active` đều có spec và ngược lại.
+- **Helper**: `_tools/HW06/postman_helpers.js` nhúng vào biến `helpers`.
+- Sửa trong Postman app sẽ bị ghi đè khi sinh lại → sửa generator.
+
+## Quy ước kết quả
+
+- Tên request/test bắt đầu bằng ID case; `L` = `<ID> <bước>`.
+- Case `gate: false`: test `[OBS] …` chỉ ghi giá trị (luôn pass); riêng "kiểm cứng" (không 5xx, không stack trace, điều kiện ghi trong case) có thể Fail.
+- **BLOCKED**: bước `F` (API2/3) tạo đơn riêng cho case bằng `pm.sendRequest` (cart → checkout đủ `total_amount` + `shipping_address` → API 3 theo cạnh hợp lệ FR-10) rồi pre-check bằng `GET /api/admin/orders`; lỗi/sai trạng thái → `[BLOCKED]` (test skipped), các bước sau bỏ qua. API 1: đăng ký tài khoản lỗi → BLOCKED.
+- **Not run**: chuỗi có `stop` (API3 PATH 026–030, API2 006–008, EXT-003) — bước sau một bước Fail bị bỏ qua, ghi `[NOT-RUN]` ở `99 Report`.
+- Read-back: API 2 RB = `GET /api/orders/{id}` bằng token chủ đơn (+ RBA admin list khi case ghi); API 3 RB = R1 admin list + R2 chủ đơn.
+
+## X-Student-Id
+
+- Pre-request cấp collection gắn header cho mọi request chính; request phụ `pm.sendRequest` gắn trong `H.send()`.
+- Mỗi request thực gửi in một dòng `[X-Student-Id-SENT] <sid> | MAIN|SIDE …`. `_tools/HW06/newman_report_check.js <report.json> 23120229 <cli.txt>` đối chiếu số dòng với `run.stats.requests.total` (JSON reporter không ghi header của request phụ và lặp execution khi có `pm.sendRequest` → script dedupe).
 
 ## Chạy
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\KI7\testing\_tools\HW06\reset_sut.ps1 -Log reset-log.txt
-npx newman run postman/HW06-23120229.postman_collection.json -e postman/local.postman_environment.json -r cli,htmlextra,json
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\KI7\testing\_tools\HW06\run_p05_official.ps1
 ```
 
-Collection được sinh lại bằng generator — sửa trong Postman app cần đồng bộ lại vào generator (hoặc ghi chú) để không bị ghi đè.
+Script: reset SUT → `newman run` cả collection (`-r cli,htmlextra,json,junit`) → kiểm header; lặp 2 lần; rồi 7 nhóm data-driven (`-d postman/data/<nhóm>.json --folder "DD <nhóm>"`). Report vào `reports/newman/p05-*-<stamp>.*`. Một run chính ≈ 5 phút (case khóa tài khoản chờ tới +90 s).
