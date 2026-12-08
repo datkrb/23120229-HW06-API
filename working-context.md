@@ -1,13 +1,13 @@
 # HW06 — Working context
 
-Cập nhật bởi chat thực hiện B sau P03, 2026-12-08 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+Cập nhật bởi chat thực hiện B sau P04, 2026-12-08 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
 
 ## Vai trò hai chat
 
 - Chế độ: thực hiện (two-chat workflow, skill `software-testing-ai-first`).
 - Chat A (phân tích/điều phối): Claude Code session `local_77d4195b-04cf-4afc-87f2-4042d3e1ee61`. Tài liệu của A: `docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/` — **chưa commit, A quyết định**.
 - Chat B (thực hiện, chat này): Claude Code, model Opus 5.5; ID theo `docs/prompt-plan.md` của A là `local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642` (hw06-exec) — B chưa tự xác minh ID. Log B: `ai-log/execution/chat-b/`.
-- Prompt cuối đã nhận/hoàn thành: **P03 API 1 login — audit + bản sửa + extend** — completed (chờ A đối soát). P00, P01, P02 đã được A chấp nhận.
+- Prompt cuối đã nhận/hoàn thành: **P04 API 2 + API 3 — bản AI đầu → audit → bản sửa → extend** — completed (chờ A đối soát). P00, P01, P02 đã được A chấp nhận; P03 chờ A đối soát.
 
 ## Đề, quy định, đặc tả
 
@@ -30,6 +30,7 @@ Cập nhật bởi chat thực hiện B sau P03, 2026-12-08 (Asia/Saigon). Hỗ 
 | P01 lockout + audit OpenAPI + khung collection | completed (chờ A đối soát) | lockout `evidence/setup/api-contract.md` §8 + `lockout-probe-20261203.json`; `openapi/openapi-audit.md` (36 phần tử: VALID 20, INVALID 0, INCOMPLETE 16; giả định A1–A15; bug C1–C9); `openapi/openapi.yaml`; `postman/` (collection, env, data template, README); smoke `evidence/setup/newman-smoke-p01.md`; `review/p01-student-checklist.md` |
 | P02 API 1 login bản AI đầu | completed, A đã chấp nhận | quyết định SV A1–A15 accepted (checklist, audit §B, `openapi.yaml` `info.x-oracle-assumptions-status`, `evidence/setup/check-openapi-p02.txt`); `ai-draft/api1-login/` (README, `inputs/assumptions-accepted.md`, step1–5 nguyên văn, `api1-ai-draft.json` 43 case, `coverage-check.md`) |
 | P03 API 1 audit + sửa + extend | completed (chờ A đối soát) | `audit/api1-login-audit.md` (VALID 34, INVALID 2, INCOMPLETE 7; gate 41/quan sát 2); OpenAPI E1/E2 (`openapi-audit.md` §E, `evidence/setup/check-openapi-p03.txt`); `testcases/api1-login.cases.json/.md` (51 case: ai 34, ai-fixed 9, extended 8; dropped 0); `testcases/api1-login-extend-why-missed.md`; `review/p03-student-checklist.md` |
+| P04 API 2 + API 3 bản AI đầu, audit, sửa, extend | completed (chờ A đối soát) | API 2: `ai-draft/api2-cancel/` (43 case, 11 quan sát), `audit/api2-cancel-audit.md` (VALID 37/INVALID 1/INCOMPLETE 5), `testcases/api2-cancel.cases.json/.md` (49 case: ai 37, ai-fixed 6, extended 6; gate 39; dropped 1), `api2-cancel-extend-why-missed.md`. API 3: `ai-draft/api3-admin-status/` (70 case, 4 quan sát, đủ 25 cặp), `audit/api3-admin-status-audit.md` (VALID 66/INVALID 0/INCOMPLETE 4), `testcases/api3-admin-status.cases.json/.md` (75 case: ai 66, ai-fixed 4, extended 5; gate 71), `api3-admin-status-extend-why-missed.md`. OpenAPI F1/F2 0.4.1 (`openapi-audit.md` §F, `evidence/setup/check-openapi-p04-api{2,3}.txt`); `review/p04-student-checklist.md` |
 
 
 ## Hạ tầng
@@ -69,5 +70,6 @@ Cập nhật bởi chat thực hiện B sau P03, 2026-12-08 (Asia/Saigon). Hỗ 
 
 ## Bước kế tiếp (đề xuất, A quyết định)
 
-- P04 (đề xuất, A quyết định): đưa API 1 vào collection từ `testcases/api1-login.cases.json` (51 case; gate 46, quan sát 5) — sinh lại collection vì `openapi.yaml` đã đổi (0.3.0); hoặc làm API 2 bản AI đầu theo cùng quy trình P02. Chạy (P05): reset SUT trước; case lockout mỗi case một user (SUT khóa ≈180 s); 030 chạy cuối rồi reset; không gửi mật khẩu sai cho tài khoản seed.
-- Lưu ý cô lập (P02): subagent đọc bản trích §B không cột probe; `openapi.yaml` comment đầu tệp gợi ý login lộ password (rò rỉ nhỏ, `ai-draft/api1-login/README.md`).
+- P05 (đề xuất): đưa 3 bộ case vào collection từ `testcases/*.cases.json` (gate: API 1 46, API 2 39, API 3 71) — sinh lại collection vì `openapi.yaml` đã đổi (0.4.1). Fixture đơn: checkout đủ `total_amount`; FX-C/S/D/X qua API 3 bằng `{{adminToken}}`; BLOCKED khi pre-check sai. Chạy: reset SUT trước; case lockout mỗi case một user (SUT khóa ≈180 s); SQLi (`DROP TABLE`) chạy cuối rồi reset; không gửi mật khẩu sai cho tài khoản seed.
+- Script P04: `_tools/HW06/cases_pipeline.py` (phần chung audit/sửa/extend), `build_api{1_p03,2_p04,3_p04}.py --stage audit|fixed|extended`, `make_assumptions_extract.py`, `make_p04_checklist.py`; prompt subagent `_tools/HW06/work/p04/api{2,3}/step*.prompt.txt`.
+- Lưu ý cô lập (P02/P04): subagent đọc bản trích §B không cột probe; `openapi.yaml` comment đầu tệp gợi ý login lộ password (rò rỉ nhỏ, `ai-draft/api1-login/README.md`).
