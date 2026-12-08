@@ -1,13 +1,13 @@
 # HW06 — Working context
 
-Cập nhật bởi chat thực hiện B sau P02, 2026-12-03 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+Cập nhật bởi chat thực hiện B sau P03, 2026-12-08 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
 
 ## Vai trò hai chat
 
 - Chế độ: thực hiện (two-chat workflow, skill `software-testing-ai-first`).
 - Chat A (phân tích/điều phối): Claude Code session `local_77d4195b-04cf-4afc-87f2-4042d3e1ee61`. Tài liệu của A: `docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/` — **chưa commit, A quyết định**.
 - Chat B (thực hiện, chat này): Claude Code, model Opus 5.5; ID theo `docs/prompt-plan.md` của A là `local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642` (hw06-exec) — B chưa tự xác minh ID. Log B: `ai-log/execution/chat-b/`.
-- Prompt cuối đã nhận/hoàn thành: **P02 API 1 login — bản AI đầu** — completed (chờ A đối soát). P00, P01 đã được A chấp nhận.
+- Prompt cuối đã nhận/hoàn thành: **P03 API 1 login — audit + bản sửa + extend** — completed (chờ A đối soát). P00, P01, P02 đã được A chấp nhận.
 
 ## Đề, quy định, đặc tả
 
@@ -28,7 +28,8 @@ Cập nhật bởi chat thực hiện B sau P02, 2026-12-03 (Asia/Saigon). Hỗ 
 |---|---|---|
 | P00 intake + setup | completed, A đã chấp nhận | `submission-manifest.md`, `docs/slide-notes.md`, git local `main`, `package.json`/`package-lock.json`, `evidence/setup/{api-contract.md, newman-setup.md, api-probe-20261203.json, recheck-canceled-final*.json, jwt-claims.txt}`, `openapi/{openapi.ai-draft.yaml, README.md}` |
 | P01 lockout + audit OpenAPI + khung collection | completed (chờ A đối soát) | lockout `evidence/setup/api-contract.md` §8 + `lockout-probe-20261203.json`; `openapi/openapi-audit.md` (36 phần tử: VALID 20, INVALID 0, INCOMPLETE 16; giả định A1–A15; bug C1–C9); `openapi/openapi.yaml`; `postman/` (collection, env, data template, README); smoke `evidence/setup/newman-smoke-p01.md`; `review/p01-student-checklist.md` |
-| P02 API 1 login bản AI đầu | completed (chờ A đối soát) | quyết định SV A1–A15 accepted (checklist, audit §B, `openapi.yaml` `info.x-oracle-assumptions-status`, `evidence/setup/check-openapi-p02.txt`); `ai-draft/api1-login/` (README, `inputs/assumptions-accepted.md`, step1–5 nguyên văn, `api1-ai-draft.json` 43 case, `coverage-check.md`) |
+| P02 API 1 login bản AI đầu | completed, A đã chấp nhận | quyết định SV A1–A15 accepted (checklist, audit §B, `openapi.yaml` `info.x-oracle-assumptions-status`, `evidence/setup/check-openapi-p02.txt`); `ai-draft/api1-login/` (README, `inputs/assumptions-accepted.md`, step1–5 nguyên văn, `api1-ai-draft.json` 43 case, `coverage-check.md`) |
+| P03 API 1 audit + sửa + extend | completed (chờ A đối soát) | `audit/api1-login-audit.md` (VALID 34, INVALID 2, INCOMPLETE 7; gate 41/quan sát 2); OpenAPI E1/E2 (`openapi-audit.md` §E, `evidence/setup/check-openapi-p03.txt`); `testcases/api1-login.cases.json/.md` (51 case: ai 34, ai-fixed 9, extended 8; dropped 0); `testcases/api1-login-extend-why-missed.md`; `review/p03-student-checklist.md` |
 
 
 ## Hạ tầng
@@ -36,7 +37,7 @@ Cập nhật bởi chat thực hiện B sau P02, 2026-12-03 (Asia/Saigon). Hỗ 
 - Repo bài nộp: `D:/KI7/testing/HW06` (git local, branch `main`, chưa có remote). `.gitignore`: `node_modules/`, scratch/tmp; không ignore report Newman.
 - SUT: reset bằng `powershell -NoProfile -ExecutionPolicy Bypass -File _tools/HW06/reset_sut.ps1 -Log <log>` (stop → start → chờ :3000 → kiểm 5 sản phẩm; tệp UTF-8 có BOM cho PowerShell 5.1). Lần reset cuối 2026-12-03 ~10:44 trước smoke P01; DB hiện chứa dữ liệu smoke + negative self-test → reset trước run chính thức.
 - Git SUT đọc bằng `git -c safe.directory=D:/KI7/testing/eshop-sut …` (repo owner khác; không đổi config global). Baseline trước/sau P00: `_tools/HW06/work/sut-baseline/{before,after}.txt` — giống nhau (HEAD `85af3ba`; thay đổi có sẵn từ trước: `backend/database.sqlite`, `frontend-mobile/App.js`; untracked `.gitignore`, `LOCAL_SETUP.md`, `start.ps1`, `stop.ps1`). Hash `server.js`, `database.js`, `App.js` không đổi.
-- Script `_tools/HW06/`: `extract_pdf_pages.py` (text PDF theo trang), `probe_contract.py` (probe 3 API + precondition, che JWT), `recheck_canceled_final.py`, `recheck_canceled_final2.py` (kiểm lại canceled là final), `jwt_claims.py` (in claim JWT), `check_openapi.js` (parse YAML bằng `yaml` 2.8.2 có sẵn ở npm global + kiểm `$ref`); P01: `probe_lockout.py`, `reset_sut.ps1`, `build_collection.js` (sinh collection/env/data template từ `openapi.yaml`; `--negative-selftest` sinh bản tạm có ca âm), `newman_report_check.js` (đọc JSON report: header coverage, host, assertion); P02: `subagent_step_extract.py` (trích prompt/output/tool_use một lượt từ transcript subagent), `build_ai_draft_step.py` (ghép `ai-draft/.../stepN-*.md`, kiểm prompt gửi = prompt nhận), `ai_draft_table_to_json.py` (bảng case Markdown → JSON, kiểm cột/ID). Prompt đã gửi lưu `_tools/HW06/work/p02/stepN.prompt.txt`. Output tạm `_tools/HW06/work/` (`api-probe/`, `newman-smoke/`, `sut-baseline/`, `sources/`).
+- Script `_tools/HW06/`: `extract_pdf_pages.py` (text PDF theo trang), `probe_contract.py` (probe 3 API + precondition, che JWT), `recheck_canceled_final.py`, `recheck_canceled_final2.py` (kiểm lại canceled là final), `jwt_claims.py` (in claim JWT), `check_openapi.js` (parse YAML bằng `yaml` 2.8.2 có sẵn ở npm global + kiểm `$ref`); P01: `probe_lockout.py`, `reset_sut.ps1`, `build_collection.js` (sinh collection/env/data template từ `openapi.yaml`; `--negative-selftest` sinh bản tạm có ca âm), `newman_report_check.js` (đọc JSON report: header coverage, host, assertion); P02: `subagent_step_extract.py` (trích prompt/output/tool_use một lượt từ transcript subagent), `build_ai_draft_step.py` (ghép `ai-draft/.../stepN-*.md`, kiểm prompt gửi = prompt nhận), `ai_draft_table_to_json.py` (bảng case Markdown → JSON, kiểm cột/ID); P03: `build_api1_p03.py --stage audit|fixed|extended` (dữ liệu audit/sửa/extend API 1 → audit md, cases json/md, why-missed). Prompt đã gửi lưu `_tools/HW06/work/p02/stepN.prompt.txt`. Output tạm `_tools/HW06/work/` (`api-probe/`, `newman-smoke/`, `sut-baseline/`, `sources/`).
 
 ## Contract thật (tóm tắt — chi tiết `evidence/setup/api-contract.md`)
 
@@ -55,7 +56,7 @@ Cập nhật bởi chat thực hiện B sau P02, 2026-12-03 (Asia/Saigon). Hỗ 
 ## Giả định / câu hỏi mở
 
 - Giả định oracle A1–A15 (`openapi/openapi-audit.md` §B): **SV chấp nhận cả 15** (2026-12-03, trả lời trong chat A); giá trị biến `oracle` trong collection đã đúng (không cần đổi); chú thích trong `build_collection.js` (dòng 39, 41, 207) vẫn ghi "chờ SV" — sửa chữ khi sinh lại collection ở P03 (P02 không đụng collection).
-- Từ bước 4 bản AI đầu API 1 (chờ SV/P03): U-01 A2 cho `message` thay `error` nhưng `ErrorResponse` bắt buộc `error`; U-02 A15 cho 423/429 nhưng OpenAPI chỉ khai 403; U-10 role mặc định tài khoản mới = `user` chưa có A#; diễn giải A15 "thiếu trường không tính" = bộ đếm giữ nguyên (case 023).
+- U-01/U-02 (từ bước 4 bản AI đầu API 1) đã xử lý ở P03 theo A2/A15: `ErrorResponse` chấp nhận `error` hoặc `message`; login khai 423/429 (`openapi-audit.md` §E, openapi 0.3.0). U-10 (role mặc định) tránh bằng cách so với đăng nhập sạch (case 040). Case 023 (diễn giải A15) chuyển quan sát.
 - OpenAPI chỉ parse YAML + `$ref`; validator OpenAPI đầy đủ chưa có (cài cần SV cho phép).
 - Duplicate email (R2) tạo 2 user cùng email — fixture nên dùng email duy nhất mỗi run.
 
@@ -68,5 +69,5 @@ Cập nhật bởi chat thực hiện B sau P02, 2026-12-03 (Asia/Saigon). Hỗ 
 
 ## Bước kế tiếp (đề xuất, A quyết định)
 
-- P03: API 1 — audit 43 case (VALID/INVALID/INCOMPLETE), extend ≥5 case từ khoảng trống `ai-draft/api1-login/coverage-check.md` §7, rồi thêm request vào collection và chạy. Không sửa tệp trong `ai-draft/api1-login/` (bản AI đầu nguyên văn).
-- Lưu ý cô lập: subagent P02 đọc bản trích §B không cột probe (lệch nhỏ so với prompt, có lý do); `openapi.yaml` comment đầu tệp gợi ý login lộ password (rò rỉ nhỏ, ghi ở `ai-draft/api1-login/README.md`).
+- P04 (đề xuất, A quyết định): đưa API 1 vào collection từ `testcases/api1-login.cases.json` (51 case; gate 46, quan sát 5) — sinh lại collection vì `openapi.yaml` đã đổi (0.3.0); hoặc làm API 2 bản AI đầu theo cùng quy trình P02. Chạy (P05): reset SUT trước; case lockout mỗi case một user (SUT khóa ≈180 s); 030 chạy cuối rồi reset; không gửi mật khẩu sai cho tài khoản seed.
+- Lưu ý cô lập (P02): subagent đọc bản trích §B không cột probe; `openapi.yaml` comment đầu tệp gợi ý login lộ password (rò rỉ nhỏ, `ai-draft/api1-login/README.md`).
