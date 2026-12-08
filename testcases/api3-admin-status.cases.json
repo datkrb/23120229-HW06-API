@@ -35,13 +35,14 @@
   "msg_field": "`msgOf(body)` = `body.error` nếu là string không rỗng, ngược lại `body.message` (A2)"
  },
  "summary": {
-  "total": 70,
+  "total": 75,
   "by_source": {
    "ai": 66,
-   "ai-fixed": 4
+   "ai-fixed": 4,
+   "extended": 5
   },
-  "gate_true": 67,
-  "gate_false": 3,
+  "gate_true": 71,
+  "gate_false": 4,
   "dropped": 0
  },
  "cases": [
@@ -1233,6 +1234,91 @@
    "gate": true,
    "audit_verdict": "VALID",
    "change_note": "Giữ nguyên",
+   "status": "active"
+  },
+  {
+   "id": "API3-EXT-001",
+   "source": "extended",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "precondition": "F-C (đơn user test), rồi admin `{\"status\":\"canceled\"}` (C→X) → đơn `canceled` có lịch sử qua `confirmed`. Mỗi đích một đơn riêng. RB(`canceled`) trước bước chính, sai → BLOCKED",
+   "request": "`X-Student-Id: 23120229`; `Authorization: Bearer {{adminToken}}`; `Content-Type: application/json`; `PUT /api/admin/orders/{{orderId}}/status`; data-driven a) `{\"status\":\"delivered\"}` b) `{\"status\":\"shipping\"}`",
+   "steps": "1. RB(canceled)<br>2. PUT<br>3. RB",
+   "expected_status": "a) 400 (chấp nhận 409); b) 400 (chấp nhận 409)",
+   "expected_body": "AS-ERR; RB = `canceled` — đơn đã hủy không được giao/đi tiếp dù trước đó đã `confirmed`",
+   "oracle_source": "FR-10 (`canceled` là trạng thái kết thúc); A9; OpenAPI `canceled: []`",
+   "priority": "High",
+   "gate": true,
+   "audit_verdict": "",
+   "change_note": "Case mở rộng P04 (chat B); vì sao AI bỏ sót: xem api3-admin-status-extend-why-missed.md",
+   "status": "active"
+  },
+  {
+   "id": "API3-EXT-002",
+   "source": "extended",
+   "technique": "Security+State",
+   "fr_sec": "FR-12, SEC-03, FR-10",
+   "precondition": "F-S (đơn user test ở `shipping`). RB(`shipping`), sai → BLOCKED",
+   "request": "B2: `X-Student-Id: 23120229`; `Authorization: Bearer {{userToken}}`; `Content-Type: application/json`; `PUT /api/admin/orders/{{orderId}}/status`; `{\"status\":\"delivered\"}`<br>B4: `X-Student-Id: 23120229`; `Authorization: Bearer {{adminToken}}`; `Content-Type: application/json`; cùng path, cùng body",
+   "steps": "1. RB(shipping)<br>2. PUT bằng token user<br>3. RB(shipping)<br>4. PUT bằng token admin<br>5. RB(delivered)",
+   "expected_status": "B2: 403; B4: 200",
+   "expected_body": "B2: AS-ERR, đơn giữ `shipping`; B4: AS-OK, RB `delivered` (đơn không bị kẹt sau lần gọi trái quyền)",
+   "oracle_source": "FR-12(2); SEC-03; A3; FR-10 (S→D là cạnh hợp lệ của admin)",
+   "priority": "High",
+   "gate": true,
+   "audit_verdict": "",
+   "change_note": "Case mở rộng P04 (chat B); vì sao AI bỏ sót: xem api3-admin-status-extend-why-missed.md",
+   "status": "active"
+  },
+  {
+   "id": "API3-EXT-003",
+   "source": "extended",
+   "technique": "Security",
+   "fr_sec": "FR-12, SEC-03",
+   "precondition": "F-P (đơn **của chính** user test). RB(`pending`), sai → BLOCKED",
+   "request": "`X-Student-Id: 23120229`; `Authorization: Bearer {{userToken}}`; `Content-Type: application/json`; `PUT /api/admin/orders/{{orderId}}/status`; `{\"status\":\"canceled\"}`",
+   "steps": "1. RB(pending)<br>2. PUT<br>3. RB",
+   "expected_status": "403",
+   "expected_body": "AS-ERR; RB = `pending`. Hủy qua API admin bị chặn dù FR-10 cho user hủy đơn `pending` của mình qua API 2",
+   "oracle_source": "FR-12(2) (mọi `/api/admin/*` cần role admin); SEC-03; A3",
+   "priority": "High",
+   "gate": true,
+   "audit_verdict": "",
+   "change_note": "Case mở rộng P04 (chat B); vì sao AI bỏ sót: xem api3-admin-status-extend-why-missed.md",
+   "status": "active"
+  },
+  {
+   "id": "API3-EXT-004",
+   "source": "extended",
+   "technique": "Security+EP",
+   "fr_sec": "FR-18, FR-10",
+   "precondition": "Hai đơn F-P của user test: `{{orderA}}`, `{{orderB}}`. SNAP trước. RB cả hai `pending`, sai → BLOCKED",
+   "request": "`X-Student-Id: 23120229`; `Authorization: Bearer {{adminToken}}`; `Content-Type: application/json`; `PUT /api/admin/orders/{{orderA}}/status`; `{\"status\":\"canceled\",\"id\":{{orderB}}}`",
+   "steps": "1. SNAP<br>2. PUT<br>3. RB A, RB B<br>4. SNAP",
+   "expected_status": "200 (chấp nhận 400 nếu server từ chối trường thừa)",
+   "expected_body": "Nếu 200: A = `canceled`. Mọi trường hợp: B vẫn `pending`; SNAP chỉ A được đổi",
+   "oracle_source": "Spec §6.2 (cập nhật đơn `:id` trên path); FR-18; FR-10. Mã 200/400 với trường thừa: OpenAPI không cấm, không quy định",
+   "priority": "Medium",
+   "gate": true,
+   "audit_verdict": "",
+   "change_note": "Case mở rộng P04 (chat B); vì sao AI bỏ sót: xem api3-admin-status-extend-why-missed.md",
+   "status": "active"
+  },
+  {
+   "id": "API3-EXT-005",
+   "source": "extended",
+   "technique": "State+Security",
+   "fr_sec": "FR-10, FR-18",
+   "precondition": "F-C. RB(`confirmed`), sai → BLOCKED",
+   "request": "`X-Student-Id: 23120229`; `Authorization: Bearer {{adminToken}}`; `Content-Type: application/json`; `PUT /api/admin/orders/{{orderId}}/status`; gửi đồng thời a) `{\"status\":\"shipping\"}` b) `{\"status\":\"canceled\"}`",
+   "steps": "1. Gửi a, b song song<br>2. RB",
+   "expected_status": "[Quan sát] mong đợi đúng một trong hai 200, cái còn lại 400 (chấp nhận 409)",
+   "expected_body": "Kiểm cứng: không 5xx; KHÔNG được cả hai cùng 200; RB khớp request trả 200 (`shipping` hoặc `canceled`). Ghi thứ tự, thời gian",
+   "oracle_source": "FR-10 (theo mọi thứ tự tuần tự chỉ một chuyển hợp lệ); thứ tự đồng thời chưa có oracle",
+   "priority": "Medium",
+   "gate": false,
+   "audit_verdict": "",
+   "change_note": "Case mở rộng P04 (chat B); vì sao AI bỏ sót: xem api3-admin-status-extend-why-missed.md",
    "status": "active"
   }
  ]
