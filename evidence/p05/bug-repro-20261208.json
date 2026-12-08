@@ -1,0 +1,2206 @@
+{
+ "generated_by": "_tools/HW06/bug_repro_p05.js (P05, AI)",
+ "base": "http://localhost:3000",
+ "student_id": "23120229",
+ "started": "2026-12-08T09:18:46.127Z",
+ "entries": [
+  {
+   "tag": "setup login admin (seed)",
+   "at": "2026-12-08T09:18:46.127Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 78,
+    "body": {
+     "message": "Login successful",
+     "token": "eyJhbGciOiJI…(che)",
+     "user": {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@eshop.com",
+      "password": "Admin123!",
+      "role": "admin",
+      "login_attempts": 0,
+      "locked_until": null,
+      "reset_token": null,
+      "shipping_address": null,
+      "phone": null
+     }
+    }
+   }
+  },
+  {
+   "tag": "setup login U1 (seed test@eshop.com)",
+   "at": "2026-12-08T09:18:46.142Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"test@eshop.com\",\"password\":\"Test1234!\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 14,
+    "body": {
+     "message": "Login successful",
+     "token": "eyJhbGciOiJI…(che)",
+     "user": {
+      "id": 2,
+      "name": "Test User",
+      "email": "test@eshop.com",
+      "password": "Test1234!",
+      "role": "user",
+      "login_attempts": 0,
+      "locked_until": null,
+      "reset_token": null,
+      "shipping_address": null,
+      "phone": null
+     }
+    }
+   }
+  },
+  {
+   "tag": "C01 register",
+   "at": "2026-12-08T09:18:46.148Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/register",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"name\":\"Repro C01\",\"email\":\"repro.C01.mxehlu76@hw06.test\",\"password\":\"Password123!\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "User registered successfully",
+     "id": 70
+    }
+   }
+  },
+  {
+   "tag": "C01 login đúng",
+   "at": "2026-12-08T09:18:46.152Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"repro.C01.mxehlu76@hw06.test\",\"password\":\"Password123!\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Login successful",
+     "token": "eyJhbGciOiJI…(che)",
+     "user": {
+      "id": 70,
+      "name": "Repro C01",
+      "email": "repro.C01.mxehlu76@hw06.test",
+      "password": "Password123!",
+      "role": "user",
+      "login_attempts": 0,
+      "locked_until": null,
+      "reset_token": null,
+      "shipping_address": null,
+      "phone": null
+     }
+    }
+   }
+  },
+  {
+   "tag": "C01 phân tích",
+   "user_keys": [
+    "id",
+    "name",
+    "email",
+    "password",
+    "role",
+    "login_attempts",
+    "locked_until",
+    "reset_token",
+    "shipping_address",
+    "phone"
+   ],
+   "password_echoed": true,
+   "has_reset_token_key": true
+  },
+  {
+   "tag": "C02 register",
+   "at": "2026-12-08T09:18:46.158Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/register",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"name\":\"Repro C02\",\"email\":\"repro.C02.mxehlu76@hw06.test\",\"password\":\"Password123!\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "User registered successfully",
+     "id": 71
+    }
+   }
+  },
+  {
+   "tag": "C02 sai 1",
+   "at": "2026-12-08T09:18:46.162Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"repro.C02.mxehlu76@hw06.test\",\"password\":\"Wrong123!\"}"
+   },
+   "response": {
+    "status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "error": "Invalid email or password"
+    }
+   }
+  },
+  {
+   "tag": "C02 sai 2",
+   "at": "2026-12-08T09:18:46.165Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"repro.C02.mxehlu76@hw06.test\",\"password\":\"Wrong123!\"}"
+   },
+   "response": {
+    "status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "error": "Invalid email or password"
+    }
+   }
+  },
+  {
+   "tag": "C02 đúng ngay sau 2 lần sai",
+   "at": "2026-12-08T09:18:46.170Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"repro.C02.mxehlu76@hw06.test\",\"password\":\"Password123!\"}"
+   },
+   "response": {
+    "status": 403,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "error": "Tài khoản đã bị khóa. Vui lòng thử lại sau."
+    }
+   }
+  },
+  {
+   "tag": "C03 register",
+   "at": "2026-12-08T09:18:46.177Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/register",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"name\":\"Repro C03\",\"email\":\"repro.C03.mxehlu76@hw06.test\",\"password\":\"Password123!\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 7,
+    "body": {
+     "message": "User registered successfully",
+     "id": 72
+    }
+   }
+  },
+  {
+   "tag": "C03 thiếu password",
+   "at": "2026-12-08T09:18:46.180Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"repro.C03.mxehlu76@hw06.test\"}"
+   },
+   "response": {
+    "status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "error": "Invalid email or password"
+    }
+   }
+  },
+  {
+   "tag": "C03 email là số",
+   "at": "2026-12-08T09:18:46.183Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":123,\"password\":\"Password123!\"}"
+   },
+   "response": {
+    "status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "error": "Invalid email or password"
+    }
+   }
+  },
+  {
+   "tag": "C04 JSON hỏng",
+   "at": "2026-12-08T09:18:46.186Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"x@y.z\",\"password\":"
+   },
+   "response": {
+    "status": 400,
+    "content_type": "text/html; charset=utf-8",
+    "ms": 3,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>SyntaxError: Unexpected end of JSON input<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at parse (D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\body-parser\\lib\\types\\json.js:72:19)<br> &nbsp; &nbsp;at D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\body-parser\\lib\\read.js:162 …(cắt, 1054 ký tự)"
+   }
+  },
+  {
+   "tag": "C05 query string, không body",
+   "at": "2026-12-08T09:18:46.189Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/login?email=repro.C03.mxehlu76%40hw06.test&password=Password123!",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 500,
+    "content_type": "text/html; charset=utf-8",
+    "ms": 3,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>TypeError: Cannot destructure property &#39;email&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at D:\\KI7\\testing\\eshop-sut\\backend\\server.js:33:11<br> &nbsp; &nbsp;at Layer.handleRequest (D:\\KI7\\testing\\eshop-sut\\backend\\node_modules\\router\\lib\\layer.js:152:17)<br> &nbsp; &nbs …(cắt, 1220 ký tự)"
+   }
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.191Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.194Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.198Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 140
+    }
+   }
+  },
+  {
+   "tag": "C06 token giả abc.def.ghi",
+   "at": "2026-12-08T09:18:46.200Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/140/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer abc.def.ghi"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 403,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "error": "Forbidden"
+    }
+   }
+  },
+  {
+   "tag": "C07 scheme Token",
+   "at": "2026-12-08T09:18:46.206Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/140/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Token eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C07 read-back",
+   "at": "2026-12-08T09:18:46.208Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/140",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "id": 140,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "canceled",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.210Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.213Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.218Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 141
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.223Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/141/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> shipping",
+   "at": "2026-12-08T09:18:46.228Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/141/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C08 user hủy đơn shipping",
+   "at": "2026-12-08T09:18:46.233Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/141/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C08 read-back",
+   "at": "2026-12-08T09:18:46.235Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/141",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "id": 141,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "canceled",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.237Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.240Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.246Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 142
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> canceled",
+   "at": "2026-12-08T09:18:46.251Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/142/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"canceled\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C09 admin canceled -> delivered",
+   "at": "2026-12-08T09:18:46.256Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/142/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"delivered\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C09 read-back",
+   "at": "2026-12-08T09:18:46.259Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/142",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "id": 142,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "delivered",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.261Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.263Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.268Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 143
+    }
+   }
+  },
+  {
+   "tag": "C10 token user gọi API admin",
+   "at": "2026-12-08T09:18:46.273Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/143/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C10 read-back",
+   "at": "2026-12-08T09:18:46.275Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/143",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 1,
+    "body": {
+     "id": 143,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "confirmed",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.277Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.279Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.283Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 144
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.288Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/144/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#1 (a) user cancel",
+   "at": "2026-12-08T09:18:46.295Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/144/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 7,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C11#1 (b) admin shipping",
+   "at": "2026-12-08T09:18:46.296Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/144/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 7,
+    "body": {
+     "error": "Invalid state transition from canceled to shipping"
+    }
+   }
+  },
+  {
+   "tag": "C11#1 read-back",
+   "at": "2026-12-08T09:18:46.298Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/144",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "id": 144,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "canceled",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "C11#1 tóm tắt",
+   "a": 200,
+   "b": 400,
+   "final": "canceled"
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.300Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.302Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.307Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 145
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.312Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/145/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#2 (a) user cancel",
+   "at": "2026-12-08T09:18:46.317Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/145/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C11#2 (b) admin shipping",
+   "at": "2026-12-08T09:18:46.320Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/145/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 8,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#2 read-back",
+   "at": "2026-12-08T09:18:46.321Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/145",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 1,
+    "body": {
+     "id": 145,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "shipping",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "C11#2 tóm tắt",
+   "a": 200,
+   "b": 200,
+   "final": "shipping"
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.323Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.324Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 1,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.328Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 146
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.333Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/146/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#3 (a) user cancel",
+   "at": "2026-12-08T09:18:46.338Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/146/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C11#3 (b) admin shipping",
+   "at": "2026-12-08T09:18:46.340Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/146/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 7,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#3 read-back",
+   "at": "2026-12-08T09:18:46.342Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/146",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "id": 146,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "shipping",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "C11#3 tóm tắt",
+   "a": 200,
+   "b": 200,
+   "final": "shipping"
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.345Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.347Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.352Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 147
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.357Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/147/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#4 (a) user cancel",
+   "at": "2026-12-08T09:18:46.362Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/147/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C11#4 (b) admin shipping",
+   "at": "2026-12-08T09:18:46.364Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/147/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 7,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#4 read-back",
+   "at": "2026-12-08T09:18:46.367Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/147",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "id": 147,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "shipping",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "C11#4 tóm tắt",
+   "a": 200,
+   "b": 200,
+   "final": "shipping"
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.369Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.371Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.375Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 148
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.380Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/148/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 5,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#5 (a) user cancel",
+   "at": "2026-12-08T09:18:46.386Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/148/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 6,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C11#5 (b) admin shipping",
+   "at": "2026-12-08T09:18:46.388Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/148/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 7,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11#5 read-back",
+   "at": "2026-12-08T09:18:46.390Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/orders/148",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": {
+     "id": 148,
+     "user_id": 2,
+     "total_amount": 30000000,
+     "status": "shipping",
+     "shipping_address": "HW06 repro",
+     "created_at": "2026-12-08 09:18:46"
+    }
+   }
+  },
+  {
+   "tag": "C11#5 tóm tắt",
+   "a": 200,
+   "b": 200,
+   "final": "shipping"
+  },
+  {
+   "tag": "fixture products",
+   "at": "2026-12-08T09:18:46.392Z",
+   "request": {
+    "method": "GET",
+    "path": "/api/products",
+    "headers": {
+     "X-Student-Id": "23120229"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 2,
+    "body": [
+     {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "description": "Điện thoại cao cấp của Apple",
+      "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+      "category_id": 1
+     },
+     {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+      "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+      "category_id": 1
+     },
+     {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "description": "Laptop chuyên nghiệp mạnh mẽ",
+      "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+      "category_id": 2
+     },
+     {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "description": "Chống ồn chủ động xuất sắc",
+      "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+      "category_id": 3
+     },
+     {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "description": "Gõ cực sướng, thiết kế kim loại",
+      "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+      "category_id": 3
+     }
+    ]
+   }
+  },
+  {
+   "tag": "fixture cart",
+   "at": "2026-12-08T09:18:46.396Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/cart",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Added to cart"
+    }
+   }
+  },
+  {
+   "tag": "fixture checkout",
+   "at": "2026-12-08T09:18:46.407Z",
+   "request": {
+    "method": "POST",
+    "path": "/api/checkout",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"total_amount\":30000000,\"shipping_address\":\"HW06 repro\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 11,
+    "body": {
+     "message": "Checkout successful",
+     "orderId": 149
+    }
+   }
+  },
+  {
+   "tag": "fixture admin -> confirmed",
+   "at": "2026-12-08T09:18:46.411Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/149/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"confirmed\"}"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Order status updated"
+    }
+   }
+  },
+  {
+   "tag": "C11 đối chứng tuần tự (a) user cancel",
+   "at": "2026-12-08T09:18:46.415Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/orders/149/cancel",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 4,
+    "body": {
+     "message": "Order canceled successfully"
+    }
+   }
+  },
+  {
+   "tag": "C11 đối chứng tuần tự (b) admin shipping",
+   "at": "2026-12-08T09:18:46.418Z",
+   "request": {
+    "method": "PUT",
+    "path": "/api/admin/orders/149/status",
+    "headers": {
+     "X-Student-Id": "23120229",
+     "Authorization": "Bearer eyJhbGciOiJI…(che)",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"status\":\"shipping\"}"
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json; charset=utf-8",
+    "ms": 3,
+    "body": {
+     "error": "Invalid state transition from canceled to shipping"
+    }
+   }
+  },
+  {
+   "tag": "C11 tổng",
+   "both_200_of_5": 4
+  }
+ ]
+}
