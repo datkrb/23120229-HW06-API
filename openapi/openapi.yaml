@@ -10,7 +10,7 @@
 openapi: 3.0.3
 info:
   title: EShop API (subset for HW06) — audited
-  version: 0.2.0-audited
+  version: 0.3.0-audited
   description: |
     Bản sửa sau audit của `openapi.ai-draft.yaml`. Phạm vi: API 1 `POST /api/login` (FR-02),
     API 2 `PUT /api/orders/{id}/cancel` (FR-10, FR-11), API 3 `PUT /api/admin/orders/{id}/status`
@@ -119,6 +119,10 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/ErrorResponse'}
         '403':
+          $ref: '#/components/responses/Locked403'
+        '423':
+          $ref: '#/components/responses/Locked403'
+        '429':
           $ref: '#/components/responses/Locked403'
   /api/products:
     get:
@@ -380,9 +384,13 @@ components:
   schemas:
     ErrorResponse:
       type: object
-      required: [error]
+      description: "A2 (SV chấp nhận): body lỗi có `error` hoặc `message` là chuỗi không rỗng; không kiểm nguyên văn câu. Sửa P03 (U-01): trước đó bắt buộc `error`."
       properties:
         error: {type: string, minLength: 1}
+        message: {type: string, minLength: 1}
+      anyOf:
+        - required: [error]
+        - required: [message]
       x-assumption: [A2]
     MessageResponse:
       type: object

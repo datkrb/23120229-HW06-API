@@ -76,6 +76,17 @@ Mỗi mục: spec/SRS **không** quy định → không phải oracle cho tới 
 | A14 | Lần sai thứ mấy bị khóa; lần sai thứ 3 tự nó trả gì | Lần sai 1, 2 → 401; lần sai **thứ 3** → bị khóa (trả mã khóa hoặc 401 đều chấp nhận ở chính lần đó); lần thử thứ 4 (kể cả đúng MK) trong 30 s → mã khóa | FR-02 "sai từ 3 lần trở lên liên tiếp → khóa 30 s"; S06.1 tr.4–5 (mô hình 1st/2nd/3rd try → blocked) | xem §D (khóa từ lần sai thứ 2) | API1 state transition, BVA 2/3/4 lần | accepted (SV, 2026-12-03) |
 | A15 | Mã + thông báo khi đang bị khóa; bộ đếm có reset khi đăng nhập đúng; thiếu `password` có tính là sai | Mã khóa **403** (chấp nhận 423/429), thông báo không lộ nguyên nhân cụ thể; đăng nhập đúng (khi không khóa) **reset** bộ đếm ("liên tiếp"); request thiếu trường bị từ chối do validation, **không** tính vào bộ đếm | FR-02 "liên tiếp", "+1 mỗi lần sai"; slide tr.24 | 403 tiếng Việt; xem §D | API1 state, partition thiếu trường | accepted (SV, 2026-12-03) |
 
+## E. Sửa sau P03 (audit test case API 1) — 2026-12-08
+
+Hai lệch giữa `openapi.yaml` và giả định đã được SV chấp nhận, phát hiện khi audit bản AI đầu API 1 (`audit/api1-login-audit.md` §2; `ai-draft/api1-login/step4-schema.md` U-01, U-02). Sửa theo A2/A15, không hỏi lại SV:
+
+| # | Phần tử | Trước | Sau | Căn cứ |
+|---|---|---|---|---|
+| E1 (U-01) | `components.schemas.ErrorResponse` | `required: [error]` | `anyOf: [required [error], required [message]]`, cả hai là string không rỗng | A2: "JSON `{error: string}` (hoặc có `message`)" |
+| E2 (U-02) | `POST /api/login` responses | chỉ khai 403 cho khóa | thêm `423`, `429` → `Locked403` | A15: "Mã khóa 403 (chấp nhận 423/429)" |
+
+`info.version` 0.2.0 → 0.3.0. Collection Postman sinh từ bản cũ — sinh lại ở P05.
+
 ## C. Lệch implementation so với spec/SRS (bug candidate — không sửa OpenAPI)
 
 Chi tiết + ID probe ở `evidence/setup/api-contract.md` §6, §7, §8. Chưa kiểm trùng issue, chưa xác nhận bằng test case chính thức.
