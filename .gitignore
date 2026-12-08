@@ -12,11 +12,16 @@ Thumbs.db
 # Postman local (không commit secret/cookie)
 *.postman_globals.json
 
-# Tài liệu điều phối của chat A và PDF đề: chat A quyết định có commit hay không
-# (không ignore ở đây để không che giấu; chat B chỉ không stage chúng)
+# Tài liệu điều phối của chat A và PDF đề: P06 chat A quyết KHÔNG đưa vào repo → ignore ở cuối tệp
 
 # KHÔNG ignore report Newman chính thức (reports/, evidence/)
 
 # P05: JSON report thô của run chính (~122 MB, vượt giới hạn 100 MB/tệp GitHub, 20 MB/tệp Moodle)
 # → commit bản nén .json.gz (giải nén trùng byte); bản thô giữ ở _tools/HW06/work/p05/raw/
 reports/newman/p05-run[0-9]-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9].json
+
+# P06: chat A xác nhận tài liệu điều phối của chat A và PDF đề KHÔNG nằm trong repo public
+docs/assignment-analysis.md
+docs/prompt-plan.md
+docs/prompts/
+/2026.HW06.API Testing_En.pdf
