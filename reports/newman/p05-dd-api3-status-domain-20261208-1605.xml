@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06-23120229 EShop API Testing" tests="14" time="0.006">
+  <testsuite name="DD Data-driven / DD api3-status-domain / DD api3-status-domain {{case_id}}" id="6c62520e-6703-4d7a-b437-cc95bbfafa4c" timestamp="2026-12-08T09:16:22.694Z" tests="12" failures="0" errors="0" time="0.006">
+    <testcase name="[common] X-Student-Id header sent = 23120229" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] status ∈ [400] (nhận 400)" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] không 5xx (A1)" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] Content-Type JSON" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] body là JSON object" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] không stack trace / lỗi nội bộ (A1)" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] ErrorResponse: error/message là string không rỗng (A2)" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] RB R1 admin list: đơn O status = pending (nhận pending)" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] RB R2 GET /api/orders/O 200 + schema Order" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] RB R2 GET /api/orders/O status = pending (nhận pending)" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] RB R2 GET /api/orders/O id/total_amount không đổi" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+    <testcase name="API3-AI-060 #3 [DD 14] SNAP không đổi (ngoài đơn được phép) — khác: không" time="0.006" classname="DdDataDrivenDdApi3StatusDomainDdApi3StatusDomainCaseId"/>
+  </testsuite>
+</testsuites>

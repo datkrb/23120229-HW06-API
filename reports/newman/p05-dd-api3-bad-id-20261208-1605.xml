@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06-23120229 EShop API Testing" tests="8" time="0.005">
+  <testsuite name="DD Data-driven / DD api3-bad-id / DD api3-bad-id {{case_id}}" id="b933e57f-6692-4c70-87bc-353f49a02869" timestamp="2026-12-08T09:16:17.765Z" tests="8" failures="0" errors="0" time="0.005">
+    <testcase name="[common] X-Student-Id header sent = 23120229" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] status ∈ [400,404] (nhận 404)" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] không 5xx (A1)" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] Content-Type JSON" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] body là JSON object" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] không stack trace / lỗi nội bộ (A1)" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] ErrorResponse: error/message là string không rỗng (A2)" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+    <testcase name="API3-AI-059 #3 [DD 8] SNAP không đổi (ngoài đơn được phép) — khác: không" time="0.005" classname="DdDataDrivenDdApi3BadIdDdApi3BadIdCaseId"/>
+  </testsuite>
+</testsuites>

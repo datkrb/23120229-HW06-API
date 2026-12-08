@@ -1,0 +1,337 @@
+newman
+
+HW06-23120229 EShop API Testing
+
+Iteration 1/8
+
+□ DD Data-driven / DD api3-bad-id
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000{{
+  │ ddPath}}'
+  │ '[CASE-BEGIN] API3-AI-032 [DD 1/8] 2026-12-08T09:16:17
+  │ .824Z'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 33ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/products
+  │  | 200 | 47ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 25ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 9ms'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 19ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 651B, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 15ms'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 68ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/0/status [404 Not Found, 301B, 12ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/0/status | 404 | 12ms'
+  └
+  √  API3-AI-032 [DD 1] status ∈ [400,404] (nhận 404)
+  √  API3-AI-032 [DD 1] không 5xx (A1)
+  √  API3-AI-032 [DD 1] Content-Type JSON
+  √  API3-AI-032 [DD 1] body là JSON object
+  √  API3-AI-032 [DD 1] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-032 [DD 1] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 51ms'
+  └
+  √  API3-AI-032 [DD 1] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-032 [DD 1] 311ms'
+  └
+
+Iteration 2/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/0/status'
+  │ '[CASE-BEGIN] API3-AI-033 [DD 2/8] 2026-12-08T09:16:18
+  │ .182Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 49ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/-1/status [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/-1/status | 404 | 4ms'
+  └
+  √  API3-AI-033 [DD 2] status ∈ [400,404] (nhận 404)
+  √  API3-AI-033 [DD 2] không 5xx (A1)
+  √  API3-AI-033 [DD 2] Content-Type JSON
+  √  API3-AI-033 [DD 2] body là JSON object
+  √  API3-AI-033 [DD 2] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-033 [DD 2] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 46ms'
+  └
+  √  API3-AI-033 [DD 2] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-033 [DD 2] 167ms'
+  └
+
+Iteration 3/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/-1/status'
+  │ '[CASE-BEGIN] API3-AI-034 [DD 3/8] 2026-12-08T09:16:18
+  │ .383Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 43ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/1.5/status [404 Not Found, 301B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/1.5/status | 404 | 3ms'
+  └
+  √  API3-AI-034 [DD 3] status ∈ [400,404] (nhận 404)
+  √  API3-AI-034 [DD 3] không 5xx (A1)
+  √  API3-AI-034 [DD 3] Content-Type JSON
+  √  API3-AI-034 [DD 3] body là JSON object
+  √  API3-AI-034 [DD 3] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-034 [DD 3] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 41ms'
+  └
+  √  API3-AI-034 [DD 3] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-034 [DD 3] 138ms'
+  └
+
+Iteration 4/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/1.5/status'
+  │ '[CASE-BEGIN] API3-AI-035 [DD 4/8] 2026-12-08T09:16:18
+  │ .555Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 9ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 48ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/abc/status [404 Not Found, 301B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/abc/status | 404 | 3ms'
+  └
+  √  API3-AI-035 [DD 4] status ∈ [400,404] (nhận 404)
+  √  API3-AI-035 [DD 4] không 5xx (A1)
+  √  API3-AI-035 [DD 4] Content-Type JSON
+  √  API3-AI-035 [DD 4] body là JSON object
+  √  API3-AI-035 [DD 4] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-035 [DD 4] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 40ms'
+  └
+  √  API3-AI-035 [DD 4] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-035 [DD 4] 151ms'
+  └
+
+Iteration 5/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/abc/status'
+  │ '[CASE-BEGIN] API3-AI-036 [DD 5/8] 2026-12-08T09:16:18
+  │ .742Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 44ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/99999999999999999999/status [404 Not Found, 301B, 11ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/99999999999999999999/status | 404 | 11ms'
+  └
+  √  API3-AI-036 [DD 5] status ∈ [404,400] (nhận 404)
+  √  API3-AI-036 [DD 5] không 5xx (A1)
+  √  API3-AI-036 [DD 5] Content-Type JSON
+  √  API3-AI-036 [DD 5] body là JSON object
+  √  API3-AI-036 [DD 5] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-036 [DD 5] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 38ms'
+  └
+  √  API3-AI-036 [DD 5] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-036 [DD 5] 137ms'
+  └
+
+Iteration 6/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/99999999999999999999/status'
+  │ '[CASE-BEGIN] API3-AI-059 [DD 6/8] 2026-12-08T09:16:18
+  │ .914Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 44ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/1%20OR%201%3D1/status [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/1%20OR%201%3D1/status | 404 | 4ms'
+  └
+  √  API3-AI-059 #1 [DD 6] status ∈ [400,404] (nhận 404)
+  √  API3-AI-059 #1 [DD 6] không 5xx (A1)
+  √  API3-AI-059 #1 [DD 6] Content-Type JSON
+  √  API3-AI-059 #1 [DD 6] body là JSON object
+  √  API3-AI-059 #1 [DD 6] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-059 #1 [DD 6] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 42ms'
+  └
+  √  API3-AI-059 #1 [DD 6] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-059 [DD 6] 138ms'
+  └
+
+Iteration 7/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/1%20OR%201%3D1/status'
+  │ '[CASE-BEGIN] API3-AI-059 [DD 7/8] 2026-12-08T09:16:19
+  │ .090Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 53ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/1'--/status [404 Not Found, 301B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ "[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/1'--/status | 404 | 4ms"
+  └
+  √  API3-AI-059 #2 [DD 7] status ∈ [400,404] (nhận 404)
+  √  API3-AI-059 #2 [DD 7] không 5xx (A1)
+  √  API3-AI-059 #2 [DD 7] Content-Type JSON
+  √  API3-AI-059 #2 [DD 7] body là JSON object
+  √  API3-AI-059 #2 [DD 7] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-059 #2 [DD 7] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 38ms'
+  └
+  √  API3-AI-059 #2 [DD 7] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-059 [DD 7] 144ms'
+  └
+
+Iteration 8/8
+
+└ DD api3-bad-id {{case_id}}
+  ┌
+  │ "[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/1'--/status"
+  │ '[CASE-BEGIN] API3-AI-059 [DD 8/8] 2026-12-08T09:16:19
+  │ .271Z'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 45ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/1%3B%20DROP%20TABLE%20orders/status [404 Not Found, 301B, 8ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/1%3B%20DROP%20TABLE%20orders/status | 404 | 8ms'
+  └
+  √  API3-AI-059 #3 [DD 8] status ∈ [400,404] (nhận 404)
+  √  API3-AI-059 #3 [DD 8] không 5xx (A1)
+  √  API3-AI-059 #3 [DD 8] Content-Type JSON
+  √  API3-AI-059 #3 [DD 8] body là JSON object
+  √  API3-AI-059 #3 [DD 8] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-059 #3 [DD 8] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.18kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 43ms'
+  └
+  √  API3-AI-059 #3 [DD 8] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-059 [DD 8] 128ms'
+  └
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               8 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              29 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              16 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              16 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              64 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 1641ms                                  │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 384.93kB (approx)                      │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 3ms, max: 33ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘

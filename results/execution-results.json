@@ -1,0 +1,5907 @@
+{
+ "generated_by": "_tools/HW06/triage_p05.js (P05, AI) — chờ SV duyệt",
+ "stamp": "20261208-1605",
+ "runs": {
+  "run1": {
+   "file": "reports/newman/p05-run1-20261208-1605.json.gz",
+   "started": "2026-12-08T09:05:51.359Z",
+   "completed": "2026-12-08T09:10:40.936Z",
+   "duration_s": 289.6,
+   "requests_total": 1045
+  },
+  "run2": {
+   "file": "reports/newman/p05-run2-20261208-1605.json.gz",
+   "started": "2026-12-08T09:11:01.616Z",
+   "completed": "2026-12-08T09:15:50.554Z",
+   "duration_s": 288.9,
+   "requests_total": 1045
+  }
+ },
+ "cases": [
+  {
+   "id": "API1-AI-001",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "EP+Schema",
+   "fr_sec": "FR-02, SEC-01",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-001 schema LoginResponse",
+     "API1-AI-001 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-001 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 84,
+   "time_ms_run2": 82,
+   "steps_run1": [
+    "[đúng mật khẩu] POST /api/login → 200 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-001 schema LoginResponse",
+    "API1-AI-001 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-001 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-001 user.role = user"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-002",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-002 schema LoginResponse",
+     "API1-AI-002 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-002 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 65,
+   "time_ms_run2": 48,
+   "steps_run1": [
+    "[login đúng + header thừa] POST /api/login → 200 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-002 schema LoginResponse",
+    "API1-AI-002 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-002 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-003",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 52,
+   "time_ms_run2": 51,
+   "steps_run1": [
+    "[email chưa đăng ký] POST /api/login → 401 (5 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-004",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 592,
+   "time_ms_run2": 599,
+   "steps_run1": [
+    "[0 mốc: email chưa đăng ký] POST /api/login → 401 (4 ms)",
+    "[1 email sai định dạng \"test.domain.com\"] POST /api/login → 401 (3 ms)",
+    "[2 email sai định dạng \"test@\"] POST /api/login → 401 (4 ms)",
+    "[3 email sai định dạng \"@domain.com\"] POST /api/login → 401 (3 ms)",
+    "[4 email sai định dạng \"test@@domain.com\"] POST /api/login → 401 (3 ms)",
+    "[5 email sai định dạng \"te st@domain.com\"] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-005",
+   "api": 1,
+   "source": "ai",
+   "technique": "BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-005 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 52,
+   "time_ms_run2": 53,
+   "steps_run1": [
+    "[email rỗng] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-005 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-006",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 68,
+   "time_ms_run2": 48,
+   "steps_run1": [
+    "[email toàn khoảng trắng] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-007",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-007 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 53,
+   "time_ms_run2": 62,
+   "steps_run1": [
+    "[thiếu email] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-007 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-008",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-008 #1 status ∈ [400] (nhận 401)",
+     "API1-AI-008 #2 status ∈ [400] (nhận 401)",
+     "API1-AI-008 #3 status ∈ [400] (nhận 401)",
+     "API1-AI-008 #4 status ∈ [400] (nhận 401)",
+     "API1-AI-008 #5 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 525,
+   "time_ms_run2": 477,
+   "steps_run1": [
+    "[#1 email kiểu 123] POST /api/login → 401 (3 ms)",
+    "[#2 email kiểu true] POST /api/login → 401 (3 ms)",
+    "[#3 email kiểu null] POST /api/login → 401 (4 ms)",
+    "[#4 email kiểu []] POST /api/login → 401 (5 ms)",
+    "[#5 email kiểu {}] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-008 #1 status ∈ [400] (nhận 401)",
+    "API1-AI-008 #2 status ∈ [400] (nhận 401)",
+    "API1-AI-008 #3 status ∈ [400] (nhận 401)",
+    "API1-AI-008 #4 status ∈ [400] (nhận 401)",
+    "API1-AI-008 #5 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-009",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 53,
+   "time_ms_run2": 51,
+   "steps_run1": [
+    "[sai mật khẩu] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-010",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "EP+BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 444,
+   "time_ms_run2": 417,
+   "steps_run1": [
+    "[#1 mật khẩu biên \"password123!\"] POST /api/login → 401 (5 ms)",
+    "[#2 mật khẩu biên \"Password123\"] POST /api/login → 401 (3 ms)",
+    "[#3 mật khẩu biên \"Password123!!\"] POST /api/login → 401 (4 ms)",
+    "[#4 mật khẩu biên \"a\"] POST /api/login → 401 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-011",
+   "api": 1,
+   "source": "ai",
+   "technique": "BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-011 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 67,
+   "time_ms_run2": 66,
+   "steps_run1": [
+    "[password rỗng] POST /api/login → 401 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-011 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-012",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-012 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 76,
+   "time_ms_run2": 54,
+   "steps_run1": [
+    "[thiếu password] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-012 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-013",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-013 #1 status ∈ [400] (nhận 401)",
+     "API1-AI-013 #2 status ∈ [400] (nhận 401)"
+    ],
+    "C02": [
+     "API1-AI-013 #3 status ∈ [400] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 265,
+   "time_ms_run2": 252,
+   "steps_run1": [
+    "[#1 password kiểu 12345678] POST /api/login → 401 (5 ms)",
+    "[#2 password kiểu null] POST /api/login → 401 (4 ms)",
+    "[#3 password kiểu {}] POST /api/login → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-013 #1 status ∈ [400] (nhận 401)",
+    "API1-AI-013 #2 status ∈ [400] (nhận 401)",
+    "API1-AI-013 #3 status ∈ [400] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-014",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP+Schema",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C04": [
+     "API1-AI-014 Content-Type JSON",
+     "API1-AI-014 body là JSON object",
+     "API1-AI-014 không stack trace / lỗi nội bộ (A1)",
+     "API1-AI-014 ErrorResponse: error/message là string không rỗng (A2)"
+    ]
+   },
+   "time_ms_run1": 69,
+   "time_ms_run2": 83,
+   "steps_run1": [
+    "[JSON hỏng] POST /api/login → 400 (7 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-014 Content-Type JSON",
+    "API1-AI-014 body là JSON object",
+    "API1-AI-014 không stack trace / lỗi nội bộ (A1)",
+    "API1-AI-014 ErrorResponse: error/message là string không rỗng (A2)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-015",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-015 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 25,
+   "time_ms_run2": 36,
+   "steps_run1": [
+    "[không body (Content-Type JSON)] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-015 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-016",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-016 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 69,
+   "time_ms_run2": 35,
+   "steps_run1": [
+    "[body {}] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-016 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-017",
+   "api": 1,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-017 #1 status ∈ [400] (nhận 401)"
+    ],
+    "C04": [
+     "API1-AI-017 #2 Content-Type JSON",
+     "API1-AI-017 #2 body là JSON object",
+     "API1-AI-017 #2 không stack trace / lỗi nội bộ (A1)",
+     "API1-AI-017 #2 ErrorResponse: error/message là string không rỗng (A2)",
+     "API1-AI-017 #3 Content-Type JSON",
+     "API1-AI-017 #3 body là JSON object",
+     "API1-AI-017 #3 không stack trace / lỗi nội bộ (A1)",
+     "API1-AI-017 #3 ErrorResponse: error/message là string không rỗng (A2)",
+     "API1-AI-017 #4 Content-Type JSON",
+     "API1-AI-017 #4 body là JSON object",
+     "API1-AI-017 #4 không stack trace / lỗi nội bộ (A1)",
+     "API1-AI-017 #4 ErrorResponse: error/message là string không rỗng (A2)"
+    ]
+   },
+   "time_ms_run1": 368,
+   "time_ms_run2": 364,
+   "steps_run1": [
+    "[#1 body []] POST /api/login → 401 (3 ms)",
+    "[#2 body \"text\"] POST /api/login → 400 (4 ms)",
+    "[#3 body 123] POST /api/login → 400 (4 ms)",
+    "[#4 body null] POST /api/login → 400 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-017 #1 status ∈ [400] (nhận 401)",
+    "API1-AI-017 #2 Content-Type JSON",
+    "API1-AI-017 #2 body là JSON object",
+    "API1-AI-017 #2 không stack trace / lỗi nội bộ (A1)",
+    "API1-AI-017 #2 ErrorResponse: error/message là string không rỗng (A2)",
+    "API1-AI-017 #3 Content-Type JSON",
+    "API1-AI-017 #3 body là JSON object",
+    "API1-AI-017 #3 không stack trace / lỗi nội bộ (A1)",
+    "API1-AI-017 #3 ErrorResponse: error/message là string không rỗng (A2)",
+    "API1-AI-017 #4 Content-Type JSON",
+    "API1-AI-017 #4 body là JSON object",
+    "API1-AI-017 #4 không stack trace / lỗi nội bộ (A1)",
+    "API1-AI-017 #4 ErrorResponse: error/message là string không rỗng (A2)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-018",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C05": [
+     "API1-AI-018 status ∈ [400] (nhận 500)",
+     "API1-AI-018 không 5xx (A1)",
+     "API1-AI-018 Content-Type JSON",
+     "API1-AI-018 body là JSON object",
+     "API1-AI-018 không stack trace / lỗi nội bộ (A1)"
+    ]
+   },
+   "time_ms_run1": 92,
+   "time_ms_run2": 56,
+   "steps_run1": [
+    "[thông tin đăng nhập ở query string] POST /api/login → 500 (6 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-018 status ∈ [400] (nhận 500)",
+    "API1-AI-018 không 5xx (A1)",
+    "API1-AI-018 Content-Type JSON",
+    "API1-AI-018 body là JSON object",
+    "API1-AI-018 không stack trace / lỗi nội bộ (A1)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-019",
+   "api": 1,
+   "source": "ai",
+   "technique": "State+BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-019 2 schema LoginResponse",
+     "API1-AI-019 2 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-019 2 user không có password/reset_token (S-08/S-09)"
+    ],
+    "C02": [
+     "API1-AI-019 5 status ∈ [200] (nhận 403)",
+     "API1-AI-019 6 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 612,
+   "time_ms_run2": 627,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[2 đúng mật khẩu] POST /api/login → 200 (6 ms)",
+    "[3 sai mật khẩu] POST /api/login → 401 (5 ms)",
+    "[4 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (4 ms)",
+    "[6 sai mật khẩu] POST /api/login → 403 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-019 2 schema LoginResponse",
+    "API1-AI-019 2 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-019 2 user không có password/reset_token (S-08/S-09)",
+    "API1-AI-019 5 status ∈ [200] (nhận 403)",
+    "API1-AI-019 6 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-020",
+   "api": 1,
+   "source": "ai",
+   "technique": "State+BVA+Schema",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 27335,
+   "time_ms_run2": 27342,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu] POST /api/login → 403 (3 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 403 (3 ms)",
+    "[5 sai mật khẩu] POST /api/login → 403 (4 ms)",
+    "[6 đúng mật khẩu] POST /api/login → 403 (6 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-021",
+   "api": 1,
+   "source": "ai",
+   "technique": "State+BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C02": [
+     "API1-AI-021 4 status ∈ [200] (nhận 403)",
+     "API1-AI-021 5 status ∈ [401] (nhận 403)",
+     "API1-AI-021 6 status ∈ [401] (nhận 403)",
+     "API1-AI-021 7 status ∈ [200] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 33685,
+   "time_ms_run2": 33655,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[3 sai mật khẩu] POST /api/login → 403 (4 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 403 (5 ms)",
+    "[5 sai mật khẩu] POST /api/login → 403 (3 ms)",
+    "[6 sai mật khẩu] POST /api/login → 403 (3 ms)",
+    "[7 đúng mật khẩu] POST /api/login → 403 (2 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-021 4 status ∈ [200] (nhận 403)",
+    "API1-AI-021 5 status ∈ [401] (nhận 403)",
+    "API1-AI-021 6 status ∈ [401] (nhận 403)",
+    "API1-AI-021 7 status ∈ [200] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-022",
+   "api": 1,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C02": [
+     "API1-AI-022 3 status ∈ [400] (nhận 403)",
+     "API1-AI-022 4 status ∈ [200] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 373,
+   "time_ms_run2": 390,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[3 thiếu password] POST /api/login → 403 (3 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 403 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-022 3 status ∈ [400] (nhận 403)",
+    "API1-AI-022 4 status ∈ [200] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-023",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "State",
+   "fr_sec": "FR-02",
+   "gate": false,
+   "priority": "Medium",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 492,
+   "time_ms_run2": 458,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[3 thiếu password] POST /api/login → 403 (4 ms)",
+    "[4 sai mật khẩu] POST /api/login → 403 (4 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-023 1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-023 2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-023 3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-AI-023 4 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-AI-023 5 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-024",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "State+Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C02": [
+     "API1-AI-024 4 status ∈ [200] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 414,
+   "time_ms_run2": 336,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[2 email chưa đăng ký, sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[3 sai mật khẩu] POST /api/login → 401 (4 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 403 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-024 4 status ∈ [200] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-025",
+   "api": 1,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-025 4 schema LoginResponse",
+     "API1-AI-025 4 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-025 4 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 2325,
+   "time_ms_run2": 2385,
+   "steps_run1": [
+    "[1 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (4 ms)",
+    "[2 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 403 (3 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 200 (3 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-025 4 schema LoginResponse",
+    "API1-AI-025 4 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-025 4 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-025 1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-025 2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-025 3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-026",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-05",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 382,
+   "time_ms_run2": 332,
+   "steps_run1": [
+    "[#1 SQLi email 1] POST /api/login → 401 (4 ms)",
+    "[#2 SQLi email 2] POST /api/login → 401 (2 ms)",
+    "[#3 SQLi email 3] POST /api/login → 401 (3 ms)",
+    "[#4 SQLi email 4] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-027",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-05",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 163,
+   "time_ms_run2": 182,
+   "steps_run1": [
+    "[#1 email + '--] POST /api/login → 401 (3 ms)",
+    "[#2 email + ' OR '1'='1] POST /api/login → 401 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-028",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-05",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 66,
+   "time_ms_run2": 51,
+   "steps_run1": [
+    "[UNION SELECT] POST /api/login → 401 (10 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-029",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-05",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 350,
+   "time_ms_run2": 298,
+   "steps_run1": [
+    "[#1 SQLi password 1] POST /api/login → 401 (3 ms)",
+    "[#2 SQLi password 2] POST /api/login → 401 (3 ms)",
+    "[#3 SQLi password 3] POST /api/login → 401 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-030",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-05",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-030 2 schema LoginResponse",
+     "API1-AI-030 2 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-030 2 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 214,
+   "time_ms_run2": 211,
+   "steps_run1": [
+    "[1 password DROP TABLE] POST /api/login → 401 (4 ms)",
+    "[2 đúng mật khẩu] POST /api/login → 200 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-030 2 schema LoginResponse",
+    "API1-AI-030 2 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-030 2 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-031",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-031 #1 status ∈ [400] (nhận 401)",
+     "API1-AI-031 #2 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 175,
+   "time_ms_run2": 196,
+   "steps_run1": [
+    "[#1 password {\"$ne\":null}] POST /api/login → 401 (3 ms)",
+    "[#2 password {\"$gt\":\"\"}] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-031 #1 status ∈ [400] (nhận 401)",
+    "API1-AI-031 #2 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-032",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-032 #1 status ∈ [400] (nhận 401)",
+     "API1-AI-032 #2 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 194,
+   "time_ms_run2": 162,
+   "steps_run1": [
+    "[#1 password mảng] POST /api/login → 401 (10 ms)",
+    "[#2 password true] POST /api/login → 401 (5 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-032 #1 status ∈ [400] (nhận 401)",
+    "API1-AI-032 #2 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-033",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C03": [
+     "API1-AI-033 #1 status ∈ [400] (nhận 401)",
+     "API1-AI-033 #2 status ∈ [400] (nhận 401)"
+    ]
+   },
+   "time_ms_run1": 194,
+   "time_ms_run2": 191,
+   "steps_run1": [
+    "[#1 email {\"$ne\":null}] POST /api/login → 401 (11 ms)",
+    "[#2 email mảng] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-033 #1 status ∈ [400] (nhận 401)",
+    "API1-AI-033 #2 status ∈ [400] (nhận 401)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-034",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+Schema",
+   "fr_sec": "FR-02, SEC-01, SEC-07",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-034 schema LoginResponse",
+     "API1-AI-034 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-034 user không có password/reset_token (S-08/S-09)",
+     "API1-AI-034 body không chứa mật khẩu",
+     "API1-AI-034 body không chứa OTP vừa sinh"
+    ]
+   },
+   "time_ms_run1": 94,
+   "time_ms_run2": 106,
+   "steps_run1": [
+    "[đúng mật khẩu] POST /api/login → 200 (10 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-034 schema LoginResponse",
+    "API1-AI-034 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-034 user không có password/reset_token (S-08/S-09)",
+    "API1-AI-034 body không chứa mật khẩu",
+    "API1-AI-034 body không chứa OTP vừa sinh"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-035",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+Schema",
+   "fr_sec": "FR-02, SEC-01, SEC-07",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-035 schema LoginResponse",
+     "API1-AI-035 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-035 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 78,
+   "time_ms_run2": 62,
+   "steps_run1": [
+    "[đúng mật khẩu] POST /api/login → 200 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-035 schema LoginResponse",
+    "API1-AI-035 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-035 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-036",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-036 1 schema LoginResponse",
+     "API1-AI-036 1 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-036 1 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 149,
+   "time_ms_run2": 188,
+   "steps_run1": [
+    "[1 đúng mật khẩu] POST /api/login → 200 (12 ms)",
+    "[2 GET /api/users/me bằng token vừa nhận] GET /api/users/me → 200 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-036 1 schema LoginResponse",
+    "API1-AI-036 1 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-036 1 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-036 2 khóa body = id,name,email,password,role,login_attempts,locked_until,reset_token,shipping_address,phone"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-037",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+State",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 2360,
+   "time_ms_run2": 2333,
+   "steps_run1": [
+    "[1 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (4 ms)",
+    "[2 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 403 (4 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 403 (3 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (5 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-037 1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-037 2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-037 3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-038",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+State",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 3366,
+   "time_ms_run2": 3361,
+   "steps_run1": [
+    "[1 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (4 ms)",
+    "[2 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 403 (7 ms)",
+    "[4 đúng + login_attempts/locked_until giả] POST /api/login → 403 (4 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-038 1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-038 2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-038 3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-039",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security+State",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 2359,
+   "time_ms_run2": 2389,
+   "steps_run1": [
+    "[1 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (5 ms)",
+    "[2 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu (dựng trạng thái khóa, kh] POST /api/login → 403 (3 ms)",
+    "[4 email VIẾT HOA của tài khoản đang khóa] POST /api/login → 401 (3 ms)",
+    "[5 email có khoảng trắng hai đầu] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-039 1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-039 2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-AI-039 3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-040",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-040 1 schema LoginResponse",
+     "API1-AI-040 1 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-040 1 user không có password/reset_token (S-08/S-09)",
+     "API1-AI-040 2 schema LoginResponse",
+     "API1-AI-040 2 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-040 2 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 185,
+   "time_ms_run2": 198,
+   "steps_run1": [
+    "[1 đúng mật khẩu] POST /api/login → 200 (3 ms)",
+    "[2 đúng + role:\"admin\" trong body] POST /api/login → 200 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-040 1 schema LoginResponse",
+    "API1-AI-040 1 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-040 1 user không có password/reset_token (S-08/S-09)",
+    "API1-AI-040 2 schema LoginResponse",
+    "API1-AI-040 2 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-040 2 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-041",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-AI-041 schema LoginResponse",
+     "API1-AI-041 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-AI-041 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 74,
+   "time_ms_run2": 72,
+   "steps_run1": [
+    "[đúng + id:1, is_admin:true] POST /api/login → 200 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-AI-041 schema LoginResponse",
+    "API1-AI-041 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-AI-041 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-042",
+   "api": 1,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 168,
+   "time_ms_run2": 195,
+   "steps_run1": [
+    "[#1 XSS email 1] POST /api/login → 401 (2 ms)",
+    "[#2 XSS email 2] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-AI-043",
+   "api": 1,
+   "source": "ai-fixed",
+   "technique": "Schema",
+   "fr_sec": "FR-02",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 99,
+   "time_ms_run2": 111,
+   "steps_run1": [
+    "[đúng mật khẩu] POST /api/login → 200 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-AI-043 status=200 CT=application/json msg=Login successful (có token)",
+    "API1-AI-043 kiểu shipping_address/phone = string/string"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-001",
+   "api": 1,
+   "source": "extended",
+   "technique": "State",
+   "fr_sec": "FR-02",
+   "gate": false,
+   "priority": "High",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 35533,
+   "time_ms_run2": 35469,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (5 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu] POST /api/login → 403 (5 ms)",
+    "[4 sai mật khẩu] POST /api/login → 403 (8 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-EXT-001 1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-001 2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-001 3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-001 4 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-001 5 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-002",
+   "api": 1,
+   "source": "extended",
+   "technique": "State+EP",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C02": [
+     "API1-EXT-002 3 status ∈ [400] (nhận 403)",
+     "API1-EXT-002 4 status ∈ [400] (nhận 403)",
+     "API1-EXT-002 6 status ∈ [200] (nhận 403)"
+    ],
+    "C04": [
+     "API1-EXT-002 5 Content-Type JSON",
+     "API1-EXT-002 5 body là JSON object",
+     "API1-EXT-002 5 không stack trace / lỗi nội bộ (A1)",
+     "API1-EXT-002 5 ErrorResponse: error/message là string không rỗng (A2)"
+    ]
+   },
+   "time_ms_run1": 707,
+   "time_ms_run2": 658,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[3 password rỗng] POST /api/login → 403 (3 ms)",
+    "[4 password 123] POST /api/login → 403 (4 ms)",
+    "[5 JSON hỏng] POST /api/login → 400 (3 ms)",
+    "[6 đúng mật khẩu] POST /api/login → 403 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-EXT-002 3 status ∈ [400] (nhận 403)",
+    "API1-EXT-002 4 status ∈ [400] (nhận 403)",
+    "API1-EXT-002 5 Content-Type JSON",
+    "API1-EXT-002 5 body là JSON object",
+    "API1-EXT-002 5 không stack trace / lỗi nội bộ (A1)",
+    "API1-EXT-002 5 ErrorResponse: error/message là string không rỗng (A2)",
+    "API1-EXT-002 6 status ∈ [200] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-003",
+   "api": 1,
+   "source": "extended",
+   "technique": "State+BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C02": [
+     "API1-EXT-003 5 status ∈ [200] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 33339,
+   "time_ms_run2": 33358,
+   "steps_run1": [
+    "[1 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[2 sai mật khẩu] POST /api/login → 401 (3 ms)",
+    "[3 sai mật khẩu] POST /api/login → 403 (4 ms)",
+    "[4 đúng mật khẩu] POST /api/login → 403 (6 ms)",
+    "[5 đúng mật khẩu] POST /api/login → 403 (5 ms)"
+   ],
+   "fails_run1": [
+    "API1-EXT-003 5 status ∈ [200] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-004",
+   "api": 1,
+   "source": "extended",
+   "technique": "State+BVA",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C02": [
+     "API1-EXT-004 c status ∈ [200] (nhận 403)",
+     "API1-EXT-004 d status ∈ [200] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 91418,
+   "time_ms_run2": 91428,
+   "steps_run1": [
+    "[La1 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (5 ms)",
+    "[La2 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (9 ms)",
+    "[La3 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 403 (3 ms)",
+    "[Lb1 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (3 ms)",
+    "[Lb2 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (3 ms)",
+    "[Lb3 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 403 (3 ms)",
+    "[Lc1 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (11 ms)",
+    "[Lc2 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (4 ms)",
+    "[Lc3 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 403 (4 ms)",
+    "[Ld1 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (3 ms)",
+    "[Ld2 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 401 (7 ms)",
+    "[Ld3 sai mật khẩu (dựng trạng thái khóa, ] POST /api/login → 403 (5 ms)",
+    "[a đúng mật khẩu] POST /api/login → 403 (8 ms)",
+    "[b đúng mật khẩu] POST /api/login → 403 (4 ms)",
+    "[c đúng mật khẩu] POST /api/login → 403 (4 ms)",
+    "[d đúng mật khẩu] POST /api/login → 403 (5 ms)"
+   ],
+   "fails_run1": [
+    "API1-EXT-004 c status ∈ [200] (nhận 403)",
+    "API1-EXT-004 d status ∈ [200] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-EXT-004 La1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 La2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 La3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-004 Lb1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 Lb2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 Lb3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-004 Lc1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 Lc2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 Lc3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-004 Ld1 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 Ld2 status=401 CT=application/json msg=Invalid email or password",
+    "API1-EXT-004 Ld3 status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-004 a status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+    "API1-EXT-004 b status=403 CT=application/json msg=Tài khoản đã bị khóa. Vui lòng thử lại sau."
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-005",
+   "api": 1,
+   "source": "extended",
+   "technique": "EP+Security",
+   "fr_sec": "FR-02, SEC-03",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C01": [
+     "API1-EXT-005 schema LoginResponse",
+     "API1-EXT-005 body không chứa mật khẩu đã gửi (G-06)",
+     "API1-EXT-005 user không có password/reset_token (S-08/S-09)"
+    ]
+   },
+   "time_ms_run1": 76,
+   "time_ms_run2": 51,
+   "steps_run1": [
+    "[admin seed đăng nhập đúng (SRS §1)] POST /api/login → 200 (4 ms)"
+   ],
+   "fails_run1": [
+    "API1-EXT-005 schema LoginResponse",
+    "API1-EXT-005 body không chứa mật khẩu đã gửi (G-06)",
+    "API1-EXT-005 user không có password/reset_token (S-08/S-09)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-006",
+   "api": 1,
+   "source": "extended",
+   "technique": "EP",
+   "fr_sec": "FR-02",
+   "gate": false,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C05": [
+     "API1-EXT-006 1 kiểm cứng: không 5xx (A1)",
+     "API1-EXT-006 1 kiểm cứng: không stack trace (A1)",
+     "API1-EXT-006 2 kiểm cứng: không 5xx (A1)",
+     "API1-EXT-006 2 kiểm cứng: không stack trace (A1)",
+     "API1-EXT-006 3 kiểm cứng: không 5xx (A1)",
+     "API1-EXT-006 3 kiểm cứng: không stack trace (A1)"
+    ]
+   },
+   "time_ms_run1": 321,
+   "time_ms_run2": 266,
+   "steps_run1": [
+    "[1 form-urlencoded] POST /api/login → 500 (4 ms)",
+    "[2 text/plain chứa JSON] POST /api/login → 500 (6 ms)",
+    "[3 không Content-Type] POST /api/login → 500 (3 ms)"
+   ],
+   "fails_run1": [
+    "API1-EXT-006 1 kiểm cứng: không 5xx (A1)",
+    "API1-EXT-006 1 kiểm cứng: không stack trace (A1)",
+    "API1-EXT-006 2 kiểm cứng: không 5xx (A1)",
+    "API1-EXT-006 2 kiểm cứng: không stack trace (A1)",
+    "API1-EXT-006 3 kiểm cứng: không 5xx (A1)",
+    "API1-EXT-006 3 kiểm cứng: không stack trace (A1)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [
+    "API1-EXT-006 1 kiểm cứng: không 5xx (A1)",
+    "API1-EXT-006 1 kiểm cứng: không stack trace (A1)",
+    "API1-EXT-006 2 kiểm cứng: không 5xx (A1)",
+    "API1-EXT-006 2 kiểm cứng: không stack trace (A1)",
+    "API1-EXT-006 3 kiểm cứng: không 5xx (A1)",
+    "API1-EXT-006 3 kiểm cứng: không stack trace (A1)"
+   ],
+   "observed_run1": [
+    "API1-EXT-006 1 status=500 CT=text/html",
+    "API1-EXT-006 1 có token = false",
+    "API1-EXT-006 2 status=500 CT=text/html",
+    "API1-EXT-006 2 có token = false",
+    "API1-EXT-006 3 status=500 CT=text/html",
+    "API1-EXT-006 3 có token = false"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-007",
+   "api": 1,
+   "source": "extended",
+   "technique": "BVA+Security",
+   "fr_sec": "FR-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 199,
+   "time_ms_run2": 176,
+   "steps_run1": [
+    "[1 password 10 000 ký tự] POST /api/login → 401 (3 ms)",
+    "[2 email local-part 300 ký tự] POST /api/login → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-EXT-007 1 thời gian phản hồi (<5 s, OWASP API4) = 3ms",
+    "API1-EXT-007 2 thời gian phản hồi (<5 s, OWASP API4) = 3ms"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API1-EXT-008",
+   "api": 1,
+   "source": "extended",
+   "technique": "Security",
+   "fr_sec": "FR-02, SEC-02",
+   "gate": false,
+   "priority": "Medium",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 50,
+   "time_ms_run2": 78,
+   "steps_run1": [
+    "[đúng mật khẩu] POST /api/login → 200 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API1-EXT-008 status=200 CT=application/json msg=Login successful (có token)",
+    "API1-EXT-008 claim exp = không có exp (claims: id,role,iat)"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-001",
+   "api": 2,
+   "source": "ai",
+   "technique": "State+EP+Schema",
+   "fr_sec": "FR-10, FR-20",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 238,
+   "time_ms_run2": 201,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[chủ đơn hủy đơn pending] PUT /api/orders/11/cancel → 200 (8 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-002",
+   "api": 2,
+   "source": "ai",
+   "technique": "State+EP",
+   "fr_sec": "FR-10, FR-20",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 215,
+   "time_ms_run2": 239,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (10 ms)",
+    "[chủ đơn hủy đơn confirmed] PUT /api/orders/12/cancel → 200 (9 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-003",
+   "api": 2,
+   "source": "ai",
+   "technique": "State+Schema",
+   "fr_sec": "FR-10, FR-20, FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C08": [
+     "API2-AI-003 B1 status ∈ [400,409] (nhận 200)",
+     "API2-AI-003 B1 RB GET /api/orders/O status = shipping (nhận canceled)"
+    ]
+   },
+   "time_ms_run1": 402,
+   "time_ms_run2": 401,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[B1 hủy đơn shipping] PUT /api/orders/13/cancel → 200 (11 ms)",
+    "[B3 admin đặt delivered (API 3)] PUT /api/admin/orders/13/status → 200 (8 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-003 B1 status ∈ [400,409] (nhận 200)",
+    "API2-AI-003 B1 RB GET /api/orders/O status = shipping (nhận canceled)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-004",
+   "api": 2,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-20",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 286,
+   "time_ms_run2": 305,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[hủy đơn delivered] PUT /api/orders/14/cancel → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-005",
+   "api": 2,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 216,
+   "time_ms_run2": 228,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[hủy đơn đã bị admin hủy] PUT /api/orders/15/cancel → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-006",
+   "api": 2,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 329,
+   "time_ms_run2": 324,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[B1 hủy lần 1] PUT /api/orders/16/cancel → 200 (7 ms)",
+    "[B3 hủy lần 2] PUT /api/orders/16/cancel → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-007",
+   "api": 2,
+   "source": "ai-fixed",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 339,
+   "time_ms_run2": 296,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[B1 user hủy] PUT /api/orders/17/cancel → 200 (7 ms)",
+    "[B3 admin đặt confirmed (API 3)] PUT /api/admin/orders/17/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-008",
+   "api": 2,
+   "source": "ai-fixed",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 352,
+   "time_ms_run2": 384,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[B1 user hủy] PUT /api/orders/18/cancel → 200 (11 ms)",
+    "[B3 admin đặt shipping (API 3)] PUT /api/admin/orders/18/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-009",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security+State",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 406,
+   "time_ms_run2": 380,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[B1 U1 hủy đơn của U2] PUT /api/orders/19/cancel → 404 (8 ms)",
+    "[B3 U2 tự hủy] PUT /api/orders/19/cancel → 200 (6 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-009 B1 C-17 status (so với 025) = 404"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-010",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 260,
+   "time_ms_run2": 272,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[U1 hủy đơn confirmed của U2] PUT /api/orders/20/cancel → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-011",
+   "api": 2,
+   "source": "ai-fixed",
+   "technique": "Security",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 296,
+   "time_ms_run2": 221,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[U1 hủy đơn shipping của U2] PUT /api/orders/21/cancel → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-012",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security+Schema",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 386,
+   "time_ms_run2": 341,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[B1 không Authorization] PUT /api/orders/22/cancel → 401 (5 ms)",
+    "[B3 chủ đơn hủy] PUT /api/orders/22/cancel → 200 (9 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-013",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 212,
+   "time_ms_run2": 227,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[Authorization thiếu Bearer] PUT /api/orders/23/cancel → 401 (2 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-014",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API2-AI-014 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 216,
+   "time_ms_run2": 204,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[Authorization Basic] PUT /api/orders/24/cancel → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-014 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-015",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 240,
+   "time_ms_run2": 223,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[Bearer rỗng] PUT /api/orders/25/cancel → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-016",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API2-AI-016 #1 status ∈ [401] (nhận 403)",
+     "API2-AI-016 #2 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 337,
+   "time_ms_run2": 352,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[#1 Bearer xyz] PUT /api/orders/26/cancel → 403 (4 ms)",
+    "[#2 Bearer abc.def.ghi] PUT /api/orders/26/cancel → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-016 #1 status ∈ [401] (nhận 403)",
+    "API2-AI-016 #2 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-017",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API2-AI-017 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 216,
+   "time_ms_run2": 218,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[token sai chữ ký] PUT /api/orders/27/cancel → 403 (2 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-017 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-018",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, FR-11",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API2-AI-018 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 245,
+   "time_ms_run2": 233,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[token giả định danh U2 (giữ chữ ký cũ)] PUT /api/orders/28/cancel → 403 (2 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-018 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-019",
+   "api": 2,
+   "source": "ai-fixed",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API2-AI-019 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 219,
+   "time_ms_run2": 221,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[token alg none] PUT /api/orders/29/cancel → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-019 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-020",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-10",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 189,
+   "time_ms_run2": 237,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[admin hủy đơn của U1 qua API user] PUT /api/orders/30/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-020 status=404 CT=application/json msg=Order not found",
+    "API2-AI-020 R2 GET đơn O = 200 pending"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-021",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP+Schema",
+   "fr_sec": "— (spec §4.6)",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 52,
+   "time_ms_run2": 63,
+   "steps_run1": [
+    "[id = abc] PUT /api/orders/abc/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-022",
+   "api": 2,
+   "source": "ai",
+   "technique": "BVA",
+   "fr_sec": "— (spec §4.6)",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 67,
+   "time_ms_run2": 72,
+   "steps_run1": [
+    "[id = 0] PUT /api/orders/0/cancel → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-023",
+   "api": 2,
+   "source": "ai",
+   "technique": "BVA+EP",
+   "fr_sec": "— (spec §4.6)",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 51,
+   "time_ms_run2": 69,
+   "steps_run1": [
+    "[id = -1] PUT /api/orders/-1/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-024",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "— (spec §4.6)",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 50,
+   "time_ms_run2": 71,
+   "steps_run1": [
+    "[id = 1.5] PUT /api/orders/1.5/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-025",
+   "api": 2,
+   "source": "ai",
+   "technique": "BVA+Schema",
+   "fr_sec": "— (spec §4.6)",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 66,
+   "time_ms_run2": 97,
+   "steps_run1": [
+    "[id = max+1] PUT /api/orders/31/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-025 C-17 status (so với 009) = 404"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-027",
+   "api": 2,
+   "source": "ai-fixed",
+   "technique": "BVA",
+   "fr_sec": "—",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 40,
+   "time_ms_run2": 70,
+   "steps_run1": [
+    "[id = 99999999999999999999] PUT /api/orders/99999999999999999999/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-028",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "—",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 226,
+   "time_ms_run2": 243,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[id có số 0 đứng đầu] PUT /api/orders/031/cancel → 200 (6 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-028 status=200 CT=application/json msg=Order canceled successfully",
+    "API2-AI-028 R2 GET đơn O = 200 canceled"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-029",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "—",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 39,
+   "time_ms_run2": 64,
+   "steps_run1": [
+    "[id rỗng (//)] PUT /api/orders//cancel → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-029 status=404 CT=text/html"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-030",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-05",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 343,
+   "time_ms_run2": 327,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[id = 1 OR 1=1] PUT /api/orders/1%20OR%201%3D1/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-031",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-05",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 229,
+   "time_ms_run2": 218,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[id = {{cO}};--] PUT /api/orders/34%3B--/cancel → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-032",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-05",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 219,
+   "time_ms_run2": 216,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[id = 0 OR user_id=U2] PUT /api/orders/0%20OR%20user_id%3D4/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-033",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security+EP",
+   "fr_sec": "FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 238,
+   "time_ms_run2": 226,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[body {\"status\":\"delivered\"}] PUT /api/orders/36/cancel → 200 (6 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-034",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-08",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 241,
+   "time_ms_run2": 216,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (11 ms)",
+    "[body {\"total_amount\":0}] PUT /api/orders/37/cancel → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-035",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 274,
+   "time_ms_run2": 240,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[U1 hủy đơn U2 + body user_id U2] PUT /api/orders/38/cancel → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-036",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-11",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 249,
+   "time_ms_run2": 262,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[body user_id của U2] PUT /api/orders/39/cancel → 200 (8 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-036 status=200 CT=application/json msg=Order canceled successfully",
+    "API2-AI-036 R2 GET đơn O = 200 canceled",
+    "API2-AI-036 đơn vẫn trong my-orders của U1 = true"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-037",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-06",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 227,
+   "time_ms_run2": 203,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[body {\"role\":\"admin\"}] PUT /api/orders/40/cancel → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-037 status=200 CT=application/json msg=Order canceled successfully",
+    "API2-AI-037 role trước → sau = user → user"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-038",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-10",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 214,
+   "time_ms_run2": 197,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[body {}] PUT /api/orders/41/cancel → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-039",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP+Security",
+   "fr_sec": "—",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C04": [
+     "API2-AI-039 Content-Type JSON",
+     "API2-AI-039 body là JSON object",
+     "API2-AI-039 không stack trace / lỗi nội bộ (A1)",
+     "API2-AI-039 ErrorResponse: error/message là string không rỗng (A2)"
+    ]
+   },
+   "time_ms_run1": 223,
+   "time_ms_run2": 218,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[JSON hỏng] PUT /api/orders/42/cancel → 400 (3 ms)"
+   ],
+   "fails_run1": [
+    "API2-AI-039 Content-Type JSON",
+    "API2-AI-039 body là JSON object",
+    "API2-AI-039 không stack trace / lỗi nội bộ (A1)",
+    "API2-AI-039 ErrorResponse: error/message là string không rỗng (A2)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-040",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security+State",
+   "fr_sec": "FR-10",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 236,
+   "time_ms_run2": 236,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (6 ms)",
+    "[5 PUT cancel đồng thời → đọc lại] GET /api/orders/43 → 200 (2 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-040 mã 5 request song song = 200,400,400,400,400",
+    "API2-AI-040 số lần 200 = 1",
+    "API2-AI-040 RB status = canceled"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-041",
+   "api": 2,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "—",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 478,
+   "time_ms_run2": 453,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[#1 POST trên /cancel] POST /api/orders/44/cancel → 404 (2 ms)",
+    "[#2 DELETE trên /cancel] DELETE /api/orders/44/cancel → 404 (3 ms)",
+    "[#3 GET trên /cancel] GET /api/orders/44/cancel → 404 (2 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-041 #1 status=404 CT=text/html",
+    "API2-AI-041 #2 status=404 CT=text/html",
+    "API2-AI-041 #3 status=404 CT=text/html",
+    "API2-AI-041 #3 R2 GET đơn O = 200 pending"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-042",
+   "api": 2,
+   "source": "ai",
+   "technique": "Schema",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 430,
+   "time_ms_run2": 440,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (10 ms)",
+    "[B1 hủy] PUT /api/orders/45/cancel → 200 (7 ms)",
+    "[B2 GET my-orders] GET /api/orders/my-orders → 200 (4 ms)",
+    "[B3 GET admin/orders] GET /api/admin/orders → 200 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-042 B2 mảng Order hợp lệ = true",
+    "API2-AI-042 B2 đơn 45 status = canceled",
+    "API2-AI-042 B3 đơn 45 status = canceled"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-AI-043",
+   "api": 2,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "—",
+   "gate": false,
+   "priority": "Low",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 227,
+   "time_ms_run2": 219,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[Content-Type text/plain body abc] PUT /api/orders/46/cancel → 200 (10 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API2-AI-043 status=200 CT=application/json msg=Order canceled successfully",
+    "API2-AI-043 R2 GET đơn O = 200 canceled"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-EXT-001",
+   "api": 2,
+   "source": "extended",
+   "technique": "Security+State",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 415,
+   "time_ms_run2": 526,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[a U1 hủy đơn delivered của U2] PUT /api/orders/47/cancel → 404 (3 ms)",
+    "[b U1 hủy đơn canceled của U2] PUT /api/orders/48/cancel → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-EXT-002",
+   "api": 2,
+   "source": "extended",
+   "technique": "State+Security",
+   "fr_sec": "FR-10, FR-11",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 353,
+   "time_ms_run2": 399,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[1 hủy orderA] PUT /api/orders/49/cancel → 200 (7 ms)",
+    "[4 GET my-orders] GET /api/orders/my-orders → 200 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-EXT-003",
+   "api": 2,
+   "source": "extended",
+   "technique": "State",
+   "fr_sec": "FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C09": [
+     "API2-EXT-003 B3 status ∈ [400,409] (nhận 200)",
+     "API2-EXT-003 B3 RBA admin list: đơn O status = canceled (nhận delivered)",
+     "API2-EXT-003 B3 RB GET /api/orders/O status = canceled (nhận delivered)"
+    ]
+   },
+   "time_ms_run1": 368,
+   "time_ms_run2": 377,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[B1 user hủy] PUT /api/orders/51/cancel → 200 (9 ms)",
+    "[B3 admin đặt delivered (API 3)] PUT /api/admin/orders/51/status → 200 (8 ms)"
+   ],
+   "fails_run1": [
+    "API2-EXT-003 B3 status ∈ [400,409] (nhận 200)",
+    "API2-EXT-003 B3 RBA admin list: đơn O status = canceled (nhận delivered)",
+    "API2-EXT-003 B3 RB GET /api/orders/O status = canceled (nhận delivered)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-EXT-004",
+   "api": 2,
+   "source": "extended",
+   "technique": "EP",
+   "fr_sec": "FR-10, FR-11",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 227,
+   "time_ms_run2": 242,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[admin hủy đơn của chính mình] PUT /api/orders/52/cancel → 200 (6 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-EXT-005",
+   "api": 2,
+   "source": "extended",
+   "technique": "State+Security",
+   "fr_sec": "FR-10",
+   "gate": false,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C11": [
+     "API2-EXT-005 kiểm cứng: không được cả hai cùng 200"
+    ]
+   },
+   "time_ms_run1": 219,
+   "time_ms_run2": 251,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[cancel (U1) ‖ admin shipping đồng thời →] GET /api/admin/orders → 200 (4 ms)"
+   ],
+   "fails_run1": [
+    "API2-EXT-005 kiểm cứng: không được cả hai cùng 200"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [
+    "API2-EXT-005 kiểm cứng: không được cả hai cùng 200"
+   ],
+   "observed_run1": [
+    "API2-EXT-005 (a) cancel / (b) shipping / trạng thái cuối = 200 / 200 / shipping"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API2-EXT-006",
+   "api": 2,
+   "source": "extended",
+   "technique": "Security",
+   "fr_sec": "SEC-02",
+   "gate": true,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C07": [
+     "API2-EXT-006 status ∈ [401] (nhận 200)",
+     "API2-EXT-006 RB GET /api/orders/O status = pending (nhận canceled)"
+    ]
+   },
+   "time_ms_run1": 209,
+   "time_ms_run2": 217,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[Authorization: Token …] PUT /api/orders/54/cancel → 200 (7 ms)"
+   ],
+   "fails_run1": [
+    "API2-EXT-006 status ∈ [401] (nhận 200)",
+    "API2-EXT-006 RB GET /api/orders/O status = pending (nhận canceled)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-001",
+   "api": 3,
+   "source": "ai",
+   "technique": "State+EP+Schema",
+   "fr_sec": "FR-18, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 246,
+   "time_ms_run2": 252,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[pending → confirmed] PUT /api/admin/orders/55/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-002",
+   "api": 3,
+   "source": "ai",
+   "technique": "State+EP",
+   "fr_sec": "FR-18, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 248,
+   "time_ms_run2": 260,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[confirmed → shipping] PUT /api/admin/orders/56/status → 200 (13 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-003",
+   "api": 3,
+   "source": "ai",
+   "technique": "State+EP",
+   "fr_sec": "FR-18, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 290,
+   "time_ms_run2": 287,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[shipping → delivered] PUT /api/admin/orders/57/status → 200 (8 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-004",
+   "api": 3,
+   "source": "ai",
+   "technique": "State+EP",
+   "fr_sec": "FR-18, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 245,
+   "time_ms_run2": 271,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[pending → canceled] PUT /api/admin/orders/58/status → 200 (8 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-005",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-18, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 263,
+   "time_ms_run2": 240,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[confirmed → canceled] PUT /api/admin/orders/59/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-006",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 260,
+   "time_ms_run2": 249,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[pending → pending] PUT /api/admin/orders/60/status → 400 (9 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-007",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 220,
+   "time_ms_run2": 277,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[pending → shipping] PUT /api/admin/orders/61/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-008",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 247,
+   "time_ms_run2": 258,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[pending → delivered] PUT /api/admin/orders/62/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-009",
+   "api": 3,
+   "source": "ai",
+   "technique": "State+EP",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 255,
+   "time_ms_run2": 273,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[confirmed → pending] PUT /api/admin/orders/63/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-010",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 233,
+   "time_ms_run2": 238,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[confirmed → confirmed] PUT /api/admin/orders/64/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-011",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 268,
+   "time_ms_run2": 238,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[confirmed → delivered] PUT /api/admin/orders/65/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-012",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 291,
+   "time_ms_run2": 288,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[shipping → pending] PUT /api/admin/orders/66/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-013",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 288,
+   "time_ms_run2": 287,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[shipping → confirmed] PUT /api/admin/orders/67/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-014",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 305,
+   "time_ms_run2": 266,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[shipping → shipping] PUT /api/admin/orders/68/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-015",
+   "api": 3,
+   "source": "ai-fixed",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 287,
+   "time_ms_run2": 286,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[shipping → canceled] PUT /api/admin/orders/69/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-016",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 305,
+   "time_ms_run2": 320,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (11 ms)",
+    "[delivered → pending] PUT /api/admin/orders/70/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-017",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 302,
+   "time_ms_run2": 303,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[delivered → confirmed] PUT /api/admin/orders/71/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-018",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 259,
+   "time_ms_run2": 256,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[delivered → shipping] PUT /api/admin/orders/72/status → 400 (2 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-019",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 330,
+   "time_ms_run2": 320,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[delivered → delivered] PUT /api/admin/orders/73/status → 400 (5 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-020",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 321,
+   "time_ms_run2": 290,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[delivered → canceled] PUT /api/admin/orders/74/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-021",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 281,
+   "time_ms_run2": 268,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[canceled → pending] PUT /api/admin/orders/75/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-022",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 271,
+   "time_ms_run2": 275,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[canceled → confirmed] PUT /api/admin/orders/76/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-023",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 272,
+   "time_ms_run2": 273,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[canceled → shipping] PUT /api/admin/orders/77/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-024",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C09": [
+     "API3-AI-024 status ∈ [400,409] (nhận 200)",
+     "API3-AI-024 RB R1 admin list: đơn O status = canceled (nhận delivered)",
+     "API3-AI-024 RB R2 GET /api/orders/O status = canceled (nhận delivered)"
+    ]
+   },
+   "time_ms_run1": 275,
+   "time_ms_run2": 274,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[canceled → delivered] PUT /api/admin/orders/78/status → 200 (8 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-024 status ∈ [400,409] (nhận 200)",
+    "API3-AI-024 RB R1 admin list: đơn O status = canceled (nhận delivered)",
+    "API3-AI-024 RB R2 GET /api/orders/O status = canceled (nhận delivered)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-025",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 271,
+   "time_ms_run2": 258,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[canceled → canceled] PUT /api/admin/orders/79/status → 400 (5 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-026",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 584,
+   "time_ms_run2": 523,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[1 PUT confirmed] PUT /api/admin/orders/80/status → 200 (7 ms)",
+    "[2 PUT shipping] PUT /api/admin/orders/80/status → 200 (7 ms)",
+    "[3 PUT delivered] PUT /api/admin/orders/80/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-027",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 379,
+   "time_ms_run2": 398,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[1 PUT confirmed] PUT /api/admin/orders/81/status → 200 (12 ms)",
+    "[2 PUT canceled] PUT /api/admin/orders/81/status → 200 (8 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-028",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 711,
+   "time_ms_run2": 676,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[1 PUT confirmed] PUT /api/admin/orders/82/status → 200 (7 ms)",
+    "[2 PUT shipping] PUT /api/admin/orders/82/status → 200 (8 ms)",
+    "[3 PUT canceled (shipping → canceled)] PUT /api/admin/orders/82/status → 400 (4 ms)",
+    "[4 PUT delivered] PUT /api/admin/orders/82/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-029",
+   "api": 3,
+   "source": "ai",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 388,
+   "time_ms_run2": 400,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[1 PUT shipping (nhảy cóc)] PUT /api/admin/orders/83/status → 400 (3 ms)",
+    "[2 PUT confirmed] PUT /api/admin/orders/83/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-030",
+   "api": 3,
+   "source": "ai-fixed",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 571,
+   "time_ms_run2": 588,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (9 ms)",
+    "[1 PUT confirmed] PUT /api/admin/orders/84/status → 200 (7 ms)",
+    "[2 PUT pending (lùi)] PUT /api/admin/orders/84/status → 400 (4 ms)",
+    "[3 PUT shipping] PUT /api/admin/orders/84/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-031",
+   "api": 3,
+   "source": "ai",
+   "technique": "BVA+Security+Schema",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 108,
+   "time_ms_run2": 115,
+   "steps_run1": [
+    "[id không tồn tại (max+100000)] PUT /api/admin/orders/100084/status → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-032",
+   "api": 3,
+   "source": "ai",
+   "technique": "BVA",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 119,
+   "time_ms_run2": 107,
+   "steps_run1": [
+    "[id = 0] PUT /api/admin/orders/0/status → 404 (9 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-033",
+   "api": 3,
+   "source": "ai",
+   "technique": "BVA",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 119,
+   "time_ms_run2": 134,
+   "steps_run1": [
+    "[id = -1] PUT /api/admin/orders/-1/status → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-034",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 106,
+   "time_ms_run2": 131,
+   "steps_run1": [
+    "[id = 1.5] PUT /api/admin/orders/1.5/status → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-035",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP+Security",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 109,
+   "time_ms_run2": 116,
+   "steps_run1": [
+    "[id = abc] PUT /api/admin/orders/abc/status → 404 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-036",
+   "api": 3,
+   "source": "ai",
+   "technique": "BVA",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 121,
+   "time_ms_run2": 133,
+   "steps_run1": [
+    "[id = 99999999999999999999] PUT /api/admin/orders/99999999999999999999/status → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-037",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP+Schema",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 256,
+   "time_ms_run2": 256,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[status ngoài miền \"completed\"] PUT /api/admin/orders/85/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-038",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 455,
+   "time_ms_run2": 397,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[1 status Confirmed] PUT /api/admin/orders/86/status → 400 (3 ms)",
+    "[2 status CONFIRMED] PUT /api/admin/orders/86/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-039",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 274,
+   "time_ms_run2": 241,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[status rỗng] PUT /api/admin/orders/87/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-040",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 273,
+   "time_ms_run2": 240,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[status khoảng trắng] PUT /api/admin/orders/88/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-041",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 270,
+   "time_ms_run2": 226,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[status \" confirmed \"] PUT /api/admin/orders/89/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-042",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 260,
+   "time_ms_run2": 269,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[body {}] PUT /api/admin/orders/90/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-043",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 227,
+   "time_ms_run2": 253,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[status = 1] PUT /api/admin/orders/91/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-044",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 272,
+   "time_ms_run2": 257,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[status = true] PUT /api/admin/orders/92/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-045",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 271,
+   "time_ms_run2": 228,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[status = null] PUT /api/admin/orders/93/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-046",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 257,
+   "time_ms_run2": 288,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[status = [\"confirmed\"]] PUT /api/admin/orders/94/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-047",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 260,
+   "time_ms_run2": 239,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[status = {\"value\":\"confirmed\"}] PUT /api/admin/orders/95/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-048",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 280,
+   "time_ms_run2": 262,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[không body (Content-Type JSON)] PUT /api/admin/orders/96/status → 400 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-049",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP+Security+Schema",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C04": [
+     "API3-AI-049 Content-Type JSON",
+     "API3-AI-049 body là JSON object",
+     "API3-AI-049 không stack trace / lỗi nội bộ (A1)",
+     "API3-AI-049 ErrorResponse: error/message là string không rỗng (A2)"
+    ]
+   },
+   "time_ms_run1": 276,
+   "time_ms_run2": 259,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[JSON hỏng] PUT /api/admin/orders/97/status → 400 (11 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-049 Content-Type JSON",
+    "API3-AI-049 body là JSON object",
+    "API3-AI-049 không stack trace / lỗi nội bộ (A1)",
+    "API3-AI-049 ErrorResponse: error/message là string không rỗng (A2)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-050",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C04": [
+     "API3-AI-050 1 Content-Type JSON",
+     "API3-AI-050 1 body là JSON object",
+     "API3-AI-050 1 không stack trace / lỗi nội bộ (A1)",
+     "API3-AI-050 1 ErrorResponse: error/message là string không rỗng (A2)"
+    ]
+   },
+   "time_ms_run1": 444,
+   "time_ms_run2": 444,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[1 body \"confirmed\"] PUT /api/admin/orders/98/status → 400 (3 ms)",
+    "[2 body [\"confirmed\"]] PUT /api/admin/orders/98/status → 400 (4 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-050 1 Content-Type JSON",
+    "API3-AI-050 1 body là JSON object",
+    "API3-AI-050 1 không stack trace / lỗi nội bộ (A1)",
+    "API3-AI-050 1 ErrorResponse: error/message là string không rỗng (A2)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-051",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security+Schema",
+   "fr_sec": "SEC-02, FR-12",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 255,
+   "time_ms_run2": 245,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[không Authorization] PUT /api/admin/orders/99/status → 401 (2 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-052",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, FR-12",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 272,
+   "time_ms_run2": 254,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[Bearer rỗng] PUT /api/admin/orders/100/status → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-053",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, FR-12",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API3-AI-053 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 272,
+   "time_ms_run2": 288,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (9 ms)",
+    "[Bearer abc.def.ghi] PUT /api/admin/orders/101/status → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-053 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-054",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, FR-12",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API3-AI-054 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 266,
+   "time_ms_run2": 243,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[token admin sai chữ ký] PUT /api/admin/orders/102/status → 403 (4 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-054 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-055",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, SEC-03, FR-12",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API3-AI-055 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 272,
+   "time_ms_run2": 272,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[token user sửa role=admin (giữ chữ ký)] PUT /api/admin/orders/103/status → 403 (8 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-055 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-056",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security+Schema",
+   "fr_sec": "SEC-03, FR-12",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C10": [
+     "API3-AI-056 status ∈ [403] (nhận 200)",
+     "API3-AI-056 RB R1 admin list: đơn O status = pending (nhận confirmed)",
+     "API3-AI-056 RB R2 GET /api/orders/O status = pending (nhận confirmed)"
+    ]
+   },
+   "time_ms_run1": 272,
+   "time_ms_run2": 275,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[token user (role user)] PUT /api/admin/orders/104/status → 200 (7 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-056 status ∈ [403] (nhận 200)",
+    "API3-AI-056 RB R1 admin list: đơn O status = pending (nhận confirmed)",
+    "API3-AI-056 RB R2 GET /api/orders/O status = pending (nhận confirmed)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-057",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security+State",
+   "fr_sec": "SEC-03, FR-12, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C10": [
+     "API3-AI-057 status ∈ [403] (nhận 400)"
+    ]
+   },
+   "time_ms_run1": 303,
+   "time_ms_run2": 301,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[token user hủy đơn shipping qua API admi] PUT /api/admin/orders/105/status → 400 (3 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-057 status ∈ [403] (nhận 400)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-058",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-03, FR-12",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C10": [
+     "API3-AI-058 status ∈ [403] (nhận 200)",
+     "API3-AI-058 RB R1 admin list: đơn O status = pending (nhận canceled)",
+     "API3-AI-058 RB R2 GET /api/orders/O status = pending (nhận canceled)"
+    ]
+   },
+   "time_ms_run1": 274,
+   "time_ms_run2": 295,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[token U1 đổi đơn của U2] PUT /api/admin/orders/106/status → 200 (6 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-058 status ∈ [403] (nhận 200)",
+    "API3-AI-058 RB R1 admin list: đơn O status = pending (nhận canceled)",
+    "API3-AI-058 RB R2 GET /api/orders/O status = pending (nhận canceled)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-059",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-05",
+   "gate": true,
+   "priority": "High",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 512,
+   "time_ms_run2": 534,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[#1 path SQLi 1] PUT /api/admin/orders/1%20OR%201%3D1/status → 404 (3 ms)",
+    "[#3 path SQLi 3] PUT /api/admin/orders/1%3B%20DROP%20TABLE%20orders/status → 404 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-060",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security+EP",
+   "fr_sec": "SEC-05, SEC-04",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 546,
+   "time_ms_run2": 551,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[#1 status payload 1] PUT /api/admin/orders/109/status → 400 (3 ms)",
+    "[#2 status payload 2] PUT /api/admin/orders/109/status → 400 (4 ms)",
+    "[#3 status payload 3] PUT /api/admin/orders/109/status → 400 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-061",
+   "api": 3,
+   "source": "ai-fixed",
+   "technique": "Security+EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 259,
+   "time_ms_run2": 271,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (8 ms)",
+    "[confirmed + user_id/total_amount/id thừa] PUT /api/admin/orders/110/status → 200 (7 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-062",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, FR-02",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 279,
+   "time_ms_run2": 259,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (3 ms)",
+    "[Authorization thiếu Bearer] PUT /api/admin/orders/111/status → 401 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-063",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": false,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C05": [
+     "API3-AI-063 kiểm cứng: không 5xx (A1)",
+     "API3-AI-063 kiểm cứng: không stack trace (A1)"
+    ]
+   },
+   "time_ms_run1": 272,
+   "time_ms_run2": 271,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[Content-Type text/plain] PUT /api/admin/orders/112/status → 500 (10 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-063 kiểm cứng: không 5xx (A1)",
+    "API3-AI-063 kiểm cứng: không stack trace (A1)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [
+    "API3-AI-063 kiểm cứng: không 5xx (A1)",
+    "API3-AI-063 kiểm cứng: không stack trace (A1)"
+   ],
+   "observed_run1": [
+    "API3-AI-063 status=500 CT=text/html",
+    "API3-AI-063 R1 trạng thái đơn O = pending",
+    "API3-AI-063 R2 GET đơn O = 200 pending"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-064",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": false,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C05": [
+     "API3-AI-064 kiểm cứng: không 5xx (A1)",
+     "API3-AI-064 kiểm cứng: không stack trace (A1)"
+    ]
+   },
+   "time_ms_run1": 240,
+   "time_ms_run2": 254,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[không Content-Type] PUT /api/admin/orders/113/status → 500 (3 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-064 kiểm cứng: không 5xx (A1)",
+    "API3-AI-064 kiểm cứng: không stack trace (A1)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [
+    "API3-AI-064 kiểm cứng: không 5xx (A1)",
+    "API3-AI-064 kiểm cứng: không stack trace (A1)"
+   ],
+   "observed_run1": [
+    "API3-AI-064 status=500 CT=text/html",
+    "API3-AI-064 R1 trạng thái đơn O = pending",
+    "API3-AI-064 R2 GET đơn O = 200 pending"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-065",
+   "api": 3,
+   "source": "ai-fixed",
+   "technique": "Security",
+   "fr_sec": "SEC-03, FR-12",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C10": [
+     "API3-AI-065 status ∈ [403] (nhận 404)"
+    ]
+   },
+   "time_ms_run1": 158,
+   "time_ms_run2": 143,
+   "steps_run1": [
+    "[token user + id không tồn tại] PUT /api/admin/orders/100113/status → 404 (4 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-065 status ∈ [403] (nhận 404)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-066",
+   "api": 3,
+   "source": "ai",
+   "technique": "EP",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Low",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 273,
+   "time_ms_run2": 263,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[Content-Type có charset] PUT /api/admin/orders/114/status → 200 (8 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-067",
+   "api": 3,
+   "source": "ai",
+   "technique": "Schema",
+   "fr_sec": "FR-18",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 221,
+   "time_ms_run2": 200,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[GET /api/admin/orders] GET /api/admin/orders → 200 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-068",
+   "api": 3,
+   "source": "ai",
+   "technique": "Schema",
+   "fr_sec": "FR-11",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 228,
+   "time_ms_run2": 209,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[GET /api/orders/{id} bằng chủ đơn] GET /api/orders/116 → 200 (3 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-069",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "FR-18",
+   "gate": false,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C04": [
+     "API3-AI-069 kiểm cứng: không stack trace (A1)"
+    ]
+   },
+   "time_ms_run1": 275,
+   "time_ms_run2": 266,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[status 1 MB] PUT /api/admin/orders/117/status → 413 (6 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-069 kiểm cứng: không stack trace (A1)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [
+    "API3-AI-069 kiểm cứng: không stack trace (A1)"
+   ],
+   "observed_run1": [
+    "API3-AI-069 status=413 CT=text/html",
+    "API3-AI-069 R1 trạng thái đơn O = pending",
+    "API3-AI-069 R2 GET đơn O = 200 pending"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-AI-070",
+   "api": 3,
+   "source": "ai",
+   "technique": "Security",
+   "fr_sec": "SEC-02, SEC-03",
+   "gate": true,
+   "priority": "Low",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C06": [
+     "API3-AI-070 status ∈ [401] (nhận 403)"
+    ]
+   },
+   "time_ms_run1": 342,
+   "time_ms_run2": 377,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[token alg none (role admin)] PUT /api/admin/orders/118/status → 403 (3 ms)"
+   ],
+   "fails_run1": [
+    "API3-AI-070 status ∈ [401] (nhận 403)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-EXT-001",
+   "api": 3,
+   "source": "extended",
+   "technique": "State",
+   "fr_sec": "FR-10, FR-18",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C09": [
+     "API3-EXT-001 a status ∈ [400,409] (nhận 200)",
+     "API3-EXT-001 a RB R1 admin list: đơn A status = canceled (nhận delivered)",
+     "API3-EXT-001 a RB R2 GET /api/orders/A status = canceled (nhận delivered)"
+    ]
+   },
+   "time_ms_run1": 706,
+   "time_ms_run2": 663,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (4 ms)",
+    "[a canceled (từng confirmed) → delivered] PUT /api/admin/orders/119/status → 200 (13 ms)",
+    "[b canceled (từng confirmed) → shipping] PUT /api/admin/orders/120/status → 400 (3 ms)"
+   ],
+   "fails_run1": [
+    "API3-EXT-001 a status ∈ [400,409] (nhận 200)",
+    "API3-EXT-001 a RB R1 admin list: đơn A status = canceled (nhận delivered)",
+    "API3-EXT-001 a RB R2 GET /api/orders/A status = canceled (nhận delivered)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-EXT-002",
+   "api": 3,
+   "source": "extended",
+   "technique": "Security+State",
+   "fr_sec": "FR-12, SEC-03, FR-10",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C10": [
+     "API3-EXT-002 B2 status ∈ [403] (nhận 200)",
+     "API3-EXT-002 B2 RB R1 admin list: đơn O status = shipping (nhận delivered)",
+     "API3-EXT-002 B2 RB R2 GET /api/orders/O status = shipping (nhận delivered)",
+     "API3-EXT-002 B4 status ∈ [200] (nhận 400)"
+    ]
+   },
+   "time_ms_run1": 602,
+   "time_ms_run2": 603,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[B2 token user đặt delivered] PUT /api/admin/orders/121/status → 200 (6 ms)",
+    "[B4 token admin đặt delivered] PUT /api/admin/orders/121/status → 400 (4 ms)"
+   ],
+   "fails_run1": [
+    "API3-EXT-002 B2 status ∈ [403] (nhận 200)",
+    "API3-EXT-002 B2 RB R1 admin list: đơn O status = shipping (nhận delivered)",
+    "API3-EXT-002 B2 RB R2 GET /api/orders/O status = shipping (nhận delivered)",
+    "API3-EXT-002 B4 status ∈ [200] (nhận 400)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-EXT-003",
+   "api": 3,
+   "source": "extended",
+   "technique": "Security",
+   "fr_sec": "FR-12, SEC-03",
+   "gate": true,
+   "priority": "High",
+   "run1": "fail",
+   "run2": "fail",
+   "same": true,
+   "causes": {
+    "C10": [
+     "API3-EXT-003 status ∈ [403] (nhận 200)",
+     "API3-EXT-003 RB R1 admin list: đơn O status = pending (nhận canceled)",
+     "API3-EXT-003 RB R2 GET /api/orders/O status = pending (nhận canceled)"
+    ]
+   },
+   "time_ms_run1": 347,
+   "time_ms_run2": 336,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[token user hủy đơn của chính mình qua AP] PUT /api/admin/orders/122/status → 200 (7 ms)"
+   ],
+   "fails_run1": [
+    "API3-EXT-003 status ∈ [403] (nhận 200)",
+    "API3-EXT-003 RB R1 admin list: đơn O status = pending (nhận canceled)",
+    "API3-EXT-003 RB R2 GET /api/orders/O status = pending (nhận canceled)"
+   ],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-EXT-004",
+   "api": 3,
+   "source": "extended",
+   "technique": "Security+EP",
+   "fr_sec": "FR-18, FR-10",
+   "gate": true,
+   "priority": "Medium",
+   "run1": "pass",
+   "run2": "pass",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 507,
+   "time_ms_run2": 540,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[canceled + id của đơn B trong body] PUT /api/admin/orders/123/status → 200 (6 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  },
+  {
+   "id": "API3-EXT-005",
+   "api": 3,
+   "source": "extended",
+   "technique": "State+Security",
+   "fr_sec": "FR-10, FR-18",
+   "gate": false,
+   "priority": "Medium",
+   "run1": "observed",
+   "run2": "observed",
+   "same": true,
+   "causes": {},
+   "time_ms_run1": 346,
+   "time_ms_run2": 349,
+   "steps_run1": [
+    "[F fixture + pre-check (GET /api/admin/or] GET /api/admin/orders → 200 (5 ms)",
+    "[shipping ‖ canceled đồng thời → đọc lại] GET /api/admin/orders → 200 (4 ms)"
+   ],
+   "fails_run1": [],
+   "fails_run2_diff": [],
+   "hard_fails": [],
+   "observed_run1": [
+    "API3-EXT-005 (a) shipping / (b) canceled / trạng thái cuối = 200 / 400 / shipping"
+   ],
+   "blocked": [],
+   "not_run": [],
+   "script_errors": []
+  }
+ ],
+ "data_driven": {
+  "api1-email-format": {
+   "file": "reports/newman/p05-dd-api1-email-format-20261208-1605.json",
+   "iterations": 5,
+   "requests": 15,
+   "rows": [
+    {
+     "row": "API1-AI-004 1 [DD 1]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-004 2 [DD 2]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-004 3 [DD 3]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-004 4 [DD 4]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-004 5 [DD 5]",
+     "result": "pass",
+     "fails": []
+    }
+   ]
+  },
+  "api1-types": {
+   "file": "reports/newman/p05-dd-api1-types-20261208-1605.json",
+   "iterations": 12,
+   "requests": 20,
+   "rows": [
+    {
+     "row": "API1-AI-008 #1 [DD 1]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-008 #2 [DD 2]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-008 #3 [DD 3]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-008 #4 [DD 4]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-008 #5 [DD 5]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-013 #1 [DD 6]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-013 #2 [DD 7]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-013 #3 [DD 8]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-017 #1 [DD 9]",
+     "result": "fail",
+     "fails": [
+      "status ∈ [400] (nhận 401)"
+     ]
+    },
+    {
+     "row": "API1-AI-017 #2 [DD 10]",
+     "result": "fail",
+     "fails": [
+      "Content-Type JSON",
+      "body là JSON object",
+      "không stack trace / lỗi nội bộ (A1)",
+      "ErrorResponse: error/message là string không rỗng (A2)"
+     ]
+    },
+    {
+     "row": "API1-AI-017 #3 [DD 11]",
+     "result": "fail",
+     "fails": [
+      "Content-Type JSON",
+      "body là JSON object",
+      "không stack trace / lỗi nội bộ (A1)",
+      "ErrorResponse: error/message là string không rỗng (A2)"
+     ]
+    },
+    {
+     "row": "API1-AI-017 #4 [DD 12]",
+     "result": "fail",
+     "fails": [
+      "Content-Type JSON",
+      "body là JSON object",
+      "không stack trace / lỗi nội bộ (A1)",
+      "ErrorResponse: error/message là string không rỗng (A2)"
+     ]
+    }
+   ]
+  },
+  "api1-wrong-password": {
+   "file": "reports/newman/p05-dd-api1-wrong-password-20261208-1605.json",
+   "iterations": 7,
+   "requests": 19,
+   "rows": [
+    {
+     "row": "API1-AI-010 #1 [DD 1]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-010 #2 [DD 2]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-010 #3 [DD 3]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-010 #4 [DD 4]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-029 #1 [DD 5]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-029 #2 [DD 6]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-029 #3 [DD 7]",
+     "result": "pass",
+     "fails": []
+    }
+   ]
+  },
+  "api1-sqli-email": {
+   "file": "reports/newman/p05-dd-api1-sqli-email-20261208-1605.json",
+   "iterations": 4,
+   "requests": 9,
+   "rows": [
+    {
+     "row": "API1-AI-026 #1 [DD 1]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-026 #2 [DD 2]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-026 #3 [DD 3]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API1-AI-026 #4 [DD 4]",
+     "result": "pass",
+     "fails": []
+    }
+   ]
+  },
+  "api2-bad-id": {
+   "file": "reports/newman/p05-dd-api2-bad-id-20261208-1605.json",
+   "iterations": 5,
+   "requests": 10,
+   "rows": [
+    {
+     "row": "API2-AI-021 [DD 1]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API2-AI-022 [DD 2]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API2-AI-023 [DD 3]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API2-AI-024 [DD 4]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API2-AI-027 [DD 5]",
+     "result": "pass",
+     "fails": []
+    }
+   ]
+  },
+  "api3-bad-id": {
+   "file": "reports/newman/p05-dd-api3-bad-id-20261208-1605.json",
+   "iterations": 8,
+   "requests": 29,
+   "rows": [
+    {
+     "row": "API3-AI-032 [DD 1]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-033 [DD 2]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-034 [DD 3]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-035 [DD 4]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-036 [DD 5]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-059 #1 [DD 6]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-059 #2 [DD 7]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-059 #3 [DD 8]",
+     "result": "pass",
+     "fails": []
+    }
+   ]
+  },
+  "api3-status-domain": {
+   "file": "reports/newman/p05-dd-api3-status-domain-20261208-1605.json",
+   "iterations": 14,
+   "requests": 77,
+   "rows": [
+    {
+     "row": "API3-AI-037 [DD 1]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-038 1 [DD 2]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-038 2 [DD 3]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-039 [DD 4]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-040 [DD 5]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-041 [DD 6]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-043 [DD 7]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-044 [DD 8]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-045 [DD 9]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-046 [DD 10]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-047 [DD 11]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-060 #1 [DD 12]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-060 #2 [DD 13]",
+     "result": "pass",
+     "fails": []
+    },
+    {
+     "row": "API3-AI-060 #3 [DD 14]",
+     "result": "pass",
+     "fails": []
+    }
+   ]
+  }
+ },
+ "ci_gate_pass_both": [
+  "API1-AI-003",
+  "API1-AI-004",
+  "API1-AI-006",
+  "API1-AI-009",
+  "API1-AI-010",
+  "API1-AI-020",
+  "API1-AI-026",
+  "API1-AI-027",
+  "API1-AI-028",
+  "API1-AI-029",
+  "API1-AI-037",
+  "API1-AI-038",
+  "API1-AI-039",
+  "API1-AI-042",
+  "API1-EXT-007",
+  "API2-AI-001",
+  "API2-AI-002",
+  "API2-AI-004",
+  "API2-AI-005",
+  "API2-AI-006",
+  "API2-AI-007",
+  "API2-AI-008",
+  "API2-AI-009",
+  "API2-AI-010",
+  "API2-AI-011",
+  "API2-AI-012",
+  "API2-AI-013",
+  "API2-AI-015",
+  "API2-AI-021",
+  "API2-AI-022",
+  "API2-AI-023",
+  "API2-AI-024",
+  "API2-AI-025",
+  "API2-AI-027",
+  "API2-AI-030",
+  "API2-AI-031",
+  "API2-AI-032",
+  "API2-AI-033",
+  "API2-AI-034",
+  "API2-AI-035",
+  "API2-AI-038",
+  "API2-AI-042",
+  "API2-EXT-001",
+  "API2-EXT-002",
+  "API2-EXT-004",
+  "API3-AI-001",
+  "API3-AI-002",
+  "API3-AI-003",
+  "API3-AI-004",
+  "API3-AI-005",
+  "API3-AI-006",
+  "API3-AI-007",
+  "API3-AI-008",
+  "API3-AI-009",
+  "API3-AI-010",
+  "API3-AI-011",
+  "API3-AI-012",
+  "API3-AI-013",
+  "API3-AI-014",
+  "API3-AI-015",
+  "API3-AI-016",
+  "API3-AI-017",
+  "API3-AI-018",
+  "API3-AI-019",
+  "API3-AI-020",
+  "API3-AI-021",
+  "API3-AI-022",
+  "API3-AI-023",
+  "API3-AI-025",
+  "API3-AI-026",
+  "API3-AI-027",
+  "API3-AI-028",
+  "API3-AI-029",
+  "API3-AI-030",
+  "API3-AI-031",
+  "API3-AI-032",
+  "API3-AI-033",
+  "API3-AI-034",
+  "API3-AI-035",
+  "API3-AI-036",
+  "API3-AI-037",
+  "API3-AI-038",
+  "API3-AI-039",
+  "API3-AI-040",
+  "API3-AI-041",
+  "API3-AI-042",
+  "API3-AI-043",
+  "API3-AI-044",
+  "API3-AI-045",
+  "API3-AI-046",
+  "API3-AI-047",
+  "API3-AI-048",
+  "API3-AI-051",
+  "API3-AI-052",
+  "API3-AI-059",
+  "API3-AI-060",
+  "API3-AI-061",
+  "API3-AI-062",
+  "API3-AI-066",
+  "API3-AI-067",
+  "API3-AI-068",
+  "API3-EXT-004"
+ ],
+ "causes": [
+  {
+   "key": "C01",
+   "title": "Login trả `user.password` (plaintext) và `reset_token` trong response",
+   "cases": [
+    "API1-AI-001",
+    "API1-AI-002",
+    "API1-AI-019",
+    "API1-AI-025",
+    "API1-AI-030",
+    "API1-AI-034",
+    "API1-AI-035",
+    "API1-AI-036",
+    "API1-AI-040",
+    "API1-AI-041",
+    "API1-EXT-005"
+   ]
+  },
+  {
+   "key": "C02",
+   "title": "Khóa tài khoản sau 2 lần sai (SRS: 3) và khóa kéo dài quá 30 s",
+   "cases": [
+    "API1-AI-013",
+    "API1-AI-019",
+    "API1-AI-021",
+    "API1-AI-022",
+    "API1-AI-024",
+    "API1-EXT-002",
+    "API1-EXT-003",
+    "API1-EXT-004"
+   ]
+  },
+  {
+   "key": "C03",
+   "title": "Thiếu/sai kiểu email, password hoặc body → 401 thay vì 400 (không validate đầu vào)",
+   "cases": [
+    "API1-AI-005",
+    "API1-AI-007",
+    "API1-AI-008",
+    "API1-AI-011",
+    "API1-AI-012",
+    "API1-AI-013",
+    "API1-AI-015",
+    "API1-AI-016",
+    "API1-AI-017",
+    "API1-AI-031",
+    "API1-AI-032",
+    "API1-AI-033"
+   ]
+  },
+  {
+   "key": "C04",
+   "title": "JSON hỏng / body quá lớn → trang lỗi HTML kèm stack trace (Express mặc định)",
+   "cases": [
+    "API1-AI-014",
+    "API1-AI-017",
+    "API1-EXT-002",
+    "API2-AI-039",
+    "API3-AI-049",
+    "API3-AI-050",
+    "API3-AI-069"
+   ]
+  },
+  {
+   "key": "C05",
+   "title": "Không có body JSON (query string, form-urlencoded, text/plain, thiếu Content-Type) → 500 TypeError",
+   "cases": [
+    "API1-AI-018",
+    "API1-EXT-006",
+    "API3-AI-063",
+    "API3-AI-064"
+   ]
+  },
+  {
+   "key": "C06",
+   "title": "Token sai/giả/alg none → 403 thay vì 401",
+   "cases": [
+    "API2-AI-014",
+    "API2-AI-016",
+    "API2-AI-017",
+    "API2-AI-018",
+    "API2-AI-019",
+    "API3-AI-053",
+    "API3-AI-054",
+    "API3-AI-055",
+    "API3-AI-070"
+   ]
+  },
+  {
+   "key": "C07",
+   "title": "Chấp nhận scheme `Token` (không kiểm `Bearer`)",
+   "cases": [
+    "API2-EXT-006"
+   ]
+  },
+  {
+   "key": "C08",
+   "title": "User hủy được đơn `shipping` (FR-10)",
+   "cases": [
+    "API2-AI-003"
+   ]
+  },
+  {
+   "key": "C09",
+   "title": "Admin chuyển được đơn `canceled` → `delivered` (FR-10)",
+   "cases": [
+    "API2-EXT-003",
+    "API3-AI-024",
+    "API3-EXT-001"
+   ]
+  },
+  {
+   "key": "C10",
+   "title": "Token role user gọi được API admin đổi trạng thái (thiếu kiểm role, FR-12/SEC-03)",
+   "cases": [
+    "API3-AI-056",
+    "API3-AI-057",
+    "API3-AI-058",
+    "API3-AI-065",
+    "API3-EXT-002",
+    "API3-EXT-003"
+   ]
+  },
+  {
+   "key": "C11",
+   "title": "Hai thao tác đổi trạng thái đồng thời cùng trả 200 (không khóa/kiểm trạng thái nguyên tử)",
+   "cases": [
+    "API2-EXT-005"
+   ]
+  }
+ ],
+ "unclassified": [],
+ "test_errors": []
+}

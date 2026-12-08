@@ -1,0 +1,746 @@
+newman
+
+HW06-23120229 EShop API Testing
+
+Iteration 1/14
+
+□ DD Data-driven / DD api3-status-domain
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/{{cO}}/status'
+  │ '[CASE-BEGIN] API3-AI-037 [DD 1/14] 2026-12-08T09:16:2
+  │ 2.735Z'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 36ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/products
+  │  | 200 | 48ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 18ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 11ms'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/registe
+  │ r | 200 | 8ms'
+  └
+  POST http://localhost:3000/api/login [200 OK, 651B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/login |
+  │  200 | 23ms'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 12ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 17ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/126/status [400 Bad Request, 338B, 5ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/126/status | 400 | 5ms'
+  └
+  √  API3-AI-037 [DD 1] status ∈ [400] (nhận 400)
+  √  API3-AI-037 [DD 1] không 5xx (A1)
+  √  API3-AI-037 [DD 1] Content-Type JSON
+  √  API3-AI-037 [DD 1] body là JSON object
+  √  API3-AI-037 [DD 1] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-037 [DD 1] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.37kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 73ms'
+  └
+  √  API3-AI-037 [DD 1] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/126 [200 OK, 434B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 26 | 200 | 20ms'
+  └
+  √  API3-AI-037 [DD 1] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-037 [DD 1] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-037 [DD 1] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-037 [DD 1] 304ms'
+  └
+
+Iteration 2/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/126/status'
+  │ '[CASE-BEGIN] API3-AI-038 [DD 2/14] 2026-12-08T09:16:2
+  │ 3.086Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 8ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 8ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 20ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/127/status [400 Bad Request, 338B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/127/status | 400 | 4ms'
+  └
+  √  API3-AI-038 1 [DD 2] status ∈ [400] (nhận 400)
+  √  API3-AI-038 1 [DD 2] không 5xx (A1)
+  √  API3-AI-038 1 [DD 2] Content-Type JSON
+  √  API3-AI-038 1 [DD 2] body là JSON object
+  √  API3-AI-038 1 [DD 2] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-038 1 [DD 2] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.57kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 55ms'
+  └
+  √  API3-AI-038 1 [DD 2] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/127 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 27 | 200 | 10ms'
+  └
+  √  API3-AI-038 1 [DD 2] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-038 1 [DD 2] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-038 1 [DD 2] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-038 [DD 2] 152ms'
+  └
+
+Iteration 3/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/127/status'
+  │ '[CASE-BEGIN] API3-AI-038 [DD 3/14] 2026-12-08T09:16:2
+  │ 3.272Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 11ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 17ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/128/status [400 Bad Request, 338B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/128/status | 400 | 4ms'
+  └
+  √  API3-AI-038 2 [DD 3] status ∈ [400] (nhận 400)
+  √  API3-AI-038 2 [DD 3] không 5xx (A1)
+  √  API3-AI-038 2 [DD 3] Content-Type JSON
+  √  API3-AI-038 2 [DD 3] body là JSON object
+  √  API3-AI-038 2 [DD 3] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-038 2 [DD 3] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.76kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 46ms'
+  └
+  √  API3-AI-038 2 [DD 3] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/128 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 28 | 200 | 19ms'
+  └
+  √  API3-AI-038 2 [DD 3] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-038 2 [DD 3] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-038 2 [DD 3] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-038 [DD 3] 140ms'
+  └
+
+Iteration 4/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/128/status'
+  │ '[CASE-BEGIN] API3-AI-039 [DD 4/14] 2026-12-08T09:16:2
+  │ 3.465Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 8ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 19ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/129/status [400 Bad Request, 329B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/129/status | 400 | 3ms'
+  └
+  √  API3-AI-039 [DD 4] status ∈ [400] (nhận 400)
+  √  API3-AI-039 [DD 4] không 5xx (A1)
+  √  API3-AI-039 [DD 4] Content-Type JSON
+  √  API3-AI-039 [DD 4] body là JSON object
+  √  API3-AI-039 [DD 4] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-039 [DD 4] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 24.95kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 45ms'
+  └
+  √  API3-AI-039 [DD 4] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/129 [200 OK, 434B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 29 | 200 | 9ms'
+  └
+  √  API3-AI-039 [DD 4] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-039 [DD 4] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-039 [DD 4] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-039 [DD 4] 136ms'
+  └
+
+Iteration 5/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/129/status'
+  │ '[CASE-BEGIN] API3-AI-040 [DD 5/14] 2026-12-08T09:16:2
+  │ 3.650Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 8ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 22ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/130/status [400 Bad Request, 332B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/130/status | 400 | 4ms'
+  └
+  √  API3-AI-040 [DD 5] status ∈ [400] (nhận 400)
+  √  API3-AI-040 [DD 5] không 5xx (A1)
+  √  API3-AI-040 [DD 5] Content-Type JSON
+  √  API3-AI-040 [DD 5] body là JSON object
+  √  API3-AI-040 [DD 5] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-040 [DD 5] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 25.14kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 63ms'
+  └
+  √  API3-AI-040 [DD 5] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/130 [200 OK, 434B, 2ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 30 | 200 | 18ms'
+  └
+  √  API3-AI-040 [DD 5] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-040 [DD 5] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-040 [DD 5] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-040 [DD 5] 167ms'
+  └
+
+Iteration 6/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/130/status'
+  │ '[CASE-BEGIN] API3-AI-041 [DD 6/14] 2026-12-08T09:16:2
+  │ 3.868Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 11ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 12ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/131/status [400 Bad Request, 340B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/131/status | 400 | 4ms'
+  └
+  √  API3-AI-041 [DD 6] status ∈ [400] (nhận 400)
+  √  API3-AI-041 [DD 6] không 5xx (A1)
+  √  API3-AI-041 [DD 6] Content-Type JSON
+  √  API3-AI-041 [DD 6] body là JSON object
+  √  API3-AI-041 [DD 6] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-041 [DD 6] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 25.33kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 41ms'
+  └
+  √  API3-AI-041 [DD 6] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/131 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 31 | 200 | 5ms'
+  └
+  √  API3-AI-041 [DD 6] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-041 [DD 6] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-041 [DD 6] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-041 [DD 6] 132ms'
+  └
+
+Iteration 7/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/131/status'
+  │ '[CASE-BEGIN] API3-AI-043 [DD 7/14] 2026-12-08T09:16:2
+  │ 4.054Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 11ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 18ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/132/status [400 Bad Request, 330B, 5ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/132/status | 400 | 5ms'
+  └
+  √  API3-AI-043 [DD 7] status ∈ [400] (nhận 400)
+  √  API3-AI-043 [DD 7] không 5xx (A1)
+  √  API3-AI-043 [DD 7] Content-Type JSON
+  √  API3-AI-043 [DD 7] body là JSON object
+  √  API3-AI-043 [DD 7] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-043 [DD 7] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 25.52kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 43ms'
+  └
+  √  API3-AI-043 [DD 7] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/132 [200 OK, 434B, 2ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 32 | 200 | 6ms'
+  └
+  √  API3-AI-043 [DD 7] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-043 [DD 7] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-043 [DD 7] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-043 [DD 7] 117ms'
+  └
+
+Iteration 8/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/132/status'
+  │ '[CASE-BEGIN] API3-AI-044 [DD 8/14] 2026-12-08T09:16:2
+  │ 4.230Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 10ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 17ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/133/status [400 Bad Request, 333B, 9ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/133/status | 400 | 9ms'
+  └
+  √  API3-AI-044 [DD 8] status ∈ [400] (nhận 400)
+  √  API3-AI-044 [DD 8] không 5xx (A1)
+  √  API3-AI-044 [DD 8] Content-Type JSON
+  √  API3-AI-044 [DD 8] body là JSON object
+  √  API3-AI-044 [DD 8] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-044 [DD 8] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 25.71kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 41ms'
+  └
+  √  API3-AI-044 [DD 8] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/133 [200 OK, 434B, 2ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 33 | 200 | 16ms'
+  └
+  √  API3-AI-044 [DD 8] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-044 [DD 8] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-044 [DD 8] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-044 [DD 8] 121ms'
+  └
+
+Iteration 9/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/133/status'
+  │ '[CASE-BEGIN] API3-AI-045 [DD 9/14] 2026-12-08T09:16:2
+  │ 4.401Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 10ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 8ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 20ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/134/status [400 Bad Request, 333B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/134/status | 400 | 3ms'
+  └
+  √  API3-AI-045 [DD 9] status ∈ [400] (nhận 400)
+  √  API3-AI-045 [DD 9] không 5xx (A1)
+  √  API3-AI-045 [DD 9] Content-Type JSON
+  √  API3-AI-045 [DD 9] body là JSON object
+  √  API3-AI-045 [DD 9] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-045 [DD 9] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 25.9kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 45ms'
+  └
+  √  API3-AI-045 [DD 9] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/134 [200 OK, 434B, 8ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 34 | 200 | 17ms'
+  └
+  √  API3-AI-045 [DD 9] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-045 [DD 9] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-045 [DD 9] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-045 [DD 9] 145ms'
+  └
+
+Iteration 10/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/134/status'
+  │ '[CASE-BEGIN] API3-AI-046 [DD 10/14] 2026-12-08T09:16:
+  │ 24.603Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 9ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 10ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 22ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/135/status [400 Bad Request, 338B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/135/status | 400 | 4ms'
+  └
+  √  API3-AI-046 [DD 10] status ∈ [400] (nhận 400)
+  √  API3-AI-046 [DD 10] không 5xx (A1)
+  √  API3-AI-046 [DD 10] Content-Type JSON
+  √  API3-AI-046 [DD 10] body là JSON object
+  √  API3-AI-046 [DD 10] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-046 [DD 10] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.09kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 46ms'
+  └
+  √  API3-AI-046 [DD 10] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/135 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 35 | 200 | 21ms'
+  └
+  √  API3-AI-046 [DD 10] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-046 [DD 10] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-046 [DD 10] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-046 [DD 10] 152ms'
+  └
+
+Iteration 11/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/135/status'
+  │ '[CASE-BEGIN] API3-AI-047 [DD 11/14] 2026-12-08T09:16:
+  │ 24.811Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 21ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 19ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/136/status [400 Bad Request, 344B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/136/status | 400 | 4ms'
+  └
+  √  API3-AI-047 [DD 11] status ∈ [400] (nhận 400)
+  √  API3-AI-047 [DD 11] không 5xx (A1)
+  √  API3-AI-047 [DD 11] Content-Type JSON
+  √  API3-AI-047 [DD 11] body là JSON object
+  √  API3-AI-047 [DD 11] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-047 [DD 11] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.28kB, 5ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 48ms'
+  └
+  √  API3-AI-047 [DD 11] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/136 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 36 | 200 | 8ms'
+  └
+  √  API3-AI-047 [DD 11] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-047 [DD 11] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-047 [DD 11] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-047 [DD 11] 147ms'
+  └
+
+Iteration 12/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/136/status'
+  │ '[CASE-BEGIN] API3-AI-060 [DD 12/14] 2026-12-08T09:16:
+  │ 25.007Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 10ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 18ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/137/status [400 Bad Request, 349B, 10ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/137/status | 400 | 10ms'
+  └
+  √  API3-AI-060 #1 [DD 12] status ∈ [400] (nhận 400)
+  √  API3-AI-060 #1 [DD 12] không 5xx (A1)
+  √  API3-AI-060 #1 [DD 12] Content-Type JSON
+  √  API3-AI-060 #1 [DD 12] body là JSON object
+  √  API3-AI-060 #1 [DD 12] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-060 #1 [DD 12] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.48kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 43ms'
+  └
+  √  API3-AI-060 #1 [DD 12] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/137 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 37 | 200 | 12ms'
+  └
+  √  API3-AI-060 #1 [DD 12] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-060 #1 [DD 12] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-060 #1 [DD 12] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-060 [DD 12] 137ms'
+  └
+
+Iteration 13/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/137/status'
+  │ '[CASE-BEGIN] API3-AI-060 [DD 13/14] 2026-12-08T09:16:
+  │ 25.161Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 12ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 7ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 18ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/138/status [400 Bad Request, 361B, 4ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/138/status | 400 | 4ms'
+  └
+  √  API3-AI-060 #2 [DD 13] status ∈ [400] (nhận 400)
+  √  API3-AI-060 #2 [DD 13] không 5xx (A1)
+  √  API3-AI-060 #2 [DD 13] Content-Type JSON
+  √  API3-AI-060 #2 [DD 13] body là JSON object
+  √  API3-AI-060 #2 [DD 13] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-060 #2 [DD 13] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.67kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 43ms'
+  └
+  √  API3-AI-060 #2 [DD 13] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/138 [200 OK, 434B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 38 | 200 | 11ms'
+  └
+  √  API3-AI-060 #2 [DD 13] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-060 #2 [DD 13] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-060 #2 [DD 13] RB R2 GET /api/orders/O id/total_amount không đổi
+  ┌
+  │ '[CASE-END] API3-AI-060 [DD 13] 139ms'
+  └
+
+Iteration 14/14
+
+└ DD api3-status-domain {{case_id}}
+  ┌
+  │ '[X-Student-Id] 23120229 | PUT http://localhost:3000/a
+  │ pi/admin/orders/138/status'
+  │ '[CASE-BEGIN] API3-AI-060 [DD 14/14] 2026-12-08T09:16:
+  │ 25.349Z'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/cart | 
+  │ 200 | 12ms'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 314B, 8ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE POST /api/checkou
+  │ t | 200 | 19ms'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.86kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 48ms'
+  └
+  PUT http://localhost:3000/api/admin/orders/139/status [400 Bad Request, 354B, 3ms]
+  √  [common] X-Student-Id header sent = 23120229
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | MAIN PUT /api/admin/or
+  │ ders/139/status | 400 | 3ms'
+  └
+  √  API3-AI-060 #3 [DD 14] status ∈ [400] (nhận 400)
+  √  API3-AI-060 #3 [DD 14] không 5xx (A1)
+  √  API3-AI-060 #3 [DD 14] Content-Type JSON
+  √  API3-AI-060 #3 [DD 14] body là JSON object
+  √  API3-AI-060 #3 [DD 14] không stack trace / lỗi nội bộ (A1)
+  √  API3-AI-060 #3 [DD 14] ErrorResponse: error/message là string không rỗng (A2)
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.86kB, 4ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 47ms'
+  └
+  √  API3-AI-060 #3 [DD 14] RB R1 admin list: đơn O status = pending (nhận pending)
+  GET http://localhost:3000/api/orders/139 [200 OK, 434B, 2ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/orders/1
+  │ 39 | 200 | 8ms'
+  └
+  √  API3-AI-060 #3 [DD 14] RB R2 GET /api/orders/O 200 + schema Order
+  √  API3-AI-060 #3 [DD 14] RB R2 GET /api/orders/O status = pending (nhận pending)
+  √  API3-AI-060 #3 [DD 14] RB R2 GET /api/orders/O id/total_amount không đổi
+  GET http://localhost:3000/api/admin/orders [200 OK, 26.86kB, 6ms]
+  ┌
+  │ '[X-Student-Id-SENT] 23120229 | SIDE GET /api/admin/or
+  │ ders | 200 | 53ms'
+  └
+  √  API3-AI-060 #3 [DD 14] SNAP không đổi (ngoài đơn được phép) — khác: không
+  ┌
+  │ '[CASE-END] API3-AI-060 [DD 14] 241ms'
+  └
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │              14 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              77 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              28 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              28 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             155 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 2.9s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 414.37kB (approx)                      │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 2ms, max: 36ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
