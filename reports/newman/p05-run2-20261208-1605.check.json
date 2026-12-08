@@ -1,0 +1,28 @@
+{
+ "executions_unique": 460,
+ "executions_raw": 1045,
+ "main_requests_sent": 460,
+ "main_with_X_Student_Id": 460,
+ "main_header_coverage": "100.0%",
+ "hosts": [
+  "localhost:3000"
+ ],
+ "assertions": 3000,
+ "failed": 161,
+ "skipped_assertions": 0,
+ "run_stats": {
+  "total": 1045,
+  "pending": 0,
+  "failed": 0
+ },
+ "started": 1796721061616,
+ "completed": 1796721350554,
+ "duration_s": "288.9",
+ "all_requests_total_stats": 1045,
+ "sent_log_lines": 1045,
+ "sent_log_main": 460,
+ "sent_log_side": 585,
+ "sent_log_with_sid": 1045,
+ "all_header_coverage": "100.0%",
+ "log_matches_stats": true
+}

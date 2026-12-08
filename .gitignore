@@ -19,4 +19,4 @@ Thumbs.db
 
 # P05: JSON report thô của run chính (~122 MB, vượt giới hạn 100 MB/tệp GitHub, 20 MB/tệp Moodle)
 # → commit bản nén .json.gz (giải nén trùng byte); bản thô giữ ở _tools/HW06/work/p05/raw/
-reports/newman/p05-run[0-9]-[0-9]*-[0-9]*.json
+reports/newman/p05-run[0-9]-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9].json
