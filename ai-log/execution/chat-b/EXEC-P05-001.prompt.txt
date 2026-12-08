@@ -1,0 +1,36 @@
+Vai trò: Chat thực hiện. HW06 — bước P05 (tiếp nối P04, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P05-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P04 và chấp nhận (commit `823c12a…e03135b`; API 2: 49 case, API 3: 75 case đủ 25/25 cặp; API 1: 51 case từ P03). Nhãn audit 3 API vẫn chờ SV duyệt — chạy theo bản sửa hiện tại; nếu SV đổi nhãn sau, chỉ cần sinh lại và chạy lại.
+
+Bước này (P05 — **execute**: collection hoàn chỉnh, Newman HTML, data-driven, triage, bug candidate; đề §6.4, §6.5 phần chuẩn bị, §11):
+
+1. **Sinh collection đầy đủ từ `testcases/*.cases.json`** — mở rộng `_tools/HW06/build_collection.js` (một nguồn sự thật: case JSON → collection; không viết tay từng request). Giữ `00 Setup`, pre-request `X-Student-Id` cấp collection và test kiểm header.
+   - Folder `API1 Login`, `API2 Cancel`, `API3 Admin status`; mỗi case một sub-folder/request tên bắt đầu bằng ID; mô tả request ghi technique, FR/SEC, oracle, gate.
+   - Assertion theo `expected_status`/`expected_body` (status, schema OpenAPI, trường cấm, `msgOf`, read-back). Mã thay thế đã chấp nhận (A#) phải được chấp nhận đúng như bản sửa.
+   - `gate: false` → tên test có tiền tố `[OBS]`; chỉ ghi lại giá trị quan sát (console + biến kết quả), không làm run fail, trừ các kiểm cứng an toàn đã ghi trong case.
+   - Fixture không đạt (register/login/checkout/API 3 đưa đơn về trạng thái nguồn thất bại) → `[BLOCKED]` (dùng `pm.test.skip` hoặc test tên `[BLOCKED] …` không fail), không tính pass/fail cho case phụ thuộc.
+   - Lockout: mỗi case một user riêng; chờ thời gian bằng request chờ (pre-request `setTimeout`) theo mốc trong case, ghi thời điểm thật. Ghi tổng thời gian chạy.
+   - Collection phải import được vào Postman app (v2.1) — SV sẽ mở lại để chụp Console.
+
+2. **Data-driven** (đề yêu cầu tính năng Postman): điền `postman/data/*.csv|json` cho ít nhất các case partition có nhiều giá trị (vd. API1 email/password sai định dạng/kiểu; API3 `status` ngoài miền/hoa-thường; API2/3 `:id` theo A5) và chạy bằng `newman run -d … --folder …`. Ghi số iteration.
+
+3. **Chạy chính thức**: `_tools/HW06/reset_sut.ps1` → `npx newman run … -e … -r cli,htmlextra,json,junit` → `HW06/reports/newman/` (report HTML nộp, đặt tên có ngày). Chạy **2 lần** (mỗi lần reset SUT) để phát hiện flaky; ghi khác biệt. Kiểm 100% request có `X-Student-Id` bằng `_tools/HW06/newman_report_check.js`. Report data-driven để cùng thư mục. Report thử nghiệm/nháp để `_tools/HW06/work/`.
+
+4. **Triage từng kết quả** → `results/execution-summary.md` + `results/execution-results.json` (mỗi case: pass / fail / blocked / observed, request/response tóm tắt, thời gian):
+   - Mỗi fail phân loại: **bug SUT** (expected đúng theo oracle) hoặc **lỗi test** (collection/fixture/script sai). Lỗi test → sửa generator, chạy lại, ghi rõ đã sửa gì; **không** sửa expected cho khớp SUT. Nếu nghi expected sai so với oracle → ghi "cần SV/chat A quyết", không tự đổi.
+   - Bảng tổng: theo API × (pass/fail/blocked/observed), theo kỹ thuật, theo nguồn (ai/ai-fixed/extended).
+   - Danh sách case **gate pass ổn định cả 2 lần** (đầu vào cho folder CI ở P06) — chỉ liệt kê, chưa tạo workflow.
+
+5. **Bug candidate** `bugs/bug-candidates.md`: gộp các fail cùng nguyên nhân thành một bug; mỗi bug: tiêu đề, API, FR/SEC vi phạm, mức độ, case ID liên quan, bước tái hiện tối thiểu (request thật, token che), expected vs actual, bằng chứng (đường dẫn report/JSON). Đối chiếu trùng với các bug đã biết trong `HW05/bug-report.md` và `evidence/setup/api-contract.md` (đánh dấu "có thể trùng #…" nếu thấy); kiểm trùng với GitHub Issues `datkrb/SUT_Issue` để chat A làm ở P08. Chưa đăng issue, chưa chụp ảnh.
+
+6. **Danh sách tính năng Postman đã dùng** `postman/features.md`: tính năng | dùng ở đâu (folder/request/script) | bằng chứng (tệp/report). Tính năng cloud (workspace/monitor/mock) ghi "chờ SV quyết định".
+
+7. Checklist SV `review/p05-student-checklist.md`: import collection + env vào Postman app, chạy request bất kỳ, chụp Postman Console có `X-Student-Id` (nếu chưa làm từ P01) → `evidence/screenshots/postman-console-x-student-id.png`; xem lại các fail được xếp "bug SUT" và các mục "cần SV quyết".
+
+8. Cập nhật `working-context.md`, `submission-manifest.md`. Commit từng bước, mỗi API có commit execute riêng (đề §12): `feat(postman): full collection from cases`, `test(postman): data-driven files`, `test(api1): execute newman`, `test(api2): execute newman`, `test(api3): execute newman`, `docs(bugs): bug candidates`, `docs(postman): features list`.
+
+Không: sửa SUT, đổi expected cho khớp SUT, push, tạo repo/workflow, đăng issue, đăng nhập Postman cloud, chụp ảnh thay SV, cài gói mới.
+
+Tiêu chí kiểm tra: collection sinh từ case JSON, mọi case active có request; report HTML chính thức + JSON; 100% `X-Student-Id`; 2 lần chạy có so sánh; data-driven có iteration; mọi fail có phân loại; lỗi test đã sửa và chạy lại; bug candidate có bước tái hiện + bằng chứng; danh sách case cho CI; features list; commit từng bước.
+AI log: thêm `EXEC-P05-001`… (prompt nguyên văn này, output nguyên văn của bạn), thời gian thật Asia/Saigon, `partial` + `missing` nếu thiếu.
+Checkpoint: tệp tạo/sửa, lệnh chạy + thời gian chạy, bảng pass/fail/blocked/observed theo API, khác biệt giữa 2 lần, số lỗi test đã sửa, danh sách bug candidate (tiêu đề + mức độ + case), số case cho CI, mục cần SV/chat A quyết, log ID, commit hash. Dừng sau P05.
