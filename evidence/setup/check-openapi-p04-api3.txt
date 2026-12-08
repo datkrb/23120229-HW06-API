@@ -1,0 +1,6 @@
+# check_openapi sau sửa F2 (P04 API 3, 2026-12-08T12:32:24+07:00)
+yaml package 2.8.2 | openapi 3.0.3 | title: EShop API (subset for HW06) — audited
+operations 11 POST /api/register ; POST /api/login ; GET /api/products ; GET /api/cart ; POST /api/cart ; POST /api/checkout ; GET /api/orders/my-orders ; GET /api/orders/{id} ; PUT /api/orders/{id}/cancel ; GET /api/admin/orders ; PUT /api/admin/orders/{id}/status
+schemas 15 | $ref 66 | unresolved 0 []
+operations without responses 0
+exit 0
