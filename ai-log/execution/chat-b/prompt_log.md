@@ -508,3 +508,169 @@ Dừng sau P02.
 
 ```
 
+
+## EXEC-P03-001
+
+```text
+{
+  "id": "EXEC-P03-001",
+  "tool": "Claude Code (desktop app, Code tab) — chat thực hiện B",
+  "model": "claude-opus-5-5 (Opus 5.5)",
+  "occurred_at": "2026-12-08T10:48:11+07:00",
+  "timestamp_source": "observed",
+  "source": "Phiên Claude Code chat B. Prompt nhận qua tin nhắn cross-session từ chat A (local_77d4195b-04cf-4afc-87f2-4042d3e1ee61, tên 'HW06'), do AI điều phối soạn; output = thông điệp B hiển thị trong lượt + checkpoint. Giờ bắt đầu = lệnh `date` đầu lượt 10:48:11 +07:00; kết thúc ~10:55 +07:00. Không dùng subagent ở bước này.",
+  "capture_status": "partial",
+  "missing": [
+    "Prompt lưu theo nội dung tin nhắn chat A; phần bao do app thêm (thẻ cross-session-message, ghi chú về quyền của session) không lưu.",
+    "Không lưu transcript lời gọi công cụ (lệnh, tệp đọc, output lệnh); dữ liệu audit/sửa/extend nằm nguyên trong `_tools/HW06/build_api1_p03.py` và artifact_paths.",
+    "Các dòng trạng thái ngắn trong lượt được chép lại sau lượt, có thể lệch vài chữ so với hiển thị.",
+    "Suy luận nội bộ của model không ghi."
+  ],
+  "artifact_paths": [
+    "HW06/audit/api1-login-audit.md",
+    "HW06/openapi/openapi.yaml",
+    "HW06/openapi/openapi-audit.md (§E)",
+    "HW06/openapi/README.md",
+    "HW06/evidence/setup/check-openapi-p03.txt",
+    "HW06/testcases/api1-login.cases.json",
+    "HW06/testcases/api1-login.cases.md",
+    "HW06/testcases/api1-login-extend-why-missed.md",
+    "HW06/review/p03-student-checklist.md",
+    "HW06/submission-manifest.md",
+    "HW06/working-context.md",
+    "_tools/HW06/build_api1_p03.py"
+  ],
+  "redactions": [
+    "Không có token; mật khẩu xuất hiện là giá trị test ví dụ của spec và tài khoản admin mặc định công khai trong SRS §1."
+  ],
+  "chat_role": "execution",
+  "thread_id": "local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642 (theo docs/prompt-plan.md của A; B chưa tự xác minh)",
+  "prompt_origin": "AI điều phối (Claude Code chat A) soạn và gửi qua tin nhắn cross-session",
+  "recorded_at": "2026-12-08T10:55:24+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. HW06 — bước P03 (tiếp nối P02, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P03-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P02 và chấp nhận (commit `a402558…aefdd8d`; 43 case đủ 10 cột; subagent chỉ đọc 5 tệp được phép; `check_openapi` OK; SUT không đổi). Đầu vào chính của bước này: `ai-draft/api1-login/step1…step5`, `api1-ai-draft.json`, `coverage-check.md`.
+
+Bước này (P03 — **API 1 `POST /api/login`: audit bản AI đầu + bản sửa + extend ≥5**; chưa chạy test, chưa thêm vào collection):
+
+1. **Audit từng case** (đề §6.2) → `HW06/audit/api1-login-audit.md`:
+   - Bảng `ID | nhãn nháp VALID/INVALID/INCOMPLETE | lý do (thiếu/sai gì) | nguồn (SRS FR/SEC, spec §, OpenAPI, A#, slide trang) | hành động sửa`. Đủ 43 dòng, kèm thống kê nhãn.
+   - Tiêu chí: oracle (expected status/body) đúng với SRS/spec/OpenAPI/A1–A15 đã chấp nhận; precondition tự đủ và chạy lặp được; bước/thời gian thực thi được; đúng kỹ thuật đã ghi; không trùng lặp vô ích; có assertion đủ mạnh để phát hiện lỗi.
+   - Xử lý hai mâu thuẫn ghi ở `coverage-check.md` §5 theo đáp án SV đã chấp nhận, không hỏi lại: U-01 (A2 cho phép `message` thay `error` → assertion chấp nhận một trong hai trường string) và U-02 (A15 chấp nhận 423/429 → assertion khóa chấp nhận 403/423/429; ghi lệch này vào OpenAPI audit nếu cần sửa `openapi.yaml`, commit riêng).
+   - Oracle lockout giữ theo FR-02 (3 lần, 30 s) dù SUT đo được 2 lần/≈180 s — lệch đó là bug candidate, không hạ oracle. Ghi rủi ro thực thi: mỗi case lockout dùng user riêng (khóa của SUT kéo dài ≈180 s), để P05 không bị nhiễm trạng thái.
+   - Case có oracle "suy ra/một phần" (023, 035, 036, 039, 040, 041, 043): nêu rõ giữ làm gate hay chuyển thành case quan sát (không tính pass/fail), có lý do.
+   - Nhãn ở đây là **nháp AI**; quyết định cuối là của SV.
+
+2. **Bản sửa** `HW06/testcases/api1-login.cases.json` (+ bản `.md` đọc được): giữ ID gốc cho case AI (VALID giữ nguyên; INVALID/INCOMPLETE sửa, có trường `audit_verdict`, `change_note`); case bỏ hẳn ghi `status: dropped` kèm lý do, không xóa khỏi file. Không sửa `ai-draft/` (bản AI đầu giữ nguyên văn). Các trường chuẩn bị cho Excel/collection ở P05/P08: `id, source (ai|ai-fixed|extended), technique, fr_sec, precondition, request, steps, expected_status, expected_body, oracle_source, priority, gate (true/false), audit_verdict, change_note`.
+
+3. **Extend ≥5 case** (đề §6.3), ID `API1-EXT-001…`, `source: extended`, ưu tiên security và state, lấy từ khoảng trống thật (`coverage-check.md` §2–§7) — gợi ý (chọn và bổ sung, không bắt buộc đúng danh sách này): sai ngay sau khi hết khóa (T11); input 400 có tính vào bộ đếm không (T13); thử trong lúc khóa có gia hạn khóa không (T17); mốc quanh biên 30 s / đăng nhập đúng ở nhiều mốc sau 30 s; login admin (`user.role`, role trong JWT); Content-Type khác JSON; email/password rất dài; token JWT không có hạn (SEC-02). Mỗi case: expected theo SRS/spec/A#; nếu không có oracle thì ghi rõ là case quan sát (`gate: false`). Ở bước extend được tham khảo `evidence/setup/api-contract.md` để biết rủi ro thật, nhưng expected **không** lấy theo hành vi SUT.
+   - Bảng "vì sao AI bỏ sót" cho từng case extend: nguyên nhân cụ thể và trung thực — vd. giới hạn đầu vào cô lập (không có fixture admin), chính prompt bước 5 của chat B yêu cầu "case không có oracle thì không đưa vào bảng", AI không suy luận biên thời gian, v.v. Đây là bản nháp để SV đọc, sửa theo lời mình.
+
+4. **Checklist SV** `review/p03-student-checklist.md`: (a) duyệt nhãn audit (đánh dấu đồng ý/khác cho từng case, hoặc ít nhất các case INVALID/INCOMPLETE và case gate/quan sát); (b) duyệt ≥5 case extend; (c) đọc và viết lại theo lời mình phần "vì sao AI bỏ sót". Ghi rõ đây là việc của SV.
+
+5. Cập nhật `working-context.md`, `submission-manifest.md`. Commit từng bước: `test(api1): audit ai draft`, `test(api1): corrected cases`, `test(api1): extended cases` (+ `docs(openapi): …` nếu có sửa ở mục 1).
+
+Không: chạy case với SUT, sửa `ai-draft/`, thêm request vào collection, làm API 2/3, push, đăng issue, sửa SUT, cài gói mới.
+
+Tiêu chí kiểm tra: 43/43 case có nhãn + lý do + nguồn; U-01/U-02 xử lý theo A2/A15; bản sửa đủ trường, giữ ID, case bỏ có lý do; ≥5 case extend có expected + nguồn + "vì sao AI bỏ sót"; ai-draft không đổi (`git diff` rỗng); checklist SV; commit từng bước.
+AI log: thêm `EXEC-P03-001`… (prompt nguyên văn này, output nguyên văn của bạn), thời gian thật Asia/Saigon, `partial` + `missing` nếu thiếu.
+Checkpoint: tệp tạo/sửa, thống kê nhãn audit, số case sau sửa (giữ/sửa/bỏ, gate/quan sát), danh sách case extend + lý do AI bỏ sót tóm tắt, giới hạn, việc của SV, log ID, commit hash. Dừng sau P03.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+[Các dòng trạng thái ngắn hiển thị trong lượt, theo thứ tự — chép lại sau lượt]
+- Tôi đang đọc spec/OpenAPI để có căn cứ khi audit 43 case. Tiếp theo kiểm response của register và vài chi tiết spec trước khi viết bảng audit.
+- Đã có đủ căn cứ. Tôi viết một script sinh cả 3 sản phẩm của P03 (bảng audit, bản sửa, case extend) từ cùng một nguồn dữ liệu, rồi chạy và commit từng giai đoạn.
+- Đã xong audit (`15d6fa6`), sửa OpenAPI (`0c8e739`) và bản sửa 43 case (`6ea7351`). Tiếp theo là 8 case mở rộng.
+
+[Thông điệp checkpoint cuối lượt — nguyên văn ở EXEC-P03-001.checkpoint.md]
+
+**P03 xong: API 1 login đã có audit nháp, bản sửa và 8 case mở rộng.** Tổng cộng 51 case, trong đó 46 case gate và 5 case quan sát. Commit `15d6fa6` → `7397589` (5 commit). `ai-draft/` không đổi (`git diff` rỗng; commit gần nhất chạm vào thư mục này vẫn là `a549a95`). Chưa chạy SUT, chưa đụng collection.
+
+## Tệp tạo/sửa
+- `audit/api1-login-audit.md`: audit 43 case gồm nhãn, lý do, nguồn và hành động sửa; audit riêng phần assertion chung (AC); quyết định gate/quan sát; rủi ro thực thi cho P05.
+- **`openapi/openapi.yaml` 0.3.0**, kèm `openapi-audit.md` §E, `openapi/README.md`, `evidence/setup/check-openapi-p03.txt`:
+  - E1 (U-01): `ErrorResponse` chấp nhận `error` hoặc `message` (theo A2).
+  - E2 (U-02): login khai thêm 423/429 cho khóa (theo A15).
+  - `check_openapi`: parse OK, 63 `$ref`, 0 `$ref` hỏng.
+- `testcases/api1-login.cases.json` và `.md`: đủ các trường yêu cầu, thêm `status`, có `common_assertions` là AC đã sửa.
+- `testcases/api1-login-extend-why-missed.md`: nháp "vì sao AI bỏ sót".
+- `review/p03-student-checklist.md`; cập nhật `submission-manifest.md` (M03, M08, M09, M29) và `working-context.md`.
+- Script `_tools/HW06/build_api1_p03.py --stage audit|fixed|extended`: chứa toàn bộ dữ liệu audit, sửa và extend.
+
+## Thống kê nhãn audit (nháp AI, SV quyết định)
+
+| Nhãn | Số case | Tỉ lệ | Case |
+|---|---|---|---|
+| VALID | 34 | 79,1% | |
+| INVALID | 2 | 4,7% | 001, 024 |
+| INCOMPLETE | 7 | 16,3% | 004, 010, 023, 029, 036, 040, 043 |
+
+**Lý do 2 case INVALID:**
+- 001: bắt buộc phải có `name` trong khi OpenAPI để trường này không bắt buộc; thêm `role == "user"` không có nguồn.
+- 024: so sánh `m1.error` sẽ Fail sai nếu SUT trả `message`, điều mà A2 cho phép.
+
+**Phần assertion chung (AC), audit riêng:**
+- E-01 bắt buộc trường `error`: INVALID. Đã sửa toàn cục theo A2.
+- 403L: VALID. Bước 5 đã ghi đúng A15 (chấp nhận 423/429).
+- Precondition đăng ký: INCOMPLETE. Đã thêm quy tắc: đăng ký lỗi thì case BLOCKED.
+
+## Số case sau sửa
+
+| Nhóm | Số case | Case |
+|---|---|---|
+| Giữ nguyên (`ai`) | 34 | |
+| Đã sửa (`ai-fixed`) | 9 | |
+| Bỏ (`dropped`) | 0 | |
+| Mở rộng (`extended`) | 8 | |
+| Gate | 46 | |
+| Quan sát | 5 | 023, 043, EXT-001, EXT-006, EXT-008 |
+
+**Case có oracle suy ra:**
+- Giữ gate: 035, 036 (đổi expected thành 2xx), 039, 040 (so với chính tài khoản khi đăng nhập sạch), 041.
+- Chuyển sang quan sát: 023, 043.
+
+## Case mở rộng và lý do AI bỏ sót (tóm tắt)
+
+| ID | Gate | Nội dung | Vì sao AI bỏ sót |
+|---|---|---|---|
+| EXT-001 | quan sát | T11: sai ngay sau khi hết khóa | AI xếp "chưa có oracle", và quy tắc bước 5 do chat B viết loại các case như vậy |
+| EXT-002 | gate | T13: input bị trả 400 (rỗng, sai kiểu, JSON hỏng) không được tính vào bộ đếm | AI làm partition và state riêng; các case 400 chỉ có 1 request nên không thấy tác dụng phụ lên bộ đếm |
+| EXT-003 | gate | T17: thử đăng nhập trong lúc khóa không gia hạn khóa | AI không nhận ra A14 tính khung 30 s từ lần sai thứ 3 |
+| EXT-004 | gate | Nhiều mốc sau 30 s (+45, +90; +29, +31 chỉ quan sát) | AI chỉ chọn 2 mốc để tránh flaky, và vì bị cô lập nên không có dữ liệu rủi ro thật |
+| EXT-005 | gate | Login admin, kiểm role trong JWT | Cô lập chỉ cho đọc FR-02 và bảng SEC, nên AI không thấy tài khoản admin trong SRS §1 |
+| EXT-006 | quan sát | Content-Type khác JSON | OpenAPI không khai 415; bị loại theo quy tắc bước 5 |
+| EXT-007 | gate | Email/password rất dài | AI thấy thiếu `maxLength` nên kết luận "không có oracle", bỏ qua oracle FR-02 và A7 |
+| EXT-008 | quan sát | JWT không có `exp` | Làm theo A13 |
+
+## Giới hạn
+- Nhãn và lý do audit là nháp AI. Một số nhãn mang tính phán đoán: ví dụ 001 xếp INVALID thay vì INCOMPLETE, 002 xếp VALID dù case gộp 2 yếu tố.
+- **Đề §6.3 yêu cầu case "tự thêm".** Cả 8 case mở rộng hiện do AI viết theo prompt. SV nên duyệt, sửa và tốt nhất là tự thêm ít nhất một case.
+- **Expected không lấy theo hành vi SUT.** Vì vậy các case lockout dự kiến Fail: SUT khóa từ lần sai thứ 2 và khóa khoảng 180 s, đây là bug candidate.
+- Collection hiện tại vẫn sinh từ `openapi.yaml` 0.2.0, cần sinh lại ở bước sau.
+- **Chuỗi trạng thái ngắn trong log không khớp nguyên văn hoàn toàn.** Tôi chép tay sau lượt làm việc, nên có thể lệch vài chữ so với lúc hiển thị.
+
+## Việc của SV (`review/p03-student-checklist.md`)
+- (a) Duyệt nhãn của 9 case đã sửa, phần AC, các sửa OpenAPI E1/E2, 34 case VALID, và quyết định gate/quan sát.
+- (b) Duyệt 8 case mở rộng; nên tự thêm ít nhất một case.
+- (c) Viết lại phần "vì sao AI bỏ sót" theo lời mình.
+- (d) Các mục còn mở từ P01.
+
+## Log
+`EXEC-P03-001`, trạng thái partial.
+
+Dừng sau P03.
+
+```
+
