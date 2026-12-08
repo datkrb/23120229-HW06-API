@@ -1,13 +1,13 @@
 # HW06 — Working context
 
-Cập nhật bởi chat thực hiện B sau P05, 2026-12-08 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+Cập nhật bởi chat thực hiện B sau P06, 2026-12-08 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
 
 ## Vai trò hai chat
 
 - Chế độ: thực hiện (two-chat workflow, skill `software-testing-ai-first`).
 - Chat A (phân tích/điều phối): Claude Code session `local_77d4195b-04cf-4afc-87f2-4042d3e1ee61`. Tài liệu của A: `docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/` — **chưa commit, A quyết định**.
 - Chat B (thực hiện, chat này): Claude Code, model Opus 5.5; ID theo `docs/prompt-plan.md` của A là `local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642` (hw06-exec) — B chưa tự xác minh ID. Log B: `ai-log/execution/chat-b/`.
-- Prompt cuối đã nhận/hoàn thành: **P05 thực thi Newman (collection đầy đủ, data-driven, 2 run chính thức, triage, bug candidate)** — completed (chờ A đối soát). P00–P04 đã được A chấp nhận.
+- Prompt cuối đã nhận/hoàn thành: **P06 CI/CD (GitHub Actions + collection CI) + P07 generator (pseudocode, brief sơ đồ, skill)** — completed (chờ A đối soát và push C1→C2→C3). P00–P05 đã được A chấp nhận.
 
 ## Đề, quy định, đặc tả
 
@@ -32,11 +32,12 @@ Cập nhật bởi chat thực hiện B sau P05, 2026-12-08 (Asia/Saigon). Hỗ 
 | P03 API 1 audit + sửa + extend | completed (chờ A đối soát) | `audit/api1-login-audit.md` (VALID 34, INVALID 2, INCOMPLETE 7; gate 41/quan sát 2); OpenAPI E1/E2 (`openapi-audit.md` §E, `evidence/setup/check-openapi-p03.txt`); `testcases/api1-login.cases.json/.md` (51 case: ai 34, ai-fixed 9, extended 8; dropped 0); `testcases/api1-login-extend-why-missed.md`; `review/p03-student-checklist.md` |
 | P04 API 2 + API 3 bản AI đầu, audit, sửa, extend | completed (chờ A đối soát) | API 2: `ai-draft/api2-cancel/` (43 case, 11 quan sát), `audit/api2-cancel-audit.md` (VALID 37/INVALID 1/INCOMPLETE 5), `testcases/api2-cancel.cases.json/.md` (49 case: ai 37, ai-fixed 6, extended 6; gate 39; dropped 1), `api2-cancel-extend-why-missed.md`. API 3: `ai-draft/api3-admin-status/` (70 case, 4 quan sát, đủ 25 cặp), `audit/api3-admin-status-audit.md` (VALID 66/INVALID 0/INCOMPLETE 4), `testcases/api3-admin-status.cases.json/.md` (75 case: ai 66, ai-fixed 4, extended 5; gate 71), `api3-admin-status-extend-why-missed.md`. OpenAPI F1/F2 0.4.1 (`openapi-audit.md` §F, `evidence/setup/check-openapi-p04-api{2,3}.txt`); `review/p04-student-checklist.md` |
 | P05 thực thi Newman | completed (chờ A đối soát) | collection sinh từ case JSON (`postman/HW06-23120229.postman_collection.json`, 174 case: API1 51, API2 48, API3 75; 436 request; `postman/case-map.md`), data-driven `postman/data/*.json` (7 nhóm, 55 iteration), 2 run chính thức `reports/newman/p05-run{1,2}-20261208-1605.*` (giống nhau; pass 102, fail 59, observed 13, blocked 0; 1045 request/run, 100% `X-Student-Id`), DD `reports/newman/p05-dd-*`, triage `results/execution-summary.md` + `.json` (0 test error; 102 case gate pass cả 2 run cho CI), `bugs/bug-candidates.md` (BC-01…BC-11) + `evidence/p05/bug-repro-20261208.json`, `postman/features.md`, `review/p05-student-checklist.md` |
+| P06 CI + generator | completed (chờ A push) | `.github/workflows/newman-ci.yml`; `ci/ci-cases.txt` (102 ID) + `postman/HW06-23120229.ci.postman_collection.json` (sinh từ generator, folder case giống hệt bản đầy đủ); `ci/ci-report.md` (khung, link/ảnh chờ push); local `_tools/HW06/work/p06/` (C1 0 fail; C2 đúng 1 case fail API2-AI-003); `generator/pseudocode.md`, `generator/diagram-brief.md` (SV vẽ `diagram.png`); `skills/api-test-generation-postman/`; prepush scan `_tools/HW06/work/p06/prepush-scan.md`; quyết định P05 của A ghi vào `results/execution-summary.md` §9, `bugs/bug-candidates.md` BC-11 |
 
 
 ## Hạ tầng
 
-- Repo bài nộp: `D:/KI7/testing/HW06` (git local, branch `main`, chưa có remote). `.gitignore`: `node_modules/`, scratch/tmp; không ignore report Newman.
+- Repo bài nộp: `D:/KI7/testing/HW06` (git local, branch `main`); repo public `datkrb/23120229-HW06-API` do chat A tạo/push (B không thêm remote, không push). Tác giả commit dùng email cá nhân SV → xem prepush scan. `.gitignore`: `node_modules/`, scratch/tmp; không ignore report Newman.
 - SUT: reset bằng `powershell -NoProfile -ExecutionPolicy Bypass -File _tools/HW06/reset_sut.ps1 -Log <log>` (stop → start → chờ :3000 → kiểm 5 sản phẩm; tệp UTF-8 có BOM cho PowerShell 5.1). Lần reset cuối 2026-12-03 ~10:44 trước smoke P01; DB hiện chứa dữ liệu smoke + negative self-test → reset trước run chính thức.
 - Git SUT đọc bằng `git -c safe.directory=D:/KI7/testing/eshop-sut …` (repo owner khác; không đổi config global). Baseline trước/sau P00: `_tools/HW06/work/sut-baseline/{before,after}.txt` — giống nhau (HEAD `85af3ba`; thay đổi có sẵn từ trước: `backend/database.sqlite`, `frontend-mobile/App.js`; untracked `.gitignore`, `LOCAL_SETUP.md`, `start.ps1`, `stop.ps1`). Hash `server.js`, `database.js`, `App.js` không đổi.
 - Script `_tools/HW06/`: `extract_pdf_pages.py` (text PDF theo trang), `probe_contract.py` (probe 3 API + precondition, che JWT), `recheck_canceled_final.py`, `recheck_canceled_final2.py` (kiểm lại canceled là final), `jwt_claims.py` (in claim JWT), `check_openapi.js` (parse YAML bằng `yaml` 2.8.2 có sẵn ở npm global + kiểm `$ref`); P01: `probe_lockout.py`, `reset_sut.ps1`, `build_collection.js` (sinh collection/env/data template từ `openapi.yaml`; `--negative-selftest` sinh bản tạm có ca âm), `newman_report_check.js` (đọc JSON report: header coverage, host, assertion); P02: `subagent_step_extract.py` (trích prompt/output/tool_use một lượt từ transcript subagent), `build_ai_draft_step.py` (ghép `ai-draft/.../stepN-*.md`, kiểm prompt gửi = prompt nhận), `ai_draft_table_to_json.py` (bảng case Markdown → JSON, kiểm cột/ID); P03: `build_api1_p03.py --stage audit|fixed|extended` (dữ liệu audit/sửa/extend API 1 → audit md, cases json/md, why-missed). Prompt đã gửi lưu `_tools/HW06/work/p02/stepN.prompt.txt`. Output tạm `_tools/HW06/work/` (`api-probe/`, `newman-smoke/`, `sut-baseline/`, `sources/`).
@@ -75,9 +76,13 @@ Cập nhật bởi chat thực hiện B sau P05, 2026-12-08 (Asia/Saigon). Hỗ 
 - Checklist P01 `review/p01-student-checklist.md`: duyệt giả định A1–A15, import collection + chụp Postman Console, quyết định Postman cloud.
 - Ảnh console pre-request `X-Student-Id` (đề §11), sơ đồ generator tự vẽ (§7), review audit, critique, điểm tự đánh giá, chữ ký disclosure.
 
+## P06 — ghi chú kỹ thuật
+
+- Generator `build_collection.js` đọc `HW06/ci/ci-cases.txt` (một ID một dòng, `#` là chú thích) → `postman/HW06-23120229.ci.postman_collection.json` = `00 Setup` + đúng các case đó + `99 Report`; báo lỗi nếu ID trùng/lạ. Sinh lại bộ đầy đủ không đổi byte.
+- Local CI: `_tools/HW06/run_p06_ci_local.ps1 -Tag <c1|c2>` (reset SUT → Newman CI → kiểm header). Bộ CI chạy ~72 s (không có case chờ khóa).
+- Workflow pin SUT `85af3ba`; không secret; artifact `newman-report-<run>`; `actionlint` không có trên máy → chỉ parse YAML.
+- Quyết định A cho P05 (2026-12-08): C11 giữ quan sát; API3-EXT-002 chung C10; API1-AI-013 giữ 400 (A15); JSON `.json.gz` chấp nhận.
+
 ## Bước kế tiếp (đề xuất, A quyết định)
 
-- P06 (CI): chọn tập từ 102 case gate pass cả 2 run (`results/execution-summary.md` §7); collection chạy trọn ~5 phút do case lockout. P08: kiểm trùng BC-01…BC-11 với `datkrb/SUT_Issue` (BC-02 ≈ #44).
-- (Cũ, trước P05) P05 (đề xuất): đưa 3 bộ case vào collection từ `testcases/*.cases.json` (gate: API 1 46, API 2 39, API 3 71) — sinh lại collection vì `openapi.yaml` đã đổi (0.4.1). Fixture đơn: checkout đủ `total_amount`; FX-C/S/D/X qua API 3 bằng `{{adminToken}}`; BLOCKED khi pre-check sai. Chạy: reset SUT trước; case lockout mỗi case một user (SUT khóa ≈180 s); SQLi (`DROP TABLE`) chạy cuối rồi reset; không gửi mật khẩu sai cho tài khoản seed.
-- Script P04: `_tools/HW06/cases_pipeline.py` (phần chung audit/sửa/extend), `build_api{1_p03,2_p04,3_p04}.py --stage audit|fixed|extended`, `make_assumptions_extract.py`, `make_p04_checklist.py`; prompt subagent `_tools/HW06/work/p04/api{2,3}/step*.prompt.txt`.
-- Lưu ý cô lập (P02/P04): subagent đọc bản trích §B không cột probe; `openapi.yaml` comment đầu tệp gợi ý login lộ password (rò rỉ nhỏ, `ai-draft/api1-login/README.md`).
+- Chat A push từng commit C1 → C2 → C3 (chờ Actions xong mỗi lần); B điền link run + chụp trang Actions vào `ci/ci-report.md`, commit AI log `EXEC-P06-001`. Quyết định trước push: email tác giả commit, JWT trong report Newman gốc. P08: kiểm trùng BC-01…BC-11 với `datkrb/SUT_Issue` (BC-02 ≈ #44).

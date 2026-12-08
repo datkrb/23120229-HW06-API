@@ -1,6 +1,6 @@
 # Tính năng Postman/Newman đã dùng — HW06 (SV 23120229)
 
-Soạn bởi chat thực hiện B (AI) ở P05, 2026-12-08. Đề §6 (dùng càng nhiều càng tốt) và §14 (nộp danh sách). Cột "Bằng chứng" trỏ tới tệp trong repo; tính năng cloud chưa dùng, **chờ SV quyết định** (cần SV đăng nhập Postman, chat B không đăng nhập).
+Soạn bởi chat thực hiện B (AI) ở P05, 2026-12-08; P06 thêm dòng 22–24 (CI). Đề §6 (dùng càng nhiều càng tốt) và §14 (nộp danh sách). Cột "Bằng chứng" trỏ tới tệp trong repo; tính năng cloud chưa dùng, **chờ SV quyết định** (cần SV đăng nhập Postman, chat B không đăng nhập).
 
 | # | Tính năng | Dùng ở đâu | Bằng chứng |
 |---|---|---|---|
@@ -25,4 +25,6 @@ Soạn bởi chat thực hiện B (AI) ở P05, 2026-12-08. Đề §6 (dùng cà
 | 19 | Workspace (cloud) | — | **chờ SV quyết định** |
 | 20 | Monitor (cloud) | — | **chờ SV quyết định** (SUT chạy localhost, monitor cloud không gọi tới được nếu không public) |
 | 21 | Mock server (cloud) | — | **chờ SV quyết định** |
-| 22 | CI (Newman trên GitHub Actions) | — | P06 (chat A) |
+| 22 | CI: Newman trên GitHub Actions | `.github/workflows/newman-ci.yml` (push + workflow_dispatch): dựng SUT `ttbhanh/eshop-sut@85af3ba` trong runner, chạy collection CI 102 case (`postman/HW06-23120229.ci.postman_collection.json`, sinh từ `ci/ci-cases.txt`), job đỏ khi có assertion fail | `ci/ci-report.md`; run Actions **[CHỜ A PUSH]** |
+| 23 | Reporter `junit` (JUnit XML cho CI) + upload artifact | CI xuất `reports/ci/newman-ci.xml` cùng html/json/log backend, upload `newman-report-<run>` với `if: always()` | workflow; artifact Actions **[CHỜ A PUSH]**; local `reports/newman/p05-*.xml` |
+| 24 | Tập con collection cho regression (sinh tự động) | Generator lấy nguyên folder case theo danh sách ID → collection CI cùng assertion với bản đầy đủ | `_tools/HW06/build_collection.js`; `ci/ci-cases.txt` |
