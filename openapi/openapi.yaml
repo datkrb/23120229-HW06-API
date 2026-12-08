@@ -10,7 +10,7 @@
 openapi: 3.0.3
 info:
   title: EShop API (subset for HW06) — audited
-  version: 0.3.0-audited
+  version: 0.4.0-audited
   description: |
     Bản sửa sau audit của `openapi.ai-draft.yaml`. Phạm vi: API 1 `POST /api/login` (FR-02),
     API 2 `PUT /api/orders/{id}/cancel` (FR-10, FR-11), API 3 `PUT /api/admin/orders/{id}/status`
@@ -254,8 +254,20 @@ paths:
         '400':
           $ref: '#/components/responses/InvalidTransition400'
         '401': {$ref: '#/components/responses/Unauthorized401'}
+        '403':
+          description: "Đơn thuộc user khác — mã thay thế được chấp nhận của 404 (A4). Sửa P04 (U-01 audit API 2)"
+          x-assumption: [A4, A2]
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
         '404':
           $ref: '#/components/responses/NotFoundOrNotOwner404'
+        '409':
+          description: "Chuyển trạng thái không hợp lệ — mã thay thế được chấp nhận của 400 (A9). Sửa P04 (U-01 audit API 2)"
+          x-assumption: [A9, A2]
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
       x-assumption-notes:
         A12: "Admin gọi endpoint này trên đơn người khác: chưa là oracle"
   /api/admin/orders:

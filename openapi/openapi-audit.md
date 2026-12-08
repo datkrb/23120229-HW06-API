@@ -87,6 +87,16 @@ Hai lệch giữa `openapi.yaml` và giả định đã được SV chấp nhậ
 
 `info.version` 0.2.0 → 0.3.0. Collection Postman sinh từ bản cũ — sinh lại ở P05.
 
+## F. Sửa sau P04 (audit test case API 2) — 2026-12-08
+
+Lệch giữa `openapi.yaml` và giả định đã chấp nhận, phát hiện khi audit bản AI đầu API 2 (`audit/api2-cancel-audit.md` §2; `ai-draft/api2-cancel/step4-schema.md` U-01). Sửa theo A4/A9, không hỏi lại SV:
+
+| # | Phần tử | Trước | Sau | Căn cứ |
+|---|---|---|---|---|
+| F1 (API 2 U-01) | `PUT /api/orders/{id}/cancel` responses | chỉ 200/400/401/404 | thêm `403` (đơn của user khác, thay 404) và `409` (chuyển không hợp lệ, thay 400), cả hai `ErrorResponse` | A4: "404 (chấp nhận 403)"; A9: "400 (chấp nhận 409)" |
+
+`info.version` 0.3.0 → 0.4.0. Collection Postman sinh lại ở P05.
+
 ## C. Lệch implementation so với spec/SRS (bug candidate — không sửa OpenAPI)
 
 Chi tiết + ID probe ở `evidence/setup/api-contract.md` §6, §7, §8. Chưa kiểm trùng issue, chưa xác nhận bằng test case chính thức.
