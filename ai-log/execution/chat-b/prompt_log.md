@@ -674,3 +674,244 @@ Dừng sau P03.
 
 ```
 
+
+## EXEC-P04-001
+
+```text
+{
+  "id": "EXEC-P04-001",
+  "tool": "Claude Code (desktop app, Code tab) — chat thực hiện B",
+  "model": "claude-opus-5-5 (Opus 5.5)",
+  "occurred_at": "2026-12-08T12:09:49+07:00",
+  "timestamp_source": "observed",
+  "source": "Phiên Claude Code chat B. Prompt nhận qua tin nhắn cross-session từ chat A (local_77d4195b-04cf-4afc-87f2-4042d3e1ee61, tên 'HW06'), do AI điều phối soạn; output = thông điệp B hiển thị trong lượt + checkpoint. Bắt đầu 12:09:49 +07:00, kết thúc ~12:36 +07:00. Dùng 2 subagent general-purpose cô lập (API 2: a9d10bc54210771c0, API 3: ae44bea0dbc7b32b0); prompt/output từng bước của subagent lưu nguyên văn ở ai-draft/api2-cancel/step*.md và ai-draft/api3-admin-status/step*.md (kiểm tự động prompt gửi = prompt nhận).",
+  "capture_status": "partial",
+  "missing": [
+    "Prompt lưu theo nội dung tin nhắn chat A; phần bao do app thêm (thẻ cross-session-message, ghi chú quyền) không lưu.",
+    "Ngữ cảnh chat B được tóm tắt giữa lượt (context compaction) khi API 2 ở bước 4: các dòng trạng thái trước thời điểm đó không còn nguyên văn và không có trong output.",
+    "Không lưu transcript lời gọi công cụ của chat B; dữ liệu audit/sửa/extend nằm nguyên trong `_tools/HW06/build_api2_p04.py`, `build_api3_p04.py`. Transcript subagent ở thư mục dự án Claude Code của máy (không sao chép).",
+    "Các dòng trạng thái ngắn được chép lại sau lượt, có thể lệch vài chữ.",
+    "Suy luận nội bộ của model không ghi."
+  ],
+  "artifact_paths": [
+    "HW06/ai-draft/api2-cancel/",
+    "HW06/ai-draft/api3-admin-status/",
+    "HW06/audit/api2-cancel-audit.md",
+    "HW06/audit/api3-admin-status-audit.md",
+    "HW06/testcases/api2-cancel.cases.json",
+    "HW06/testcases/api2-cancel.cases.md",
+    "HW06/testcases/api2-cancel-extend-why-missed.md",
+    "HW06/testcases/api3-admin-status.cases.json",
+    "HW06/testcases/api3-admin-status.cases.md",
+    "HW06/testcases/api3-admin-status-extend-why-missed.md",
+    "HW06/openapi/openapi.yaml",
+    "HW06/openapi/openapi-audit.md (§F)",
+    "HW06/openapi/README.md",
+    "HW06/evidence/setup/check-openapi-p04-api2.txt",
+    "HW06/evidence/setup/check-openapi-p04-api3.txt",
+    "HW06/review/p04-student-checklist.md",
+    "HW06/submission-manifest.md",
+    "HW06/working-context.md",
+    "_tools/HW06/cases_pipeline.py",
+    "_tools/HW06/build_api1_p03.py (refactor)",
+    "_tools/HW06/build_api2_p04.py",
+    "_tools/HW06/build_api3_p04.py",
+    "_tools/HW06/make_assumptions_extract.py",
+    "_tools/HW06/make_p04_checklist.py",
+    "_tools/HW06/build_ai_draft_step.py (tổng quát hóa)",
+    "_tools/HW06/work/p04/"
+  ],
+  "redactions": [
+    "Không có token thật; mật khẩu xuất hiện là tài khoản mặc định công khai trong SRS §1 và giá trị test ví dụ."
+  ],
+  "chat_role": "execution",
+  "thread_id": "local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642 (theo docs/prompt-plan.md của A; B chưa tự xác minh)",
+  "prompt_origin": "AI điều phối (Claude Code chat A) soạn và gửi qua tin nhắn cross-session",
+  "recorded_at": "2026-12-08T12:35:34+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. HW06 — bước P04 (tiếp nối P03, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P04-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P03 và chấp nhận (commit `15d6fa6…9d16701`; audit 34 VALID / 2 INVALID / 7 INCOMPLETE; 51 case = 43 AI + 8 EXT; `ai-draft/` không đổi; SUT không đổi). Nhãn API 1 vẫn chờ SV duyệt — không chặn bước này.
+
+Bước này (P04 — **API 2 `PUT /api/orders/:id/cancel` (Pool B, FR-10/FR-11) và API 3 `PUT /api/admin/orders/:id/status` (Pool C, FR-18/FR-10/FR-12)**: sinh bản AI đầu → audit → bản sửa → extend, làm lần lượt **API 2 xong rồi API 3**; chưa chạy test, chưa thêm vào collection). Tái dùng quy trình và script P02/P03 (`build_ai_draft_step.py`, `subagent_step_extract.py`, `ai_draft_table_to_json.py`, `build_api1_p03.py` → tổng quát hóa nếu cần, không nhân bản).
+
+1. **Sinh bản AI đầu (mỗi API một subagent ngữ cảnh trắng mới, không dùng lại subagent API 1):**
+   - Cô lập như P02. Được đọc: `eshop-sut/api_specification.md`, `eshop-sut/README.md` (cả tệp: FR-10, FR-11, FR-12, FR-18, SEC-01…07 và mục tài khoản mặc định), `HW06/openapi/openapi.yaml` (bản hiện tại), bản trích giả định A1–A15 đã chấp nhận **bỏ cột probe** (sinh lại từ `openapi-audit.md` hiện tại nếu đã đổi), `HW06/docs/slide-notes.md`. Cấm như P02 (mã SUT, `api-contract.md`, `_tools/HW06/work/`, probe/Newman, HW05, collection, **và toàn bộ tệp API 1** trong `ai-draft/`, `audit/`, `testcases/`). Liệt kê tệp đã đọc ở cuối mỗi bước.
+   - 5 bước, mỗi bước một prompt riêng, input bước sau = output bước trước: (1) tham số + partition (`:id`: số hợp lệ của mình/của người khác/không tồn tại/A5; header `Authorization`; body — API 3: `status` trong/ngoài miền, hoa/thường, thiếu, sai kiểu); (2) mô hình trạng thái FR-10 — API 2: 5 trạng thái nguồn × hành động hủy của user; API 3: bảng đủ 5×5 nguồn→đích (hợp lệ/không hợp lệ, trạng thái kết thúc, A9–A11), kèm read-back trạng thái sau mỗi chuyển; (3) security SEC-01…07 + OWASP API Top 10 (API 2: BOLA/IDOR hủy đơn người khác A4, thiếu/sai token A3/A13; API 3: user thường gọi API admin FR-12/SEC-03 A3, BFLA, admin dùng endpoint hủy của user A12); (4) schema/contract response từ `openapi.yaml`; (5) gộp bảng ≥35 case, 10 cột như P02, ID `API2-AI-…`/`API3-AI-…`.
+   - **Sửa lỗi thiết kế prompt đã phát hiện ở P03:** prompt bước 5 không được yêu cầu loại ý tưởng chưa có oracle; thay vào đó cho phép đưa vào dưới dạng "case quan sát" có đánh dấu, hoặc liệt kê ở mục "Không đưa vào bảng" kèm lý do. Ghi thay đổi này trong log và trong `ai-draft/README.md`.
+   - Precondition đưa đơn tới trạng thái nguồn dùng chính API 3: mỗi case phải ghi cách tạo đơn riêng (user riêng nếu cần) và quy tắc **blocked** khi fixture không đạt trạng thái mong muốn (không tính pass/fail).
+   - Lưu nguyên văn `ai-draft/api2-cancel/`, `ai-draft/api3-admin-status/` (step1…step5, `apiN-ai-draft.json`, `coverage-check.md` như P02 — chỉ khoảng trống, không gán nhãn). Nếu bước 5 <35 case/sai định dạng: tối đa một prompt bổ sung.
+
+2. **Audit + bản sửa** như P03: `audit/api2-cancel-audit.md`, `audit/api3-admin-status-audit.md` (đủ dòng, nhãn nháp VALID/INVALID/INCOMPLETE, lý do, nguồn, hành động sửa, thống kê); `testcases/api2-cancel.cases.json` (+`.md`), `testcases/api3-admin-status.cases.json` (+`.md`) cùng 14 trường như API 1, giữ ID gốc, không xóa case bỏ. Áp các quy ước đã chốt ở P03 (`msgOf` cho `error`/`message`, fixture/blocked, mỗi case trạng thái một đơn riêng). Oracle theo FR-10/FR-18/FR-12 + A#; lệch với implementation (vd. 6.7–6.10 trong `api-contract.md`) là bug candidate, không hạ oracle. Nếu thấy OpenAPI cần sửa theo A# đã chấp nhận: commit `docs(openapi): …` riêng.
+
+3. **Extend ≥5 case mỗi API** (`API2-EXT-…`, `API3-EXT-…`, `source: extended`), ưu tiên security và state, từ khoảng trống thật của `coverage-check.md`; được tham khảo `api-contract.md` để chọn rủi ro, expected **không** theo hành vi SUT; case không có oracle → `gate: false`. Gợi ý (không bắt buộc): hủy lặp lại cùng đơn/đồng thời; hủy rồi admin chuyển tiếp; read-back qua `GET /api/orders/:id` và `GET /api/admin/orders`; token user đã bị xóa / token role giả mạo (đổi payload, chữ ký sai); id rất lớn/âm/chuỗi SQLi ở path; chuyển trạng thái nhảy cóc (pending→shipping/delivered); same-state; body có trường thừa (`user_id`, `total_amount`) — mass assignment. Mỗi API một bảng "vì sao AI bỏ sót" trung thực: `testcases/api2-cancel-extend-why-missed.md`, `testcases/api3-admin-status-extend-why-missed.md`.
+
+4. **Checklist SV** `review/p04-student-checklist.md`: duyệt nhãn audit (ít nhất INVALID/INCOMPLETE và gate/quan sát), duyệt case extend, viết lại "vì sao AI bỏ sót" theo lời mình — cho cả API 2 và API 3.
+
+5. Cập nhật `working-context.md`, `submission-manifest.md`. Commit từng bước, mỗi API riêng: `feat(api2): ai generated test cases (draft)`, `test(api2): audit ai draft`, `test(api2): corrected cases`, `test(api2): extended cases`, rồi tương tự `api3`.
+
+Không: chạy case với SUT, sửa `ai-draft/` sau khi đã lưu, thêm request vào collection, push, đăng issue, sửa SUT, cài gói mới.
+
+Tiêu chí kiểm tra: mỗi API ≥35 case AI qua 5 prompt riêng, lưu nguyên văn, subagent mới và chỉ đọc tệp được phép; API 3 phủ đủ 25 cặp nguồn→đích (có case hoặc lý do); audit đủ dòng có nhãn + nguồn; bản sửa đủ 14 trường; ≥5 extend/API có "vì sao AI bỏ sót"; checklist SV; `ai-draft/api1-login` không đổi; commit từng bước.
+AI log: thêm `EXEC-P04-001`… (prompt nguyên văn này, output nguyên văn của bạn; prompt/output subagent tham chiếu tệp trong `ai-draft/`), thời gian thật Asia/Saigon, `partial` + `missing` nếu thiếu.
+Checkpoint: tệp tạo/sửa, mỗi API: số case AI theo kỹ thuật, nhãn audit, số case sau sửa (gate/quan sát), danh sách extend + lý do bỏ sót tóm tắt; xác nhận cô lập; giới hạn, việc của SV, log ID, commit hash. Dừng sau P04.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+[Các dòng trạng thái ngắn hiển thị trong lượt, theo thứ tự — chép lại sau lượt; các dòng trước khi ngữ cảnh được tóm tắt không còn nguyên văn]
+- Đã lưu bước 3 API 2, bước 4 đang chạy. Subagent API 3 vẫn đang ở bước 1.
+- Đã lưu bước 4 của API 2 và bước 1 của API 3. Prompt bước 5 đã gửi cho subagent API 2, prompt bước 2 đã gửi cho subagent API 3, và cả hai đang chạy. Subagent API 3 vẫn được khởi động khi API 2 chưa xong, tức là hai bên đang chạy song song. Commit vẫn sẽ theo thứ tự API 2 trước rồi API 3, và tôi sẽ ghi việc chạy song song này vào AI log và checkpoint.
+- Đã lưu bước 2 của API 3 (bảng 5×5 có đủ 25 cặp: 5 hợp lệ, 20 không hợp lệ) và đã gửi prompt bước 3. API 2 vẫn đang chạy bước 5.
+- Đã lưu bước 3 của API 3 (ma trận security) và đã gửi prompt bước 4. Subagent API 2 vẫn chưa trả kết quả bước 5.
+- Đang viết `coverage-check` cho API 2, sau đó commit bản nháp. API 3 đang chạy bước 4.
+- Đang chuẩn bị script audit cho API 2, dựa trên khung của API 1. Bản nháp API 2 đã commit ở `823c12a`. API 3 đang chạy bước 5.
+- Đang chuẩn bị audit và sửa OpenAPI cho API 2. Ở API 2, OpenAPI chưa khai báo 403 (A4) và 409 (A9).
+- Đang viết `build_api2_p04.py`, gồm nhãn audit nháp cho 43 case và 6 case extend.
+- Bước 5 của API 3 đã trả về 70 case. Tôi lưu bước này và chuyển sang JSON trước, rồi chạy audit cho API 2.
+- Thống kê nguồn bị sai: 8 case quan sát mà AI viết sao giữ vậy đang bị gắn `ai-fixed`. Tôi sửa quy tắc trong pipeline rồi kiểm lại xem API 1 sinh ra có còn giống hệt không.
+- Đã xong cả 4 bước của API 2 (6 commit). Bây giờ làm API 3: đã lưu đủ 5 bước, tổng 70 case. Đang kiểm FR-08 để đặt oracle cho việc kiểm tra `total_amount`.
+- Đã commit bản nháp API 3 (`46a8762`), có đủ 25 cặp trạng thái. Đang viết script audit cho API 3.
+- Đã commit xong toàn bộ API 3, và `ai-draft/api1-login` không đổi so với cuối P03. Còn lại: checklist P04, cập nhật working-context và manifest, AI log và checkpoint.
+- Checklist và manifest đã xong. Đang cập nhật `working-context`, sau đó ghi AI log P04.
+- Đang ghi AI log `EXEC-P04-001` (record JSON và append vào prompt log), sau đó commit.
+
+[Thông điệp checkpoint cuối lượt — nguyên văn ở EXEC-P04-001.checkpoint.md]
+
+**P04 xong: API 2 và API 3 đã qua đủ 4 bước (bản AI đầu, audit, bản sửa, extend).**
+
+- Số case sau P04: API 2 có 49 case (39 gate), API 3 có 75 case (71 gate).
+- Commit từ `823c12a` đến `4a20dba` (14 commit), log ở commit cuối.
+- `ai-draft/api1-login` không đổi: `git diff 9d16701` rỗng.
+- Chưa chạy SUT, chưa đụng collection, chưa push.
+
+## Tệp tạo/sửa
+
+**API 2 `PUT /api/orders/:id/cancel`**
+- `ai-draft/api2-cancel/`:
+  - README, `inputs/assumptions-accepted.md`
+  - step1–5 nguyên văn
+  - `api2-ai-draft.json`: 43 case `API2-AI-001…043`, trong đó 11 case `[Quan sát]`
+  - `coverage-check.md`
+- `audit/api2-cancel-audit.md`
+- `testcases/api2-cancel.cases.json` và `.md`
+- `testcases/api2-cancel-extend-why-missed.md`
+
+**API 3 `PUT /api/admin/orders/:id/status`**
+- `ai-draft/api3-admin-status/`: cùng cấu trúc với API 2, 70 case `API3-AI-001…070`, trong đó 4 case `[Quan sát]`
+- `audit/api3-admin-status-audit.md`, có §2 là bảng 25 cặp
+- `testcases/api3-admin-status.cases.json` và `.md`
+- `testcases/api3-admin-status-extend-why-missed.md`
+
+**OpenAPI** (0.3.0 → 0.4.1)
+- F1: thêm 403/409 cho cancel (A4/A9).
+- F2: thêm 409 cho admin status (A9).
+- Ghi chép ở `openapi-audit.md` §F và `openapi/README.md`. Kết quả kiểm: `evidence/setup/check-openapi-p04-api{2,3}.txt` (66 `$ref`, 0 hỏng).
+
+**Tài liệu khác**
+- `review/p04-student-checklist.md`.
+- `submission-manifest.md`: cập nhật M03, M07, M08, M09, M29.
+- `working-context.md`.
+
+**Script** (`_tools/`)
+- `cases_pipeline.py`: phần chung để sinh audit, bản sửa và extend. `build_api1_p03.py` đã chuyển sang dùng file này; chạy lại API 1 cho kết quả giống hệt.
+- `build_api2_p04.py`, `build_api3_p04.py`, `make_assumptions_extract.py`, `make_p04_checklist.py`.
+- Prompt của subagent ở `work/p04/api{2,3}/step*.prompt.txt`.
+
+## Bản AI đầu
+
+| | API 2 | API 3 |
+|---|---|---|
+| Subagent | riêng, cô lập | riêng, cô lập |
+| Tệp đã đọc (theo transcript) | 5 tệp được phép, chỉ ở bước 1 | như API 2 |
+| Số case | 43 (11 quan sát) | 70 (4 quan sát) |
+| Định dạng | 10 cột, không trùng/thiếu ID, không cần step5b | như API 2 |
+
+- **25 cặp nguồn → đích của API 3:** đủ 25/25, case 001–025, mỗi cặp một đơn riêng. Phân bổ:
+  - 5 cặp hợp lệ trả 200.
+  - 3 cặp trùng trạng thái chỉ nhận 400 (A11).
+  - 17 cặp còn lại nhận 400 hoặc 409.
+- **Prompt bước 5 đổi so với API 1:** cho phép case `[Quan sát]` hoặc liệt kê ở mục "Không đưa vào bảng". Thay đổi này có ghi trong README của từng API.
+
+## Thống kê nhãn audit (nháp AI, SV quyết định)
+
+| | VALID | INVALID | INCOMPLETE |
+|---|---|---|---|
+| API 2 (43 case) | 37 | 1 (026, bỏ) | 5 (007, 008, 011, 019, 027) |
+| API 3 (70 case) | 66 | 0 | 4 (015, 030, 061, 065) |
+
+**Sửa toàn cục**
+- API 2: fixture checkout phải gửi đủ `total_amount` (theo spec §4.3).
+- API 3:
+  - Chốt C-02 áp cho mọi response; giữ C-06.
+  - Chuỗi PATH: bước sau bước Fail ghi "Not run".
+  - Định nghĩa rõ cách viết tắt "Header như #001".
+
+**Nâng case quan sát lên gate** (vì oracle đã có trong A# hoặc FR)
+
+| API | Case | Căn cứ |
+|---|---|---|
+| API 2 | 011 | A4 |
+| API 2 | 019 | SEC-02, A3 |
+| API 2 | 027 | A1, A5 |
+| API 3 | 065 | A3 |
+| API 3 | phần `total_amount` của 061 | FR-08 |
+
+## Số case sau sửa
+
+| | ai | ai-fixed | dropped | extended | gate | quan sát/bỏ |
+|---|---|---|---|---|---|---|
+| API 2 | 37 | 6 | 1 | 6 | 39 | 10 |
+| API 3 | 66 | 4 | 0 | 5 | 71 | 4 |
+
+## Case mở rộng và lý do AI bỏ sót (tóm tắt)
+
+| ID | Gate | Nội dung | Vì sao AI bỏ sót |
+|---|---|---|---|
+| API2-EXT-001 | gate | Đơn của user khác ở `delivered`/`canceled` phải trả 404 (403) | AI gộp ba trạng thái không hủy được vào case quan sát 011 |
+| API2-EXT-002 | gate | Hủy một đơn không làm đổi đơn khác của cùng user | Fixture chỉ tạo một đơn mỗi user |
+| API2-EXT-003 | gate | User hủy đơn, sau đó admin đặt `delivered` → 400 | AI chọn đích "kề" làm đại diện. Chọn case này nhờ rủi ro 6.10 |
+| API2-EXT-004 | gate | Admin là chủ đơn, tự hủy đơn của mình → 200 | AI chỉ xét admin ở vai trò bên thứ ba (A12) |
+| API2-EXT-005 | quan sát | User hủy và admin đặt `shipping` cùng lúc | AI chỉ xét race của một tác nhân |
+| API2-EXT-006 | gate | `Authorization: Token <jwt>` → 401 | Biến thể bị rút gọn khi đi từ bước 1 sang bước 5 |
+| API3-EXT-001 | gate | Đơn `canceled` có lịch sử qua `confirmed`, đặt sang `delivered`/`shipping` | F-X chỉ dựng bằng P→X. Chọn case này nhờ rủi ro 6.10 |
+| API3-EXT-002 | gate | Token user thử cạnh S→D → 403, sau đó admin vẫn làm được | BFLA chỉ được thử ở ít cạnh |
+| API3-EXT-003 | gate | Chủ đơn hủy đơn `pending` qua API admin → 403 | AI không tách lớp "thao tác user vốn được phép ở API khác" |
+| API3-EXT-004 | gate | Body có `id` trỏ tới một đơn thật khác → đơn kia không đổi | Case 061 chỉ dùng id không tồn tại |
+| API3-EXT-005 | quan sát | `shipping` và `canceled` gửi cùng lúc từ `confirmed` | AI không xét xử lý đồng thời |
+
+## Giới hạn
+
+- **Nhãn audit, bản sửa và case mở rộng đều là nháp AI.** Đề §6.3 yêu cầu case "tự thêm", nên SV cần duyệt và tốt nhất tự thêm ít nhất một case.
+- **Subagent API 3 chạy song song với API 2.** API 3 được khởi động khi API 2 đang ở bước 4; hai subagent tách biệt. Các commit vẫn theo thứ tự: API 2 trước, API 3 sau.
+- **Commit `79189f7` (corrected cases API 2) ghi sai số đếm** "ai 33, ai-fixed 10". Lỗi do pipeline gắn `ai-fixed` cho cả các case quan sát giữ nguyên. Commit `6347118` đã sửa quy tắc này và số đúng là ai 37, ai-fixed 6. Đã chạy lại API 1, kết quả không đổi.
+- **Expected không lấy theo hành vi SUT.** Các case sau dự kiến Fail và là bug candidate, không hạ oracle:
+  - API 2: 003 (rủi ro 6.8).
+  - API 3: 024, 053, 056–058 và EXT-001…003 (rủi ro 6.9–6.11).
+- **Chưa kiểm schema bằng validator đầy đủ.** `check_openapi` chỉ parse YAML và kiểm `$ref`.
+- Các dòng trạng thái trong log được chép lại sau lượt làm việc.
+
+## Việc của SV (`review/p04-student-checklist.md`)
+
+- **(a), (c)** Duyệt nhãn audit API 2 và API 3: case INCOMPLETE/INVALID, case quan sát, bảng 25 cặp, câu hỏi về 409 cho 006/010/014.
+- **(b), (d)** Duyệt 11 case mở rộng.
+- **(e)** Đồng ý hay không với F1/F2 của OpenAPI; viết lại phần "vì sao AI bỏ sót"; ghi nhận điểm critique về prompt bước 5.
+- **(f)** Các mục còn mở từ P01 và P03.
+
+## Log
+
+`EXEC-P04-001` (partial).
+
+Dừng sau P04.
+
+```
+
