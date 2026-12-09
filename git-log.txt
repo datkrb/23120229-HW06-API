@@ -1,6 +1,77 @@
-# HW06 git log (git log --stat), 62 commit, HEAD 987f5ac7fe4dd5517ceccb6429ff5f12c00d2bdb
-# Xuất lúc 2026-12-09T09:40:01+07:00 bằng _tools/HW06/export_git_log.py
+# HW06 git log (git log --stat), 66 commit, HEAD 3241f87f9bd72e0248ba2d4b246d342e0d1df3e9
+# Xuất lúc 2026-12-09T09:45:42+07:00 bằng _tools/HW06/export_git_log.py
 
+commit 3241f87f9bd72e0248ba2d4b246d342e0d1df3e9
+Author: datkrb
+Date:   2026-12-09T09:45:03+07:00
+
+    docs(hw06): regenerate PDFs with published issue links and page screenshots
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ pdf/README.pdf      | Bin 173234 -> 175228 bytes
+ pdf/ai-audit.pdf    | Bin 173103 -> 173103 bytes
+ pdf/ai-critique.pdf | Bin 123959 -> 123959 bytes
+ pdf/bug-report.pdf  | Bin 511839 -> 2783426 bytes
+ pdf/ci-report.pdf   | Bin 177233 -> 177233 bytes
+ pdf/report.pdf      | Bin 253419 -> 266660 bytes
+ 6 files changed, 0 insertions(+), 0 deletions(-)
+commit 0167927ff66c055d8ddd3733169a0b4b7199b220
+Author: datkrb
+Date:   2026-12-09T09:44:40+07:00
+
+    docs(hw06): checklist, manifest and context after issue publication
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/final-student-checklist.md | 18 ++++++++----------
+ submission-manifest.md            |  4 ++--
+ working-context.md                |  9 +++++----
+ 3 files changed, 15 insertions(+), 16 deletions(-)
+commit 8b854d33fb4483767e63886d77efc14da9e77ebe
+Author: datkrb
+Date:   2026-12-09T09:44:10+07:00
+
+    docs(bugs): published issue links 47-56, issue page screenshots, receipts
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md                               |   4 +-
+ bugs/bug-report.md                      |  84 ++++++++---
+ bugs/issues/publication-receipts.json   | 256 ++++++++++++++++++++++++++++++++
+ evidence/issues/issue-47.png            | Bin 0 -> 314524 bytes
+ evidence/issues/issue-48.png            | Bin 0 -> 320698 bytes
+ evidence/issues/issue-49.png            | Bin 0 -> 296754 bytes
+ evidence/issues/issue-50.png            | Bin 0 -> 276565 bytes
+ evidence/issues/issue-51.png            | Bin 0 -> 253090 bytes
+ evidence/issues/issue-52.png            | Bin 0 -> 251567 bytes
+ evidence/issues/issue-53.png            | Bin 0 -> 246351 bytes
+ evidence/issues/issue-54.png            | Bin 0 -> 287649 bytes
+ evidence/issues/issue-55.png            | Bin 0 -> 288453 bytes
+ evidence/issues/issue-56.png            | Bin 0 -> 398961 bytes
+ evidence/issues/issues-screenshots.json | 156 +++++++++++++++++++
+ report.md                               |  27 ++--
+ testcases/23120229_HW06_testcases.xlsx  | Bin 47400 -> 47559 bytes
+ 16 files changed, 490 insertions(+), 37 deletions(-)
+commit 735610a1fb73f3ee445b69d4878b67ca4b55279d
+Author: datkrb
+Date:   2026-12-09T09:40:01+07:00
+
+    docs(hw06): P08 AI log (EXEC-P08-001) and git log
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P08-001.checkpoint.md |  116 +++
+ ai-log/execution/chat-b/EXEC-P08-001.prompt.txt    |   43 +
+ ai-log/execution/chat-b/EXEC-P08-001.record.json   |   44 +
+ ai-log/execution/chat-b/prompt_log.jsonl           |    1 +
+ ai-log/execution/chat-b/prompt_log.md              |  116 +++
+ git-log.txt                                        | 1008 ++++++++++++++++++++
+ 6 files changed, 1328 insertions(+)
 commit 987f5ac7fe4dd5517ceccb6429ff5f12c00d2bdb
 Author: datkrb
 Date:   2026-12-09T09:39:06+07:00

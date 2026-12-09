@@ -1,0 +1,11 @@
+Vai trò: Chat thực hiện. HW06 — bước P09 (tiếp nối P08, cùng quy ước, log `EXEC-P09-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P08 và chấp nhận; đã push `main` = `735610a` lên https://github.com/datkrb/23120229-HW06-API và chạy `_tools/HW06/publish_issues.py publish` (SV cho phép 2026-12-08): 10 issue mới trên `datkrb/SUT_Issue`, readback OK, receipts trong `_tools/HW06/work/p08/issues/`: BC-01 → #47, BC-03 → #48, BC-04 → #49, BC-05 → #50, BC-06 → #51, BC-07 → #52, BC-08 → #53, BC-09 → #54, BC-10 → #55, BC-11 → #56 (đăng 2026-12-09 09:41 +07:00). BC-02 trùng #44 (không đăng).
+
+Việc:
+1. Chạy `publish_issues.py verify`; điền số + link issue vào `bugs/bug-report.md` (cột Issue, mục trạng thái từng bug), `bugs/issues/publication-batch.json` (hoặc tệp receipts trong repo), `report.md`, `README.md`, Excel (cột issue), `submission-manifest.md`, `working-context.md`.
+2. Chụp headless trang từng issue công khai → `evidence/issues/issue-47.png` … `issue-56.png` (đề §6.5: ảnh mỗi issue), tham chiếu trong bug report/report.
+3. Sinh lại `git-log.txt`, PDF, Excel, ZIP xem trước `HW06-submission/23120229_HW06_AI_API_XXX.zip` + QA (link nội bộ duy nhất được phép hỏng là `generator/diagram.png` của SV). Cập nhật `review/final-student-checklist.md`: bỏ mục đã xong (issue), giữ đủ việc SV.
+4. Commit từng bước; không push (A push). Không sửa nội dung issue đã đăng.
+
+Checkpoint ngắn: tệp sửa, kết quả verify, số ảnh issue, ZIP (kích thước, số tệp, QA), danh sách việc SV còn lại (đầy đủ, theo thứ tự), commit hash. Dừng sau P09.

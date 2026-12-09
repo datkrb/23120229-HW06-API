@@ -1256,3 +1256,82 @@ Checkpoint: tệp tạo/sửa, kết quả kiểm trùng (bug mới / trùng #�
 
 ```
 
+
+## EXEC-P09-001
+
+```text
+{
+  "id": "EXEC-P09-001",
+  "tool": "Claude Code (desktop app, Code tab) — chat thực hiện B",
+  "model": "claude-opus-5-5 (Opus 5.5)",
+  "occurred_at": "2026-12-09T09:42:09+07:00",
+  "timestamp_source": "observed",
+  "source": "Phiên Claude Code chat B. Prompt nhận qua tin nhắn cross-session từ chat A (local_77d4195b-04cf-4afc-87f2-4042d3e1ee61), do AI điều phối soạn; output = dòng trạng thái B hiển thị trong lượt + checkpoint. occurred_at = giờ lệnh đầu tiên trong lượt. Kết thúc ~09:55 +07:00. Không dùng subagent.",
+  "capture_status": "partial",
+  "missing": [
+    "Prompt lưu theo nội dung tin nhắn chat A; phần bao do app thêm không lưu.",
+    "Thông điệp cuối lượt chưa có nguyên văn lúc ghi record; output gồm dòng trạng thái + tóm tắt thông điệp cuối.",
+    "Không lưu tool call/kết quả công cụ nguyên văn (xem checkpoint, _tools/HW06/work/p08/issues/verify.json, evidence/issues/issues-screenshots.json)."
+  ],
+  "artifact_paths": [
+    "bugs/bug-report.md",
+    "bugs/issues/publication-receipts.json",
+    "evidence/issues/issue-47.png … issue-56.png",
+    "evidence/issues/issues-screenshots.json",
+    "report.md",
+    "README.md",
+    "testcases/23120229_HW06_testcases.xlsx",
+    "review/final-student-checklist.md",
+    "submission-manifest.md",
+    "working-context.md",
+    "pdf/",
+    "git-log.txt",
+    "ai-log/execution/chat-b/EXEC-P09-001.checkpoint.md",
+    "_tools/HW06/shoot_issues.js",
+    "_tools/HW06/make_bug_report.py",
+    "_tools/HW06/make_excel.py",
+    "D:/KI7/testing/HW06-submission/"
+  ],
+  "redactions": [
+    "Email cá nhân SV không ghi."
+  ],
+  "chat_role": "execution",
+  "prompt_origin": "AI điều phối (Claude Code chat A) soạn và gửi qua tin nhắn cross-session",
+  "recorded_at": "2026-12-09T09:45:42+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. HW06 — bước P09 (tiếp nối P08, cùng quy ước, log `EXEC-P09-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P08 và chấp nhận; đã push `main` = `735610a` lên https://github.com/datkrb/23120229-HW06-API và chạy `_tools/HW06/publish_issues.py publish` (SV cho phép 2026-12-08): 10 issue mới trên `datkrb/SUT_Issue`, readback OK, receipts trong `_tools/HW06/work/p08/issues/`: BC-01 → #47, BC-03 → #48, BC-04 → #49, BC-05 → #50, BC-06 → #51, BC-07 → #52, BC-08 → #53, BC-09 → #54, BC-10 → #55, BC-11 → #56 (đăng 2026-12-09 09:41 +07:00). BC-02 trùng #44 (không đăng).
+
+Việc:
+1. Chạy `publish_issues.py verify`; điền số + link issue vào `bugs/bug-report.md` (cột Issue, mục trạng thái từng bug), `bugs/issues/publication-batch.json` (hoặc tệp receipts trong repo), `report.md`, `README.md`, Excel (cột issue), `submission-manifest.md`, `working-context.md`.
+2. Chụp headless trang từng issue công khai → `evidence/issues/issue-47.png` … `issue-56.png` (đề §6.5: ảnh mỗi issue), tham chiếu trong bug report/report.
+3. Sinh lại `git-log.txt`, PDF, Excel, ZIP xem trước `HW06-submission/23120229_HW06_AI_API_XXX.zip` + QA (link nội bộ duy nhất được phép hỏng là `generator/diagram.png` của SV). Cập nhật `review/final-student-checklist.md`: bỏ mục đã xong (issue), giữ đủ việc SV.
+4. Commit từng bước; không push (A push). Không sửa nội dung issue đã đăng.
+
+Checkpoint ngắn: tệp sửa, kết quả verify, số ảnh issue, ZIP (kích thước, số tệp, QA), danh sách việc SV còn lại (đầy đủ, theo thứ tự), commit hash. Dừng sau P09.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+[Dòng trạng thái hiển thị trong lượt]
+- Verify đạt 10/10. Giờ chụp trang issue.
+- Ảnh issue hiển thị đúng (ảnh bằng chứng nhúng render đủ). Giờ điền link vào tài liệu.
+- Đang điền link issue vào Excel (sed lỗi do ký tự `#`, chuyển sang Python).
+- Giờ sinh lại git log, PDF và ZIP.
+- Đóng gói thử đạt. Giờ ghi AI log P09, xuất git log, commit và đóng gói lần cuối.
+
+[Thông điệp cuối lượt]
+(xem thông điệp cuối của chat B trong phiên; nội dung = EXEC-P09-001.checkpoint.md: verify 10/10, 10 ảnh trang issue, ZIP xem trước ~12.3 MB 222+ tệp QA đạt trừ việc SV, danh sách việc SV, commit 8b854d3, 0167927, 3241f87 + commit AI log.)
+
+```
+
