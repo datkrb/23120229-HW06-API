@@ -1,0 +1,103 @@
+{
+  "repository": "datkrb/SUT_Issue",
+  "images_base": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/",
+  "duplicates": [
+    {
+      "id": "BC-02",
+      "duplicate_of_issue": 44,
+      "reason": "Issue HW05 BC-P04-1 cùng hành vi: khóa sau 2 lần sai, khóa ~180 s (FR-02), cùng SUT 85af3ba; HW06 tái hiện đúng hành vi đó — không tạo issue mới"
+    }
+  ],
+  "payloads": [
+    {
+      "id": "BC-01",
+      "title": "[HW06][SEC-01] POST /api/login trả mật khẩu plaintext và reset_token trong user",
+      "marker": "<!-- HW06-23120229:BC-01 -->",
+      "severity": "Critical / High",
+      "body_file": "bugs/issues/BC-01.md",
+      "image": "evidence/issues/BC-01.png",
+      "cases": 11
+    },
+    {
+      "id": "BC-03",
+      "title": "[HW06][FR-02] POST /api/login thiếu trường hoặc sai kiểu trả 401 thay vì 400 (và bị tính là lần sai)",
+      "marker": "<!-- HW06-23120229:BC-03 -->",
+      "severity": "Minor / Medium",
+      "body_file": "bugs/issues/BC-03.md",
+      "image": "evidence/issues/BC-03.png",
+      "cases": 12
+    },
+    {
+      "id": "BC-04",
+      "title": "[HW06][A1] Body JSON hỏng trả trang HTML kèm stack trace và đường dẫn tuyệt đối máy chủ",
+      "marker": "<!-- HW06-23120229:BC-04 -->",
+      "severity": "Major / Medium",
+      "body_file": "bugs/issues/BC-04.md",
+      "image": "evidence/issues/BC-04.png",
+      "cases": 7
+    },
+    {
+      "id": "BC-05",
+      "title": "[HW06][A1] Request không có body JSON làm server lỗi 500 TypeError kèm stack trace",
+      "marker": "<!-- HW06-23120229:BC-05 -->",
+      "severity": "Major / Medium",
+      "body_file": "bugs/issues/BC-05.md",
+      "image": "evidence/issues/BC-05.png",
+      "cases": 4
+    },
+    {
+      "id": "BC-06",
+      "title": "[HW06][SEC-02] Token không hợp lệ (giả, sai chữ ký, alg none) trả 403 thay vì 401",
+      "marker": "<!-- HW06-23120229:BC-06 -->",
+      "severity": "Minor / Low",
+      "body_file": "bugs/issues/BC-06.md",
+      "image": "evidence/issues/BC-06.png",
+      "cases": 9
+    },
+    {
+      "id": "BC-07",
+      "title": "[HW06][SEC-02] API hủy đơn chấp nhận Authorization: Token <jwt> (không kiểm scheme Bearer)",
+      "marker": "<!-- HW06-23120229:BC-07 -->",
+      "severity": "Minor / Low",
+      "body_file": "bugs/issues/BC-07.md",
+      "image": "evidence/issues/BC-07.png",
+      "cases": 1
+    },
+    {
+      "id": "BC-08",
+      "title": "[HW06][FR-10] User hủy được đơn đang shipping",
+      "marker": "<!-- HW06-23120229:BC-08 -->",
+      "severity": "Major / High",
+      "body_file": "bugs/issues/BC-08.md",
+      "image": "evidence/issues/BC-08.png",
+      "cases": 1
+    },
+    {
+      "id": "BC-09",
+      "title": "[HW06][FR-10] Admin chuyển được đơn canceled sang delivered",
+      "marker": "<!-- HW06-23120229:BC-09 -->",
+      "severity": "Major / High",
+      "body_file": "bugs/issues/BC-09.md",
+      "image": "evidence/issues/BC-09.png",
+      "cases": 3
+    },
+    {
+      "id": "BC-10",
+      "title": "[HW06][FR-12][SEC-03] Token role user gọi được API admin đổi trạng thái đơn",
+      "marker": "<!-- HW06-23120229:BC-10 -->",
+      "severity": "Critical / High",
+      "body_file": "bugs/issues/BC-10.md",
+      "image": "evidence/issues/BC-10.png",
+      "cases": 6
+    },
+    {
+      "id": "BC-11",
+      "title": "[HW06][FR-10] User hủy và admin đổi trạng thái đồng thời đều trả 200 — đơn đã hủy thành shipping (lost update)",
+      "marker": "<!-- HW06-23120229:BC-11 -->",
+      "severity": "Major / Medium",
+      "body_file": "bugs/issues/BC-11.md",
+      "image": "evidence/issues/BC-11.png",
+      "cases": 1
+    }
+  ]
+}
