@@ -1,0 +1,1008 @@
+# HW06 git log (git log --stat), 62 commit, HEAD 987f5ac7fe4dd5517ceccb6429ff5f12c00d2bdb
+# Xuất lúc 2026-12-09T09:40:01+07:00 bằng _tools/HW06/export_git_log.py
+
+commit 987f5ac7fe4dd5517ceccb6429ff5f12c00d2bdb
+Author: datkrb
+Date:   2026-12-09T09:39:06+07:00
+
+    docs(hw06): PDF previews of report, audit, critique, bug/CI reports, README
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ pdf/README.pdf                    | Bin 0 -> 173234 bytes
+ pdf/ai-audit.pdf                  | Bin 0 -> 173103 bytes
+ pdf/ai-critique.pdf               | Bin 0 -> 123959 bytes
+ pdf/bug-report.pdf                | Bin 0 -> 511839 bytes
+ pdf/ci-report.pdf                 | Bin 0 -> 177233 bytes
+ pdf/report.pdf                    | Bin 0 -> 253419 bytes
+ review/final-student-checklist.md |   4 ++--
+ 7 files changed, 2 insertions(+), 2 deletions(-)
+commit a7048484bfdc44e5a990e57b25a6c16af093ffc9
+Author: datkrb
+Date:   2026-12-09T09:36:43+07:00
+
+    docs(hw06): final student checklist, manifest and working context
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/final-student-checklist.md | 81 +++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md            | 62 +++++++++++++++---------------
+ working-context.md                | 15 ++++++--
+ 3 files changed, 123 insertions(+), 35 deletions(-)
+commit 2bc020efb7673d3e4ab603523ebf8c2091db8acb
+Author: datkrb
+Date:   2026-12-09T09:34:36+07:00
+
+    docs(hw06): main report, AI audit, critique draft, README
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md      |  88 +++++++++++++++++
+ ai-audit.md    | 153 ++++++++++++++++++++++++++++++
+ ai-critique.md |  31 ++++++
+ report.md      | 292 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 564 insertions(+)
+commit 9bac3bc318d4b0f9337dc53d94edcc29efe7e937
+Author: datkrb
+Date:   2026-12-09T09:29:54+07:00
+
+    docs(testcases): Excel test cases, summary and audit sheets
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/23120229_HW06_testcases.xlsx | Bin 0 -> 47400 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+commit 0c22357eb12e909157fbcbced11c8b08a54e53e2
+Author: datkrb
+Date:   2026-12-09T09:28:58+07:00
+
+    docs(bugs): bug report, duplicate check, issue bodies and evidence
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ bugs/bug-report.md                 | 327 +++++++++++++++++++++++++++++++++++++
+ bugs/issues/BC-01.md               |  47 ++++++
+ bugs/issues/BC-03.md               |  49 ++++++
+ bugs/issues/BC-04.md               |  42 +++++
+ bugs/issues/BC-05.md               |  39 +++++
+ bugs/issues/BC-06.md               |  45 +++++
+ bugs/issues/BC-07.md               |  38 +++++
+ bugs/issues/BC-08.md               |  39 +++++
+ bugs/issues/BC-09.md               |  41 +++++
+ bugs/issues/BC-10.md               |  43 +++++
+ bugs/issues/BC-11.md               |  38 +++++
+ bugs/issues/publication-batch.json | 103 ++++++++++++
+ evidence/issues/BC-01.png          | Bin 0 -> 41195 bytes
+ evidence/issues/BC-03.png          | Bin 0 -> 42502 bytes
+ evidence/issues/BC-04.png          | Bin 0 -> 40373 bytes
+ evidence/issues/BC-05.png          | Bin 0 -> 36681 bytes
+ evidence/issues/BC-06.png          | Bin 0 -> 23718 bytes
+ evidence/issues/BC-07.png          | Bin 0 -> 30017 bytes
+ evidence/issues/BC-08.png          | Bin 0 -> 31703 bytes
+ evidence/issues/BC-09.png          | Bin 0 -> 42168 bytes
+ evidence/issues/BC-10.png          | Bin 0 -> 36718 bytes
+ evidence/issues/BC-11.png          | Bin 0 -> 71918 bytes
+ 22 files changed, 851 insertions(+)
+commit 46c9e11d0621f868ef53a0c6db4cef9b769660c8
+Author: datkrb
+Date:   2026-12-09T09:25:01+07:00
+
+    docs(ci): fill CI report with GitHub Actions runs and screenshots
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ci/ci-report.md                  |  27 +++++++++++++++++-----
+ evidence/ci/run-1-C1-544dfff.png | Bin 0 -> 70043 bytes
+ evidence/ci/run-2-C2-7ed9547.png | Bin 0 -> 73938 bytes
+ evidence/ci/run-3-C3-bcc09a6.png | Bin 0 -> 68598 bytes
+ evidence/ci/shots.json           |  47 +++++++++++++++++++++++++++++++++++++++
+ evidence/repo/repo-public.png    | Bin 0 -> 106954 bytes
+ postman/features.md              |  12 +++++-----
+ 7 files changed, 74 insertions(+), 12 deletions(-)
+commit 601cd440c6a7f9d7f4844877c0605e56394ec685
+Author: datkrb
+Date:   2026-12-09T09:23:13+07:00
+
+    docs(hw06): P06 AI log (EXEC-P06-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P06-001.checkpoint.md | 122 +++++++++++++++++++++
+ ai-log/execution/chat-b/EXEC-P06-001.prompt.txt    |  31 ++++++
+ ai-log/execution/chat-b/EXEC-P06-001.record.json   |  43 ++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 102 +++++++++++++++++
+ 5 files changed, 299 insertions(+)
+commit bcc09a6264a3ba8ec42258b0237467c5084c48a5
+Author: datkrb
+Date:   2026-12-08T16:55:15+07:00
+
+    ci: restore green regression set
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ci/ci-cases.txt                                  |   1 -
+ postman/HW06-23120229.ci.postman_collection.json | 192 +----------------------
+ 2 files changed, 2 insertions(+), 191 deletions(-)
+commit 7ed9547d8ef4d2b64c70176fd923281841ef0cea
+Author: datkrb
+Date:   2026-12-08T16:55:14+07:00
+
+    ci: add one failing case API2-AI-003 (sample red run)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ci/ci-cases.txt                                  |   1 +
+ postman/HW06-23120229.ci.postman_collection.json | 192 ++++++++++++++++++++++-
+ 2 files changed, 191 insertions(+), 2 deletions(-)
+commit 544dfffbe63e80316abb757ed494d4b25aa8ef2f
+Author: datkrb
+Date:   2026-12-08T16:55:13+07:00
+
+    ci: newman github actions (all-pass sample)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .github/workflows/newman-ci.yml                  |    88 +
+ ci/ci-cases.txt                                  |   102 +
+ postman/HW06-23120229.ci.postman_collection.json | 15728 +++++++++++++++++++++
+ 3 files changed, 15918 insertions(+)
+commit 6ebd05bd844a0ff9f4346c18799a5159c76eddde
+Author: datkrb
+Date:   2026-12-08T16:55:05+07:00
+
+    docs(ci): CI report skeleton, features, context, manifest
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ci/ci-report.md        | 87 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ postman/features.md    |  6 ++--
+ submission-manifest.md | 10 +++---
+ working-context.md     | 19 +++++++----
+ 4 files changed, 108 insertions(+), 14 deletions(-)
+commit 942c9284868ef024e63a82a48dcae3704e383123
+Author: datkrb
+Date:   2026-12-08T16:55:05+07:00
+
+    docs(skills): api-test-generation-postman agent skill
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ skills/api-test-generation-postman/SKILL.md        | 56 ++++++++++++++
+ .../references/audit-checklist.md                  | 34 +++++++++
+ .../references/case-json.md                        | 45 +++++++++++
+ .../references/prompt-templates.md                 | 89 ++++++++++++++++++++++
+ 4 files changed, 224 insertions(+)
+commit a6955eef7c1f978b87487ec9898f7f256b2adaa6
+Author: datkrb
+Date:   2026-12-08T16:55:05+07:00
+
+    docs(generator): pseudocode and diagram brief (student draws diagram)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ generator/diagram-brief.md |  65 +++++++++++++++++++
+ generator/pseudocode.md    | 156 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 221 insertions(+)
+commit 559dd590fe78982053e79e3c655afd131e5ea38a
+Author: datkrb
+Date:   2026-12-08T16:55:05+07:00
+
+    chore(git): ignore chat A docs and assignment PDF
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+commit 36d64714798b61ff0087b79bada3108f9891ad97
+Author: datkrb
+Date:   2026-12-08T16:55:05+07:00
+
+    docs(results): record chat A decisions on P05 open items
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ bugs/bug-candidates.md          | 2 +-
+ results/execution-summary.md    | 4 ++--
+ review/p05-student-checklist.md | 8 ++++----
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+commit f10c373bfcbc7b45846b22ba5d34f9e8e45e58c0
+Author: datkrb
+Date:   2026-12-08T16:24:16+07:00
+
+    docs(hw06): P05 AI log (EXEC-P05-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P05-001.checkpoint.md |  69 ++++++++++++
+ ai-log/execution/chat-b/EXEC-P05-001.prompt.txt    |  36 ++++++
+ ai-log/execution/chat-b/EXEC-P05-001.record.json   |  40 +++++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 123 +++++++++++++++++++++
+ 5 files changed, 269 insertions(+)
+commit f0b26d55b6e56b868aeaefbb604dfeebea32ce44
+Author: datkrb
+Date:   2026-12-08T16:22:28+07:00
+
+    docs(hw06): P05 student checklist, working context, manifest
+    
+    review/p05-student-checklist.md (import + chụp Postman Console, duyệt
+    BC-01…BC-11, mục cần SV/chat A quyết, đầu vào CI); working-context.md
+    và submission-manifest.md (M10, M11, M12, M25, M27) cập nhật sau P05.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/p05-student-checklist.md | 47 +++++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md          | 10 ++++-----
+ working-context.md              | 14 +++++++++---
+ 3 files changed, 63 insertions(+), 8 deletions(-)
+commit a7dc89ddc1207eedac3b65b2401d73268d6dc19d
+Author: datkrb
+Date:   2026-12-08T16:21:42+07:00
+
+    docs(postman): features list
+    
+    postman/features.md: 22 tính năng Postman/Newman — nơi dùng và bằng
+    chứng (collection/folder, environment, biến, script cấp collection và
+    request, pm.sendRequest, JSON schema, setNextRequest/skipRequest,
+    setTimeout, data-driven 55 iteration, 4 reporter). Workspace, monitor,
+    mock server (cloud): chờ SV quyết định.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ postman/features.md | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+commit 17e36acbe61cb8e188f7a23677c108b63f794a33
+Author: datkrb
+Date:   2026-12-08T16:21:42+07:00
+
+    docs(bugs): bug candidates
+    
+    bugs/bug-candidates.md: 11 nhóm (BC-01…BC-11) từ 59 case Fail của run
+    p05-run{1,2}-20261208-1605 — tiêu đề, API, FR/SEC, mức đề xuất, case,
+    repro tối thiểu (token che), expected vs actual, bằng chứng; kiểm trùng
+    HW05 (#44 ≈ BC-02) và api-contract §6. Repro thật:
+    evidence/p05/bug-repro-20261208.json (_tools/HW06/bug_repro_p05.js).
+    Ứng viên, chưa đăng issue.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ bugs/bug-candidates.md               |  107 ++
+ evidence/p05/bug-repro-20261208.json | 2206 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 2313 insertions(+)
+commit 73b5f276c6536b9eb0491780c7fd1a3a6e00c03a
+Author: datkrb
+Date:   2026-12-08T16:20:44+07:00
+
+    test(api1): newman check files + ghi chú commit lệch
+    
+    Thêm reports/newman/p05-run{1,2}-20261208-1605.check.json (kiểm
+    X-Student-Id 1045/1045 = 100%, host localhost:3000) và sửa mẫu
+    .gitignore chỉ khớp JSON thô run chính.
+    Ánh xạ thực tế: report run chính + DD API1 + DD API2 nằm ở commit
+    e8c704f "test(api2)" (lần add đầu báo lỗi ignore nhưng vẫn stage các
+    tệp còn lại); 13633ca "test(api1)" chỉ đổi .gitignore. Không viết lại
+    lịch sử local.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore                                       |  2 +-
+ reports/newman/p05-run1-20261208-1605.check.json | 28 ++++++++++++++++++++++++
+ reports/newman/p05-run2-20261208-1605.check.json | 28 ++++++++++++++++++++++++
+ 3 files changed, 57 insertions(+), 1 deletion(-)
+commit 13633ca1e763ddb68c3b01d6f6c1bfbee363cb7b
+Author: datkrb
+Date:   2026-12-08T16:20:24+07:00
+
+    test(api1): execute newman
+    
+    Run chính thức ×2 (reset SUT trước mỗi run, stamp 20261208-1605):
+    reports/newman/p05-run{1,2}-* (cli.txt, html htmlextra, xml junit,
+    json.gz, check.json, reset.txt) — mỗi run chạy cả 3 API (1045 request
+    gồm request phụ, 100% có X-Student-Id: 23120229, host localhost:3000).
+    API1: 51 case — pass 15, fail 32, observed 4 (giống nhau 2 run).
+    DD API1: email-format 5, types 12, wrong-password 7, sqli-email 4
+    iteration. JSON thô run chính (~122 MB) không commit (.gitignore).
+    Ghi chú: commit này đến sau test(api2)/test(api3) vì lần add đầu lỗi
+    (mẫu .gitignore khớp nhầm *.check.json); không viết lại lịch sử.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit ef230917b795a985b3bd277d54d09c8a36e38792
+Author: datkrb
+Date:   2026-12-08T16:20:11+07:00
+
+    test(api3): execute newman
+    
+    API3: 75 case trong run chính p05-run{1,2}-20261208-1605 — pass 57,
+    fail 17, observed 1 (giống nhau 2 run). DD api3-bad-id 8,
+    api3-status-domain 14 iteration.
+    results/execution-summary.md + execution-results.json (triage 174
+    case: pass 102, fail 59, observed 13, blocked 0; 0 test error;
+    11 nhóm nguyên nhân; 102 case gate pass cả 2 run cho CI P06).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../p05-dd-api3-bad-id-20261208-1605.check.json    |     28 +
+ .../p05-dd-api3-bad-id-20261208-1605.cli.txt       |    337 +
+ .../newman/p05-dd-api3-bad-id-20261208-1605.html   |   3292 +
+ .../newman/p05-dd-api3-bad-id-20261208-1605.json   | 731972 ++++++++++++++++++
+ .../newman/p05-dd-api3-bad-id-20261208-1605.xml    |     13 +
+ ...-dd-api3-status-domain-20261208-1605.check.json |     28 +
+ ...p05-dd-api3-status-domain-20261208-1605.cli.txt |    746 +
+ .../p05-dd-api3-status-domain-20261208-1605.html   |   5254 +
+ .../p05-dd-api3-status-domain-20261208-1605.json   | 249247 ++++++
+ .../p05-dd-api3-status-domain-20261208-1605.xml    |     17 +
+ results/execution-results.json                     |   5907 +
+ results/execution-summary.md                       |    348 +
+ 12 files changed, 997189 insertions(+)
+commit e8c704f28b72412b947f6a9d567310a332aa61d6
+Author: datkrb
+Date:   2026-12-08T16:20:11+07:00
+
+    test(api2): execute newman
+    
+    API2: 48 case active trong run chính p05-run{1,2}-20261208-1605 —
+    pass 30, fail 10, observed 8, blocked 0 (giống nhau 2 run).
+    DD api2-bad-id: 5 iteration (:id abc, 0, -1, 1.5, 2^66).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore                                         |      4 +
+ ...5-dd-api1-email-format-20261208-1605.check.json |     28 +
+ .../p05-dd-api1-email-format-20261208-1605.cli.txt |    209 +
+ .../p05-dd-api1-email-format-20261208-1605.html    |   2575 +
+ .../p05-dd-api1-email-format-20261208-1605.json    |  36056 +++++
+ .../p05-dd-api1-email-format-20261208-1605.xml     |     46 +
+ ...p05-dd-api1-sqli-email-20261208-1605.check.json |     28 +
+ .../p05-dd-api1-sqli-email-20261208-1605.cli.txt   |    153 +
+ .../p05-dd-api1-sqli-email-20261208-1605.html      |   2240 +
+ .../p05-dd-api1-sqli-email-20261208-1605.json      |  34259 +++++
+ .../p05-dd-api1-sqli-email-20261208-1605.xml       |     34 +
+ .../p05-dd-api1-types-20261208-1605.check.json     |     28 +
+ .../newman/p05-dd-api1-types-20261208-1605.cli.txt |    504 +
+ .../newman/p05-dd-api1-types-20261208-1605.html    |   5564 +
+ .../newman/p05-dd-api1-types-20261208-1605.json    |  44992 ++++++
+ reports/newman/p05-dd-api1-types-20261208-1605.xml |    363 +
+ ...dd-api1-wrong-password-20261208-1605.check.json |     28 +
+ ...05-dd-api1-wrong-password-20261208-1605.cli.txt |    266 +
+ .../p05-dd-api1-wrong-password-20261208-1605.html  |   3155 +
+ .../p05-dd-api1-wrong-password-20261208-1605.json  |  37102 +++++
+ .../p05-dd-api1-wrong-password-20261208-1605.xml   |     55 +
+ .../p05-dd-api2-bad-id-20261208-1605.check.json    |     28 +
+ .../p05-dd-api2-bad-id-20261208-1605.cli.txt       |    174 +
+ .../newman/p05-dd-api2-bad-id-20261208-1605.html   |   2450 +
+ .../newman/p05-dd-api2-bad-id-20261208-1605.json   |  34453 +++++
+ .../newman/p05-dd-api2-bad-id-20261208-1605.xml    |     36 +
+ reports/newman/p05-run1-20261208-1605.cli.txt      |  13127 ++
+ reports/newman/p05-run1-20261208-1605.html         | 135474 ++++++++++++++++++
+ reports/newman/p05-run1-20261208-1605.json.gz      |    Bin 0 -> 2183249 bytes
+ reports/newman/p05-run1-20261208-1605.reset.txt    |      4 +
+ reports/newman/p05-run1-20261208-1605.xml          |   5808 +
+ reports/newman/p05-run2-20261208-1605.cli.txt      |  13127 ++
+ reports/newman/p05-run2-20261208-1605.html         | 135474 ++++++++++++++++++
+ reports/newman/p05-run2-20261208-1605.json.gz      |    Bin 0 -> 2184238 bytes
+ reports/newman/p05-run2-20261208-1605.reset.txt    |      4 +
+ reports/newman/p05-run2-20261208-1605.xml          |   5808 +
+ reports/newman/p05-runs-20261208-1605.log          |     13 +
+ 37 files changed, 513669 insertions(+)
+commit f066d762bd93e4c2583726392c4a29d14bd15db4
+Author: datkrb
+Date:   2026-12-08T16:06:33+07:00
+
+    test(postman): data-driven files
+    
+    postman/data/*.json (+ api2-bad-id.csv) sinh từ cùng spec và mã mong
+    đợi của case JSON: api1-email-format 5, api1-types 12,
+    api1-wrong-password 7, api1-sqli-email 4, api2-bad-id 5, api3-bad-id 8,
+    api3-status-domain 14 dòng. Thay các *.template.csv của P01.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ postman/data/api1-email-format.json         |  47 ++++++++++
+ postman/data/api1-login.template.csv        |   1 -
+ postman/data/api1-sqli-email.json           |  38 +++++++++
+ postman/data/api1-types.json                | 110 ++++++++++++++++++++++++
+ postman/data/api1-wrong-password.json       |  65 ++++++++++++++
+ postman/data/api2-bad-id.csv                |   6 ++
+ postman/data/api2-bad-id.json               |  47 ++++++++++
+ postman/data/api2-cancel.template.csv       |   1 -
+ postman/data/api3-admin-status.template.csv |   1 -
+ postman/data/api3-bad-id.json               |  74 ++++++++++++++++
+ postman/data/api3-status-domain.json        | 128 ++++++++++++++++++++++++++++
+ 11 files changed, 515 insertions(+), 3 deletions(-)
+commit 17104a0cd042671bf86c11ff5c97724f00c3553c
+Author: datkrb
+Date:   2026-12-08T16:06:33+07:00
+
+    feat(postman): full collection from cases
+    
+    Sinh lại collection bằng _tools/HW06/build_collection.js (P05, AI) từ
+    testcases/*.cases.json: API1 51 case, API2 48 (026 dropped), API3 75;
+    mỗi case một sub-folder tên bắt đầu bằng ID. Mã mong đợi parse từ
+    expected_status (postman/case-map.md); fixture riêng mỗi case + BLOCKED;
+    [OBS] cho case gate:false; 99 Report gom BLOCKED/Not run/thời gian.
+    Giữ 00 Setup, pre-request X-Student-Id cấp collection, test header.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ postman/HW06-23120229.postman_collection.json | 27406 +++++++++++++++++++++++-
+ postman/README.md                             |    40 +-
+ postman/case-map.md                           |   326 +
+ 3 files changed, 27739 insertions(+), 33 deletions(-)
+commit e03135b67cf2d5537cc32b6f98f31dc5ec603688
+Author: datkrb
+Date:   2026-12-08T12:35:34+07:00
+
+    docs(hw06): P04 AI log (EXEC-P04-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P04-001.checkpoint.md | 125 +++++++++++
+ ai-log/execution/chat-b/EXEC-P04-001.prompt.txt    |  26 +++
+ ai-log/execution/chat-b/EXEC-P04-001.record.json   |  52 +++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 241 +++++++++++++++++++++
+ 5 files changed, 445 insertions(+)
+commit 4a20dbabdd02e603f4c1f02e46045e52d53039ba
+Author: datkrb
+Date:   2026-12-08T12:34:37+07:00
+
+    docs(openapi): README notes P04 changes (0.4.1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ openapi/README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 372d539599c5125f139ce576188c723158389077
+Author: datkrb
+Date:   2026-12-08T12:34:22+07:00
+
+    docs(hw06): P04 working-context update
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ working-context.md | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+commit b688be851754d15831f7848eb3c2175a6c57f9b0
+Author: datkrb
+Date:   2026-12-08T12:34:09+07:00
+
+    docs(hw06): P04 student checklist, manifest/working-context updates
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/p04-student-checklist.md | 87 +++++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md          | 10 ++---
+ 2 files changed, 92 insertions(+), 5 deletions(-)
+commit 758b763211dfbf51ee0cff6b67c31f827dfa1282
+Author: datkrb
+Date:   2026-12-08T12:32:39+07:00
+
+    test(api3): extended cases
+    
+    5 cases API3-EXT-001..005 (4 gate, 1 observation) with why-missed notes.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api3-admin-status-extend-why-missed.md | 32 ++++++++
+ testcases/api3-admin-status.cases.json           | 94 +++++++++++++++++++++++-
+ testcases/api3-admin-status.cases.md             | 11 ++-
+ 3 files changed, 130 insertions(+), 7 deletions(-)
+commit c3ff5a6a10bf9c3da9645223531f8590b69e39a0
+Author: datkrb
+Date:   2026-12-08T12:32:39+07:00
+
+    test(api3): corrected cases
+    
+    70 AI cases kept with original IDs: ai 66, ai-fixed 4 (015, 030, 061, 065); gate 67, observation 3.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api3-admin-status.cases.json | 1239 ++++++++++++++++++++++++++++++++
+ testcases/api3-admin-status.cases.md   |   92 +++
+ 2 files changed, 1331 insertions(+)
+commit 53bdc74cccfde2316be791fb74d3a5ec31f72d62
+Author: datkrb
+Date:   2026-12-08T12:32:33+07:00
+
+    docs(openapi): admin status declares 409 (A9) alternative
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/check-openapi-p04-api3.txt | 6 ++++++
+ openapi/openapi-audit.md                  | 7 ++++---
+ openapi/openapi.yaml                      | 8 +++++++-
+ 3 files changed, 17 insertions(+), 4 deletions(-)
+commit 824bd83ea4e033361afd54b91bb0be997a267817
+Author: datkrb
+Date:   2026-12-08T12:32:16+07:00
+
+    test(api3): audit ai draft
+    
+    70 cases: VALID 66, INCOMPLETE 4, INVALID 0; all 25 source->target pairs covered (001-025); 065 raised to gate (A3).
+    Global fixes: PATH Not run rule, C-02/C-06 decided, header shorthand defined. Labels are AI drafts; student decides.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ audit/api3-admin-status-audit.md | 132 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+commit 46a876278348dae6980d94abb82db2ead2cdbcf7
+Author: datkrb
+Date:   2026-12-08T12:30:21+07:00
+
+    feat(api3): ai generated test cases (draft)
+    
+    Isolated subagent, 5 prompts, 70 cases (API3-AI-001..070, 4 observation); all 25 source->target pairs (001-025).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/api3-admin-status/README.md               |  74 ++
+ ai-draft/api3-admin-status/api3-ai-draft.json      | 876 +++++++++++++++++++++
+ ai-draft/api3-admin-status/coverage-check.md       | 149 ++++
+ .../inputs/assumptions-accepted.md                 |  21 +
+ ai-draft/api3-admin-status/step1-partition.md      | 220 ++++++
+ ai-draft/api3-admin-status/step2-state.md          | 195 +++++
+ ai-draft/api3-admin-status/step3-security.md       | 131 +++
+ ai-draft/api3-admin-status/step4-schema.md         | 139 ++++
+ ai-draft/api3-admin-status/step5-test-cases.md     | 246 ++++++
+ 9 files changed, 2051 insertions(+)
+commit 6347118044266a54a2307b9a922e37edcafc3188
+Author: datkrb
+Date:   2026-12-08T12:28:20+07:00
+
+    test(api2): unchanged AI observation cases keep source ai
+    
+    Corrected counts: ai 37, ai-fixed 6 (5 INCOMPLETE + 026 dropped), extended 6. The earlier corrected-cases commit message misstated them.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api2-cancel.cases.json | 36 ++++++++++++++++++------------------
+ testcases/api2-cancel.cases.md   | 18 +++++++++---------
+ 2 files changed, 27 insertions(+), 27 deletions(-)
+commit 30ff1b816cd6f516964d96484a3af3dd3892c727
+Author: datkrb
+Date:   2026-12-08T12:28:05+07:00
+
+    test(api2): extended cases
+    
+    6 cases API2-EXT-001..006 (5 gate, 1 observation) with why-missed notes.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api2-cancel-extend-why-missed.md |  33 +++++++++
+ testcases/api2-cancel.cases.json           | 111 +++++++++++++++++++++++++++--
+ testcases/api2-cancel.cases.md             |  12 +++-
+ 3 files changed, 149 insertions(+), 7 deletions(-)
+commit 79189f75fc269944acbe058ffb0d2ca829ac434e
+Author: datkrb
+Date:   2026-12-08T12:28:05+07:00
+
+    test(api2): corrected cases
+    
+    43 AI cases kept with original IDs: ai 33, ai-fixed 10 (026 dropped); fixture checkout body per spec 4.3.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api2-cancel.cases.json | 779 +++++++++++++++++++++++++++++++++++++++
+ testcases/api2-cancel.cases.md   |  65 ++++
+ 2 files changed, 844 insertions(+)
+commit b1b2b40f44f0dfd0c10cb2a81652da22dd5fcc7b
+Author: datkrb
+Date:   2026-12-08T12:28:04+07:00
+
+    docs(openapi): cancel declares 403 (A4) and 409 (A9) alternatives
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/check-openapi-p04-api2.txt |  6 ++++++
+ openapi/openapi-audit.md                  | 10 ++++++++++
+ openapi/openapi.yaml                      | 14 +++++++++++++-
+ 3 files changed, 29 insertions(+), 1 deletion(-)
+commit b04abd95974029b3e9b27ea280f8f36784a0f9e3
+Author: datkrb
+Date:   2026-12-08T12:27:45+07:00
+
+    test(api2): audit ai draft
+    
+    43 cases: VALID 37, INCOMPLETE 5, INVALID 1 (026 dropped); 3 observation cases raised to gate (011, 019, 027).
+    Global fix: checkout fixture body needs total_amount (spec 4.3). Labels are AI drafts; student decides.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ audit/api2-cancel-audit.md | 105 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+commit 823c12a64590fe5f30f27f8a6abf8eaf14e2e1cb
+Author: datkrb
+Date:   2026-12-08T12:24:00+07:00
+
+    feat(api2): ai generated test cases (draft)
+    
+    Isolated subagent, 5 prompts, 43 cases (API2-AI-001..043, 11 observation).
+    Step-5 prompt allows [Quan sát] cases instead of excluding no-oracle ideas.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/api2-cancel/README.md                     |  65 +++
+ ai-draft/api2-cancel/api2-ai-draft.json            | 552 +++++++++++++++++++++
+ ai-draft/api2-cancel/coverage-check.md             | 161 ++++++
+ .../api2-cancel/inputs/assumptions-accepted.md     |  21 +
+ ai-draft/api2-cancel/step1-partition.md            | 206 ++++++++
+ ai-draft/api2-cancel/step2-state.md                | 215 ++++++++
+ ai-draft/api2-cancel/step3-security.md             | 244 +++++++++
+ ai-draft/api2-cancel/step4-schema.md               | 179 +++++++
+ ai-draft/api2-cancel/step5-test-cases.md           | 209 ++++++++
+ 9 files changed, 1852 insertions(+)
+commit 9d16701a19ac22f7ece26743e96e22a8c8be5e27
+Author: datkrb
+Date:   2026-12-08T10:55:24+07:00
+
+    docs(hw06): P03 AI log (EXEC-P03-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P03-001.checkpoint.md |  75 ++++++++++
+ ai-log/execution/chat-b/EXEC-P03-001.prompt.txt    |  28 ++++
+ ai-log/execution/chat-b/EXEC-P03-001.record.json   |  37 +++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 166 +++++++++++++++++++++
+ 5 files changed, 307 insertions(+)
+commit 73975899e3684fc240db78997cc45ae487afccbc
+Author: datkrb
+Date:   2026-12-08T10:54:46+07:00
+
+    docs(hw06): P03 student checklist, manifest/working-context updates
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/p03-student-checklist.md | 57 +++++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md          |  8 +++---
+ working-context.md              | 15 ++++++-----
+ 3 files changed, 69 insertions(+), 11 deletions(-)
+commit d68ae67d89501b0edefd855092d439f3928b66f7
+Author: datkrb
+Date:   2026-12-08T10:54:05+07:00
+
+    test(api1): extended cases
+    
+    8 case API1-EXT-001..008 (source extended) từ khoảng trống coverage-check §2–§7:
+    T11 sau hết khóa (quan sát), T13 input 400 không tính bộ đếm, T17 gia hạn khóa,
+    nhiều mốc sau 30 s, login admin + role JWT, Content-Type khác JSON (quan sát),
+    email/password rất dài, JWT không exp (quan sát). Gate 5, quan sát 3.
+    testcases/api1-login-extend-why-missed.md: nháp vì sao AI bỏ sót cho SV viết lại.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api1-login-extend-why-missed.md |  41 +++++++++
+ testcases/api1-login.cases.json           | 145 +++++++++++++++++++++++++++++-
+ testcases/api1-login.cases.md             |  14 ++-
+ 3 files changed, 193 insertions(+), 7 deletions(-)
+commit 6ea73515c9670c265ec4513a491143db148335a7
+Author: datkrb
+Date:   2026-12-08T10:53:55+07:00
+
+    test(api1): corrected cases
+    
+    testcases/api1-login.cases.json/.md: 43 case giữ ID gốc — ai 34, ai-fixed 9
+    (001, 004, 010, 023, 024, 029, 036, 040, 043), dropped 0; gate 41, quan sát 2.
+    common_assertions: AC đã sửa (U-01 error|message, 403L = 403/423/429, register BLOCKED).
+    ai-draft/ không đổi.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ testcases/api1-login.cases.json | 780 ++++++++++++++++++++++++++++++++++++++++
+ testcases/api1-login.cases.md   |  65 ++++
+ 2 files changed, 845 insertions(+)
+commit 0c8e739ea2a4755e69151dfda955b5c823aef6df
+Author: datkrb
+Date:   2026-12-08T10:53:45+07:00
+
+    docs(openapi): ErrorResponse accepts error or message (A2), login lock 423/429 (A15)
+    
+    Sửa U-01, U-02 phát hiện khi audit API 1 (openapi-audit.md §E); version 0.3.0.
+    check_openapi: parse OK, 11 op, 15 schema, 63 $ref, 0 unresolved.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/check-openapi-p03.txt |  5 +++++
+ openapi/README.md                    |  2 +-
+ openapi/openapi-audit.md             | 11 +++++++++++
+ openapi/openapi.yaml                 | 12 ++++++++++--
+ 4 files changed, 27 insertions(+), 3 deletions(-)
+commit 15d6fa67f9c2ad86e1bfc926edafee4350a7feb7
+Author: datkrb
+Date:   2026-12-08T10:53:24+07:00
+
+    test(api1): audit ai draft
+    
+    Audit nháp 43 case API1-AI-001..043: VALID 34, INVALID 2 (001, 024), INCOMPLETE 7;
+    AC chung: E-01 sửa theo A2 (error hoặc message, U-01); 403L = 403/423/429 (A15, U-02);
+    gate 41, quan sát 2 (023, 043); rủi ro thực thi lockout cho P05.
+    Sinh bằng _tools/HW06/build_api1_p03.py --stage audit.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ audit/api1-login-audit.md | 104 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+commit aefdd8d23b9bf935c486eae396d606d039ce9054
+Author: datkrb
+Date:   2026-12-03T15:13:29+07:00
+
+    docs(hw06): P02 AI log (EXEC-P02-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P02-001.checkpoint.md |  80 +++++++++
+ ai-log/execution/chat-b/EXEC-P02-001.prompt.txt    |  30 ++++
+ ai-log/execution/chat-b/EXEC-P02-001.record.json   |  44 +++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 189 +++++++++++++++++++++
+ 5 files changed, 344 insertions(+)
+commit a549a95054539f4df2643a80d16da197d2bc50a2
+Author: datkrb
+Date:   2026-12-03T15:12:28+07:00
+
+    feat(api1): ai generated test cases (draft)
+    
+    Bản AI đầu API 1 POST /api/login: 5 bước, mỗi bước một prompt riêng gửi cho
+    một subagent cô lập (chỉ đọc spec, SRS FR-02/SEC, openapi.yaml, bản trích A1-A15
+    không cột probe, slide-notes). Prompt/output nguyên văn ở ai-draft/api1-login/
+    step1..5; 43 case API1-AI-001..043 (api1-ai-draft.json); coverage-check.md
+    liệt kê khoảng trống cho P03 (không audit). Cập nhật manifest, working-context.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/api1-login/README.md                      |  49 ++
+ ai-draft/api1-login/api1-ai-draft.json             | 552 +++++++++++++++++++++
+ ai-draft/api1-login/coverage-check.md              | 213 ++++++++
+ ai-draft/api1-login/inputs/assumptions-accepted.md |  21 +
+ ai-draft/api1-login/step1-partition.md             | 202 ++++++++
+ ai-draft/api1-login/step2-lockout-state.md         | 258 ++++++++++
+ ai-draft/api1-login/step3-security.md              | 266 ++++++++++
+ ai-draft/api1-login/step4-schema.md                | 229 +++++++++
+ ai-draft/api1-login/step5-test-cases.md            | 184 +++++++
+ submission-manifest.md                             |   6 +-
+ working-context.md                                 |  13 +-
+ 11 files changed, 1985 insertions(+), 8 deletions(-)
+commit a4025589a04e8925251cd03edf3408bfa341c194
+Author: datkrb
+Date:   2026-12-03T14:57:21+07:00
+
+    docs(review): student accepts oracle assumptions A1-A15
+    
+    SV 23120229 chấp nhận cả 15 giả định (2026-12-03, trả lời trong chat A).
+    Ghi trạng thái accepted vào checklist, audit §B, openapi.yaml (info.x-oracle-assumptions-status);
+    nội dung oracle không đổi. check_openapi: parse OK, 11 op, 15 schema, 61 $ref, 0 unresolved.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/check-openapi-p02.txt |  5 +++++
+ openapi/README.md                    |  4 ++--
+ openapi/openapi-audit.md             | 36 +++++++++++++++++++-----------------
+ openapi/openapi.yaml                 |  7 ++++++-
+ review/p01-student-checklist.md      | 32 +++++++++++++++++---------------
+ 5 files changed, 49 insertions(+), 35 deletions(-)
+commit 646e710bbea5172dbc2058c44b86095e3ee026bd
+Author: datkrb
+Date:   2026-12-03T10:48:26+07:00
+
+    docs(hw06): P01 AI log (EXEC-P01-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P01-001.checkpoint.md |  60 ++++++++
+ ai-log/execution/chat-b/EXEC-P01-001.prompt.txt    |  35 +++++
+ ai-log/execution/chat-b/EXEC-P01-001.record.json   |  46 ++++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 171 +++++++++++++++++++++
+ 5 files changed, 313 insertions(+)
+commit d926a97700a26bc9326237b4c843dea88986b34e
+Author: datkrb
+Date:   2026-12-03T10:47:33+07:00
+
+    docs(hw06): P01 student checklist, manifest/working-context/openapi README updates, lockout summary in audit
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ openapi/README.md               |  4 +++-
+ openapi/openapi-audit.md        |  2 +-
+ review/p01-student-checklist.md | 48 +++++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md          | 10 ++++-----
+ working-context.md              | 23 +++++++++++++-------
+ 5 files changed, 72 insertions(+), 15 deletions(-)
+commit 513e72379fdc58df34c0b59881b73e51470a73b1
+Author: datkrb
+Date:   2026-12-03T10:46:39+07:00
+
+    test(postman): setup fixtures smoke (41 req, 110 assertions, 0 fail, 100% X-Student-Id) + negative schema/blocked self-test
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../setup/newman-negative-selftest-p01-check.json  | 22 +++++++++++++++++++++
+ evidence/setup/newman-smoke-p01-check.json         | 20 +++++++++++++++++++
+ evidence/setup/newman-smoke-p01.md                 | 23 ++++++++++++++++++++++
+ evidence/setup/reset-log-p01-smoke.txt             |  4 ++++
+ 4 files changed, 69 insertions(+)
+commit 0dbb2ff146ea354f3856099aab7653f62940de7b
+Author: datkrb
+Date:   2026-12-03T10:46:22+07:00
+
+    feat(postman): collection skeleton, env, X-Student-Id pre-request, schema/oracle/fixture helpers, data templates
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ postman/HW06-23120229.postman_collection.json | 622 ++++++++++++++++++++++++++
+ postman/README.md                             |  27 ++
+ postman/data/api1-login.template.csv          |   1 +
+ postman/data/api2-cancel.template.csv         |   1 +
+ postman/data/api3-admin-status.template.csv   |   1 +
+ postman/local.postman_environment.json        |  49 ++
+ 6 files changed, 701 insertions(+)
+commit c53b93620be336c3b5b3439ab56dd2ef17db2c47
+Author: datkrb
+Date:   2026-12-03T10:43:13+07:00
+
+    docs(hw06): lockout re-measurement (threshold 2, duration (178.0,180.0] s, counter rules)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/api-contract.md             |  25 +
+ evidence/setup/lockout-probe-20261203.json | 926 +++++++++++++++++++++++++++++
+ evidence/setup/reset-log-p01-lockout.txt   |   4 +
+ 3 files changed, 955 insertions(+)
+commit d80ef6a84d9c6a7a01c98977a0d2b2cbf9599f73
+Author: datkrb
+Date:   2026-12-03T10:42:09+07:00
+
+    feat(openapi): corrected spec from audit (SRS login user shape, error responses with x-assumption)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ openapi/openapi.yaml | 491 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 491 insertions(+)
+commit d6c6cb7e520d4a683af0735efe270f3bd882adc2
+Author: datkrb
+Date:   2026-12-03T10:42:08+07:00
+
+    docs(openapi): audit ai draft (36 elements, verdicts with sources, oracle assumptions A1-A15)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ openapi/openapi-audit.md | 95 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+commit 993a2919ca66901fdcde874ea4aefc6b1880ed27
+Author: datkrb
+Date:   2026-12-03T09:37:58+07:00
+
+    docs(hw06): working context and P00 AI log (EXEC-P00-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/EXEC-P00-001.checkpoint.md |  32 +++++
+ ai-log/execution/chat-b/EXEC-P00-001.record.json   |  50 +++++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |   1 +
+ ai-log/execution/chat-b/prompt_log.md              | 150 +++++++++++++++++++++
+ working-context.md                                 |  62 +++++++++
+ 5 files changed, 295 insertions(+)
+commit 3792be29ea8ca21a96e307987970170690711a3c
+Author: datkrb
+Date:   2026-12-03T09:36:39+07:00
+
+    feat(openapi): ai draft from api_specification.md + SRS (unaudited) with spec-gap list
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ openapi/README.md             |  34 ++++
+ openapi/openapi.ai-draft.yaml | 425 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 459 insertions(+)
+commit fec2cf73baaa9b1230450a9501918f01ce649d48
+Author: datkrb
+Date:   2026-12-03T09:34:17+07:00
+
+    docs(hw06): api contract probe for login, cancel, admin status and preconditions
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/api-contract.md               |  124 +++
+ evidence/setup/api-probe-20261203.json       | 1401 ++++++++++++++++++++++++++
+ evidence/setup/jwt-claims.txt                |    2 +
+ evidence/setup/recheck-canceled-final-2.json |  128 +++
+ evidence/setup/recheck-canceled-final.json   |  113 +++
+ 5 files changed, 1768 insertions(+)
+commit ed3f674a3217e8bf49d81bcb545253c29924e067
+Author: datkrb
+Date:   2026-12-03T09:34:17+07:00
+
+    chore(hw06): newman 6.2.3 + htmlextra 1.23.1 local setup and smoke check
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/newman-setup.md |   18 +
+ package-lock.json              | 2392 ++++++++++++++++++++++++++++++++++++++++
+ package.json                   |   13 +
+ 3 files changed, 2423 insertions(+)
+commit 25fcd3777be77e33829bfdff7d3a56f969e06a3c
+Author: datkrb
+Date:   2026-12-03T09:29:23+07:00
+
+    docs(hw06): slide notes (API, domain, state transition, security, CI/CD) with physical pages
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/slide-notes.md | 79 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+commit a832547e96454c3683c64792316efe930925ae31
+Author: datkrb
+Date:   2026-12-03T09:28:41+07:00
+
+    chore(hw06): init repo and submission manifest
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore             | 18 ++++++++++++
+ submission-manifest.md | 75 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 93 insertions(+)

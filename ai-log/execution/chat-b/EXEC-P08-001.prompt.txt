@@ -1,0 +1,43 @@
+Vai trò: Chat thực hiện. HW06 — bước P08 (bước cuối; tiếp nối P06, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P08-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P06 và chấp nhận. Chat A đã tạo repo public **https://github.com/datkrb/23120229-HW06-API** và push lần lượt C1 → C2 → C3; kết quả GitHub Actions:
+- C1 `544dfff` (all-pass) → run #1 **success**: https://github.com/datkrb/23120229-HW06-API/actions/runs/48034695998 (push 2026-12-08)
+- C2 `7ed9547` (1 case fail) → run #2 **failure**: https://github.com/datkrb/23120229-HW06-API/actions/runs/48210775160 — Newman 681 request, 1780 assertion, **2 assertion fail đều thuộc `API2-AI-003`** (B1 status ∈ [400,409] nhận 200; RB status = shipping nhận canceled); bước fail "Chạy Newman", artifact vẫn upload (push 2026-12-09 09:10)
+- C3 `bcc09a6` (khôi phục) → run #3 **success**: https://github.com/datkrb/23120229-HW06-API/actions/runs/48212277583 (push 2026-12-09 09:20)
+`main` trên remote = `bcc09a6`. Log job do chat A đọc bằng token (log Actions cần đăng nhập); phần công khai: trang run + artifact. AI log P06 (`EXEC-P06-001`) chưa commit — commit ở đầu bước này.
+Quyết định chat A cho 2 điểm prepush: (1) email tác giả commit — giữ nguyên, nhất quán với repo HW05 đã public cùng email (không viết lại lịch sử); (2) JWT trong report Newman — chấp nhận report gốc (token localhost, DB seed lại mỗi lần chạy), ghi một dòng giải thích trong `ci/ci-report.md`/README.
+Quyết định SV (2026-12-08, trong chat A): **cho phép chat A đăng issue** bug mới lên `datkrb/SUT_Issue` (sau kiểm trùng); **không dùng Postman cloud** (monitor/mock) — ghi vào `postman/features.md`. SV yêu cầu hoàn tất mọi phần AI làm được và liệt kê đủ việc còn lại của SV.
+
+Bước này (P08 — CI report hoàn chỉnh, bug report + chuẩn bị issue, báo cáo, audit, critique nháp, Excel, README, PDF, ZIP; đề §6.5, §8–§15). Tái dùng script HW05 khi phù hợp (`_tools/HW05/issue_evidence.py`, `render_png.mjs`, `publish_issues.py`, `shoot_repo.js`, `export_git_log.py`, `print_pdfs.js`/`render_pdfs.py`, `package_submission.py`, `list_pending.py`) — sao chép/tổng quát hóa vào `_tools/HW06/`, không sửa bản HW05.
+
+1. **CI report** `ci/ci-report.md`: điền ma trận run (commit, hash, kỳ vọng, kết quả, link run) theo số liệu trên; chụp headless trang tóm tắt mỗi run + trang repo → `evidence/ci/*.png`, `evidence/repo/repo-public.png`; tải artifact report của C1/C2 nếu tải được không cần token (không được thì ghi giới hạn). Kiểm C2 đúng 1 case fail (`API2-AI-003`) từ log/annotation công khai nếu đọc được.
+
+2. **Bug report + issue**:
+   - `bugs/bug-report.md` (Markdown, đề §6.5): mỗi bug BC-01…BC-11: tiêu đề, môi trường (SUT commit, localhost, Newman version), FR/SEC vi phạm, mức độ đề xuất, bước tái hiện tối thiểu (token che), expected vs actual, case ID, bằng chứng, trạng thái issue.
+   - **Kiểm trùng** với toàn bộ issue của `datkrb/SUT_Issue` (API công khai, không token): bug trùng → không tạo mới, ghi "trùng #…" và lý do; bug mới → soạn body `bugs/issues/BC-xx.md` (tiếng Anh hoặc Việt nhất quán với các issue cũ, có marker HTML duy nhất để idempotent, ghi `X-Student-Id: 23120229`, HW06, case ID).
+   - Ảnh bằng chứng mỗi issue render từ dữ liệu thật (request/response đã che token) → `evidence/issues/BC-xx.png`; ảnh sẽ nằm trong repo HW06 và được tham chiếu bằng URL raw `https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/...` (chat A push trước khi đăng).
+   - `_tools/HW06/publish_issues.py {dry-run|publish|verify}`: dry-run chạy được không token (kiểm body, ảnh tồn tại local, marker chưa tồn tại); publish/verify do **chat A** chạy. Bạn chỉ chạy dry-run.
+
+3. **Báo cáo chính** `report.md` (đề §14): API đã chọn (Pool A/B/C) + lý do; phương pháp (oracle, giả định A1–A15, cô lập subagent); với mỗi API: sinh từng bước (prompt → output, link `ai-draft/`), audit (thống kê nhãn, ví dụ INVALID/INCOMPLETE), extend + vì sao AI bỏ sót, thực thi (số liệu P05, link report HTML), bug + issue; tính năng Postman (`postman/features.md`); CI/CD (link run, ảnh); AI test generator (pseudocode, ô sơ đồ `[SV VẼ]`, skill); hạn chế và bài học. Mọi số liệu lấy từ tệp thật, có đường dẫn.
+
+4. **AI audit** `ai-audit.md` (đề §9): bảng mọi tương tác AI tạo sản phẩm bài (EXEC-P00…P08 của chat B + 5 bước subagent × 3 API + prompt bổ sung nếu có): công cụ/model, thời gian, prompt (đường dẫn nguyên văn), output (đường dẫn), dùng vào đâu, con người đã sửa gì. Ghi trung thực các phần `partial/missing`. Không gộp hội thoại chat A.
+
+5. **AI critique** `ai-critique.md` (đề §10, 200–300 từ): **bản nháp** để SV viết lại theo lời mình — đánh dấu rõ `[NHÁP AI — SV VIẾT LẠI]`, kèm danh sách luận điểm có bằng chứng (vd. lỗi prompt bước 5, AI dễ dãi ở audit API 3, oracle suy diễn, phát hiện bug thật). Đếm từ.
+
+6. **Excel** `testcases/23120229_HW06_testcases.xlsx` (openpyxl 3.1.5 đã có): sheet `API1 Login`, `API2 Cancel`, `API3 Admin status` (đủ 14 trường + kết quả run1/run2 + bug ID + issue), sheet `Summary` (số case theo nguồn/kỹ thuật/kết quả/nhãn audit cho từng API, tổng), sheet `Audit` (nhãn từng case AI). Script ở `_tools/HW06/`; kiểm lại bằng cách đọc file.
+
+7. **README.md** (repo + ZIP): cấu trúc thư mục, cách chạy (local + CI), link repo/run/issue, test summary, **bảng tự đánh giá theo rubric §15** (API1/2/3 mỗi 30, Skill 10) với điểm **đề xuất** + căn cứ, cột "SV chốt" để trống; mục "Việc của SV" trỏ tới checklist cuối.
+
+8. **git log** `git-log.txt` (export từ repo). **PDF**: `report`, `ai-audit`, `ai-critique` (và README nếu tiện) → `pdf/`.
+
+9. **ZIP xem trước** `D:/KI7/testing/HW06-submission/23120229_HW06_AI_API_XXX.zip` (XXX = điểm SV sẽ chốt; dùng `XXX` cho bản xem trước) + `contents.txt`, `SHA256SUMS.txt`, `package-qa.json` (kiểm link nội bộ, tệp bắt buộc đề §14 có mặt, kích thước ≤ giới hạn Moodle đã ghi ở manifest). Không đưa `node_modules`, JSON thô 122 MB, tài liệu chat A, PDF đề.
+
+10. **Checklist cuối cho SV** `review/final-student-checklist.md`: gom **mọi** việc còn lại của SV từ p01/p03/p04/p05 checklist và các ô `[CHỜ SV]`/`[SV VẼ]`/`[NHÁP AI — SV VIẾT LẠI]` (dùng `list_pending.py`), xếp theo thứ tự làm, mỗi mục: việc, tệp, cách làm, bắt buộc/tùy chọn. Gồm ít nhất: ảnh Postman Console; vẽ sơ đồ generator; duyệt nhãn audit 3 API + case extend + viết lại "vì sao AI bỏ sót"; duyệt phân loại bug; viết lại critique; chốt điểm tự đánh giá; video skill (tùy chọn); báo nhóm bộ 3 API; nộp Moodle.
+
+11. Cập nhật `working-context.md`, `submission-manifest.md` (trạng thái từng yêu cầu §5–§15). Commit từng bước có message rõ.
+
+Không: push, đăng issue (chỉ dry-run), sửa SUT, đổi expected, vẽ sơ đồ, viết critique thay SV như bản cuối, chốt điểm thay SV, chụp ảnh Postman Console, cài gói mới.
+
+Tiêu chí kiểm tra: CI report đủ link + ảnh; bug report 11 mục, kiểm trùng có căn cứ, body issue + ảnh đầy đủ, dry-run đạt; report/audit/critique/README đủ mục đề §14 và số liệu khớp tệp; Excel mở được, Summary khớp JSON; PDF render; ZIP QA đạt; checklist cuối liệt kê đủ việc SV; commit từng bước.
+AI log: thêm `EXEC-P08-001`… (prompt nguyên văn này, output nguyên văn của bạn), thời gian thật Asia/Saigon, `partial` + `missing` nếu thiếu.
+Checkpoint: tệp tạo/sửa, kết quả kiểm trùng (bug mới / trùng #…), kết quả dry-run, số liệu chính trong report, đường dẫn ZIP + kích thước + QA, danh sách việc SV, commit hash cần A push, log ID. Dừng sau P08.
