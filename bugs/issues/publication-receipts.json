@@ -1,0 +1,256 @@
+{
+ "repository": "datkrb/SUT_Issue",
+ "published_by": "chat A (AI điều phối) bằng _tools/HW06/publish_issues.py publish, SV cho phép 2026-12-08",
+ "published_at_local": "2026-12-09 09:41 +07:00",
+ "duplicate_not_published": {
+  "id": "BC-02",
+  "issue": 44
+ },
+ "receipts": [
+  {
+   "id": "BC-01",
+   "action": "create-issue",
+   "number": 47,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/47",
+   "created_at": "2026-12-09T02:41:15Z",
+   "readback_verified": true,
+   "body_sha256": "4062e73ddd686d46c555784bb9022e688f0e4acb69a1e65814147e6847d3b3ac"
+  },
+  {
+   "id": "BC-03",
+   "action": "create-issue",
+   "number": 48,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/48",
+   "created_at": "2026-12-09T02:41:18Z",
+   "readback_verified": true,
+   "body_sha256": "d307d5eba748d941668dff3cfeca9a250338ae85f18b7e5bff98a4ba6f6c88eb"
+  },
+  {
+   "id": "BC-04",
+   "action": "create-issue",
+   "number": 49,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/49",
+   "created_at": "2026-12-09T02:41:21Z",
+   "readback_verified": true,
+   "body_sha256": "333d5af0868d1b7e287c33683815a98c05776428c35d2a3dcd6c927426b3cd1d"
+  },
+  {
+   "id": "BC-05",
+   "action": "create-issue",
+   "number": 50,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/50",
+   "created_at": "2026-12-09T02:41:23Z",
+   "readback_verified": true,
+   "body_sha256": "9cc354a6909891a6fb4a0b140ea6052b3b0a6475761bd8e5ed81d818d18258d1"
+  },
+  {
+   "id": "BC-06",
+   "action": "create-issue",
+   "number": 51,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/51",
+   "created_at": "2026-12-09T02:41:26Z",
+   "readback_verified": true,
+   "body_sha256": "cc29a76449b56caf2a72e1dc2f2668af1f0023d21ceea0a21b2851f9336e7475"
+  },
+  {
+   "id": "BC-07",
+   "action": "create-issue",
+   "number": 52,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/52",
+   "created_at": "2026-12-09T02:41:29Z",
+   "readback_verified": true,
+   "body_sha256": "f014f563d85357d9f3c4987d57efdac43c9be75eb31d795b2e30616c5889bc85"
+  },
+  {
+   "id": "BC-08",
+   "action": "create-issue",
+   "number": 53,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/53",
+   "created_at": "2026-12-09T02:41:31Z",
+   "readback_verified": true,
+   "body_sha256": "2a28485942099577e83480ce0b461f01a89dc50330180ad783b8dc5e772e796d"
+  },
+  {
+   "id": "BC-09",
+   "action": "create-issue",
+   "number": 54,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/54",
+   "created_at": "2026-12-09T02:41:34Z",
+   "readback_verified": true,
+   "body_sha256": "3ca54f4a37c0a2374c9481b0d5a54804318bb561fbc8b4e52ebcbaf5b3753477"
+  },
+  {
+   "id": "BC-10",
+   "action": "create-issue",
+   "number": 55,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/55",
+   "created_at": "2026-12-09T02:41:37Z",
+   "readback_verified": true,
+   "body_sha256": "d7bb35fdc7ec7ff6620da800ee3e6fd297c882cf1f8a3166319fbb46f64371e0"
+  },
+  {
+   "id": "BC-11",
+   "action": "create-issue",
+   "number": 56,
+   "url": "https://github.com/datkrb/SUT_Issue/issues/56",
+   "created_at": "2026-12-09T02:41:40Z",
+   "readback_verified": true,
+   "body_sha256": "0b1ca21cb22421427f597de03e22cc21b1006c71f75b5990ba2bc9b079e70445"
+  }
+ ],
+ "verify_p09": [
+  {
+   "id": "BC-01",
+   "number": 47,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-03",
+   "number": 48,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-04",
+   "number": 49,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-05",
+   "number": 50,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-06",
+   "number": 51,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-07",
+   "number": 52,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-08",
+   "number": 53,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-09",
+   "number": 54,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-10",
+   "number": 55,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  },
+  {
+   "id": "BC-11",
+   "number": 56,
+   "state": "open",
+   "marker_ok": true,
+   "title_ok": true,
+   "image_status": 200,
+   "image_matches_local": true
+  }
+ ],
+ "page_screenshots": [
+  {
+   "id": "BC-01",
+   "file": "evidence/issues/issue-47.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/47",
+   "images_ok": true
+  },
+  {
+   "id": "BC-03",
+   "file": "evidence/issues/issue-48.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/48",
+   "images_ok": true
+  },
+  {
+   "id": "BC-04",
+   "file": "evidence/issues/issue-49.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/49",
+   "images_ok": true
+  },
+  {
+   "id": "BC-05",
+   "file": "evidence/issues/issue-50.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/50",
+   "images_ok": true
+  },
+  {
+   "id": "BC-06",
+   "file": "evidence/issues/issue-51.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/51",
+   "images_ok": true
+  },
+  {
+   "id": "BC-07",
+   "file": "evidence/issues/issue-52.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/52",
+   "images_ok": true
+  },
+  {
+   "id": "BC-08",
+   "file": "evidence/issues/issue-53.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/53",
+   "images_ok": true
+  },
+  {
+   "id": "BC-09",
+   "file": "evidence/issues/issue-54.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/54",
+   "images_ok": true
+  },
+  {
+   "id": "BC-10",
+   "file": "evidence/issues/issue-55.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/55",
+   "images_ok": true
+  },
+  {
+   "id": "BC-11",
+   "file": "evidence/issues/issue-56.png",
+   "url": "https://github.com/datkrb/SUT_Issue/issues/56",
+   "images_ok": true
+  }
+ ],
+ "screenshots_taken_at": "2026-12-09T09:42:39+07:00"
+}

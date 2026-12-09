@@ -173,17 +173,17 @@ Chi tiết: [`bugs/bug-report.md`](bugs/bug-report.md). Danh sách ứng viên b
 
 | ID | Bug | Mức (đề xuất) | Issue |
 |---|---|---|---|
-| BC-01 | Login trả mật khẩu plaintext và `reset_token` | Critical | mới |
-| BC-02 | Khóa tài khoản sau 2 lần sai, khóa ~180 s (SRS: ≥3 lần, 30 s) | Major | **trùng issue số 44** (HW05), không tạo mới |
-| BC-03 | Thiếu trường hoặc sai kiểu trả 401 thay vì 400, và bị tính là lần sai | Minor | mới |
-| BC-04 | JSON hỏng trả HTML kèm stack trace, đường dẫn tuyệt đối | Major | mới |
-| BC-05 | Không có body JSON trả 500 TypeError | Major | mới |
-| BC-06 | Token không hợp lệ trả 403 thay vì 401 | Minor | mới |
-| BC-07 | Chấp nhận scheme `Token` | Minor | mới |
-| BC-08 | User hủy được đơn `shipping` | Major | mới |
-| BC-09 | Admin chuyển `canceled` → `delivered` | Major | mới |
-| BC-10 | Token user gọi được API admin | Critical | mới |
-| BC-11 | Hủy và đổi trạng thái đồng thời đều 200 (lost update) | Major | mới |
+| BC-01 | Login trả mật khẩu plaintext và `reset_token` | Critical | [số 47](https://github.com/datkrb/SUT_Issue/issues/47) |
+| BC-02 | Khóa tài khoản sau 2 lần sai, khóa ~180 s (SRS: ≥3 lần, 30 s) | Major | **trùng [issue số 44](https://github.com/datkrb/SUT_Issue/issues/44)** (HW05), không tạo mới |
+| BC-03 | Thiếu trường hoặc sai kiểu trả 401 thay vì 400, và bị tính là lần sai | Minor | [số 48](https://github.com/datkrb/SUT_Issue/issues/48) |
+| BC-04 | JSON hỏng trả HTML kèm stack trace, đường dẫn tuyệt đối | Major | [số 49](https://github.com/datkrb/SUT_Issue/issues/49) |
+| BC-05 | Không có body JSON trả 500 TypeError | Major | [số 50](https://github.com/datkrb/SUT_Issue/issues/50) |
+| BC-06 | Token không hợp lệ trả 403 thay vì 401 | Minor | [số 51](https://github.com/datkrb/SUT_Issue/issues/51) |
+| BC-07 | Chấp nhận scheme `Token` | Minor | [số 52](https://github.com/datkrb/SUT_Issue/issues/52) |
+| BC-08 | User hủy được đơn `shipping` | Major | [số 53](https://github.com/datkrb/SUT_Issue/issues/53) |
+| BC-09 | Admin chuyển `canceled` → `delivered` | Major | [số 54](https://github.com/datkrb/SUT_Issue/issues/54) |
+| BC-10 | Token user gọi được API admin | Critical | [số 55](https://github.com/datkrb/SUT_Issue/issues/55) |
+| BC-11 | Hủy và đổi trạng thái đồng thời đều 200 (lost update) | Major | [số 56](https://github.com/datkrb/SUT_Issue/issues/56) |
 
 - **Kiểm trùng:** đối chiếu 46 issue công khai của `datkrb/SUT_Issue` ngày 2026-12-09.
 - **Bug AI bỏ sót:**
@@ -193,7 +193,8 @@ Chi tiết: [`bugs/bug-report.md`](bugs/bug-report.md). Danh sách ứng viên b
   - Body issue `bugs/issues/BC-xx.md` có marker idempotent, `X-Student-Id: 23120229`, HW06 và case ID.
   - Ảnh bằng chứng `evidence/issues/BC-xx.png` render từ request/response repro thật, token đã che.
   - Dry-run `_tools/HW06/publish_issues.py` đạt (10 issue mới, 0 lỗi).
-- **[CHỜ A ĐĂNG]** Chat A push ảnh rồi đăng 10 issue (SV đã cho phép 2026-12-08). Sau đó chụp trang issue → `evidence/issues/github/` và điền link vào `bugs/bug-report.md` (đề §14 yêu cầu ảnh trang GitHub Issues).
+- **Đã đăng (2026-12-09 09:41 +07:00):** chat A đăng 10 issue số 47–56 trên `datkrb/SUT_Issue` (SV cho phép 2026-12-08). P09 verify lại: cả 10 issue mở, marker và tiêu đề khớp, ảnh raw khớp byte bản local (`bugs/issues/publication-receipts.json`).
+- **Ảnh trang GitHub Issues** (đề §14): `evidence/issues/issue-47.png` … `issue-56.png`, chụp headless không đăng nhập; ảnh bằng chứng nhúng trong issue hiển thị đủ. Mỗi ảnh được nhúng trong mục bug tương ứng của [`bugs/bug-report.md`](bugs/bug-report.md).
 
 ## 8. Tính năng Postman đã dùng
 
@@ -285,7 +286,7 @@ Không dùng secret.
 | Excel test case + summary | `testcases/23120229_HW06_testcases.xlsx` (sheet Summary, 3 sheet API, Audit) |
 | Sơ đồ + pseudocode generator | `generator/diagram.png` **[SV VẼ]**, `generator/pseudocode.md` |
 | OpenAPI (AI sinh, đã audit) | `openapi/openapi.ai-draft.yaml`, `openapi/openapi-audit.md`, `openapi/openapi.yaml` |
-| Bug report + ảnh issue | `bugs/bug-report.md`, `evidence/issues/` (ảnh trang issue sau khi đăng) |
+| Bug report + ảnh issue | `bugs/bug-report.md`, `bugs/issues/publication-receipts.json`, `evidence/issues/BC-xx.png` (ảnh bằng chứng), `evidence/issues/issue-47…56.png` (ảnh trang issue) |
 | AI critique + AI audit MD + PDF | `ai-critique.md`, `ai-audit.md`, `pdf/` |
 | Git log | `git-log.txt` |
 | README (tự đánh giá + test summary) | `README.md` |

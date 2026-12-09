@@ -19,7 +19,7 @@ Repo bài: https://github.com/datkrb/23120229-HW06-API · Báo cáo chính: [`re
 | Fail | 32 | 10 | 17 | **59** |
 | Observed (case quan sát) | 4 | 8 | 1 | **13** |
 | Blocked | 0 | 0 | 0 | 0 |
-| Bug liên quan | BC-01…05 | BC-04, 06–09, 11 | BC-04–06, 09–11 | **11 bug** (10 mới + 1 trùng issue số 44) |
+| Bug liên quan | BC-01…05 | BC-04, 06–09, 11 | BC-04–06, 09–11 | **11 bug** (10 issue mới số 47–56 + 1 trùng issue số 44) |
 
 - 2 run chính thức (reset SUT mỗi run) **giống hệt nhau**; 1045 request/run, **100% có `X-Student-Id: 23120229`**, host `localhost:3000` (`results/execution-summary.md`, `reports/newman/p05-run{1,2}-20261208-1605.*`).
 - 0 Fail do lỗi test; 59 Fail gom thành 11 bug (`bugs/bug-report.md`). Data-driven: 7 nhóm, 55 iteration.
@@ -78,7 +78,7 @@ CI: mỗi `push` (hoặc **Actions → newman-ci → Run workflow**) dựng SUT 
 ## Link
 
 - CI: [run 1 — all-pass `544dfff`](https://github.com/datkrb/23120229-HW06-API/actions/runs/48034695998) · [run 2 — 1 case fail `7ed9547`](https://github.com/datkrb/23120229-HW06-API/actions/runs/48210775160) · [run 3 — khôi phục `bcc09a6`](https://github.com/datkrb/23120229-HW06-API/actions/runs/48212277583) (`ci/ci-report.md`)
-- Issue: `datkrb/SUT_Issue` — BC-02 trùng issue số 44 (HW05); 10 issue mới **[CHỜ A ĐĂNG]** (link điền vào `bugs/bug-report.md` sau khi đăng).
+- Issue (`datkrb/SUT_Issue`): BC-01 [số 47](https://github.com/datkrb/SUT_Issue/issues/47), BC-03 [số 48](https://github.com/datkrb/SUT_Issue/issues/48), BC-04 [số 49](https://github.com/datkrb/SUT_Issue/issues/49), BC-05 [số 50](https://github.com/datkrb/SUT_Issue/issues/50), BC-06 [số 51](https://github.com/datkrb/SUT_Issue/issues/51), BC-07 [số 52](https://github.com/datkrb/SUT_Issue/issues/52), BC-08 [số 53](https://github.com/datkrb/SUT_Issue/issues/53), BC-09 [số 54](https://github.com/datkrb/SUT_Issue/issues/54), BC-10 [số 55](https://github.com/datkrb/SUT_Issue/issues/55), BC-11 [số 56](https://github.com/datkrb/SUT_Issue/issues/56); BC-02 trùng [số 44](https://github.com/datkrb/SUT_Issue/issues/44) (HW05). Ảnh trang issue: `evidence/issues/issue-47.png` … `issue-56.png`.
 - Report Newman HTML: [`reports/newman/p05-run1-20261208-1605.html`](reports/newman/p05-run1-20261208-1605.html)
 
 **Lưu ý:** report Newman gốc chứa JWT do SUT chạy localhost cấp (DB seed lại mỗi lần chạy, khóa ký nằm trong mã SUT công khai) — giữ nguyên report gốc theo quyết định 2026-12-09; bằng chứng tự soạn (repro, ảnh issue) đều che token.

@@ -1,6 +1,6 @@
 # Bug report — HW06 API Testing (SV 23120229)
 
-> Soạn bởi chat thực hiện B (AI), P08, 2026-12-09, từ 2 run Newman chính thức P05 (`reports/newman/p05-run{1,2}-20261208-1605.*`, giống nhau) và repro tối thiểu `evidence/p05/bug-repro-20261208.json` (token che). Expected theo SRS/spec/OpenAPI đã audit và giả định A1–A15 (SV chấp nhận 2026-12-03), không theo SUT. Mức độ là **đề xuất**, SV duyệt. Nguồn tổng hợp ứng viên: `bugs/bug-candidates.md`. Sinh bởi `_tools/HW06/make_bug_report.py`.
+> Soạn bởi chat thực hiện B (AI), P08, 2026-12-09 (P09: điền issue đã đăng + ảnh trang issue), từ 2 run Newman chính thức P05 (`reports/newman/p05-run{1,2}-20261208-1605.*`, giống nhau) và repro tối thiểu `evidence/p05/bug-repro-20261208.json` (token che). Expected theo SRS/spec/OpenAPI đã audit và giả định A1–A15 (SV chấp nhận 2026-12-03), không theo SUT. Mức độ là **đề xuất**, SV duyệt. Nguồn tổng hợp ứng viên: `bugs/bug-candidates.md`. Sinh bởi `_tools/HW06/make_bug_report.py`.
 
 **Môi trường chung:** EShop `eshop-sut` HEAD `85af3ba` (ttbhanh/eshop-sut), backend Express + SQLite `http://localhost:3000`, Node v22.21.0, Windows 11; Newman 6.2.3 + newman-reporter-htmlextra 1.23.1; SUT khởi động lại (DB seed lại) trước mỗi run chính thức. Mọi request có header `X-Student-Id: 23120229`.
 
@@ -10,17 +10,17 @@
 
 | ID | Tiêu đề | API | Vi phạm | Mức (đề xuất) | Số case fail | Issue |
 |---|---|---|---|---|---|---|
-| BC-01 | POST /api/login trả mật khẩu plaintext và reset_token trong user | `POST /api/login` | SEC-01, SEC-07; OpenAPI `UserPublic` (A6) | Critical / High | 11 | mới, chờ đăng |
+| BC-01 | POST /api/login trả mật khẩu plaintext và reset_token trong user | `POST /api/login` | SEC-01, SEC-07; OpenAPI `UserPublic` (A6) | Critical / High | 11 | [số 47](https://github.com/datkrb/SUT_Issue/issues/47) |
 | BC-02 | Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây) | `POST /api/login` | FR-02 | Major / Medium | 8 | trùng số 44 |
-| BC-03 | POST /api/login thiếu trường hoặc sai kiểu trả 401 thay vì 400 (và bị tính là lần sai) | `POST /api/login` | FR-02 + A1; OpenAPI login 400 | Minor / Medium | 12 | mới, chờ đăng |
-| BC-04 | Body JSON hỏng trả trang HTML kèm stack trace và đường dẫn tuyệt đối máy chủ | `POST /api/login`, `PUT /api/orders/:id/cancel`, `PUT /api/admin/orders/:id/status` | A1 (không lộ lỗi nội bộ), slide API tr.22; OpenAPI `application/json` | Major / Medium | 7 | mới, chờ đăng |
-| BC-05 | Request không có body JSON làm server lỗi 500 TypeError kèm stack trace | `POST /api/login`, `PUT /api/admin/orders/:id/status` | A1 (không bao giờ 5xx) | Major / Medium | 4 | mới, chờ đăng |
-| BC-06 | Token không hợp lệ (giả, sai chữ ký, alg none) trả 403 thay vì 401 | `PUT /api/orders/:id/cancel`, `PUT /api/admin/orders/:id/status` | SEC-02 + A3 | Minor / Low | 9 | mới, chờ đăng |
-| BC-07 | API hủy đơn chấp nhận Authorization: Token <jwt> (không kiểm scheme Bearer) | `PUT /api/orders/:id/cancel` | SEC-02 (spec: `Authorization: Bearer <token>`) | Minor / Low | 1 | mới, chờ đăng |
-| BC-08 | User hủy được đơn đang shipping | `PUT /api/orders/:id/cancel` | FR-10, FR-20 | Major / High | 1 | mới, chờ đăng |
-| BC-09 | Admin chuyển được đơn canceled sang delivered | `PUT /api/admin/orders/:id/status` | FR-10 (`canceled` là trạng thái kết thúc), FR-18 | Major / High | 3 | mới, chờ đăng |
-| BC-10 | Token role user gọi được API admin đổi trạng thái đơn | `PUT /api/admin/orders/:id/status` | FR-12, SEC-03 (OWASP API5:2023) | Critical / High | 6 | mới, chờ đăng |
-| BC-11 | User hủy và admin đổi trạng thái đồng thời đều trả 200 — đơn đã hủy thành shipping (lost update) | `PUT /api/orders/:id/cancel` ‖ `PUT /api/admin/orders/:id/status` | FR-10 | Major / Medium | 1 | mới, chờ đăng |
+| BC-03 | POST /api/login thiếu trường hoặc sai kiểu trả 401 thay vì 400 (và bị tính là lần sai) | `POST /api/login` | FR-02 + A1; OpenAPI login 400 | Minor / Medium | 12 | [số 48](https://github.com/datkrb/SUT_Issue/issues/48) |
+| BC-04 | Body JSON hỏng trả trang HTML kèm stack trace và đường dẫn tuyệt đối máy chủ | `POST /api/login`, `PUT /api/orders/:id/cancel`, `PUT /api/admin/orders/:id/status` | A1 (không lộ lỗi nội bộ), slide API tr.22; OpenAPI `application/json` | Major / Medium | 7 | [số 49](https://github.com/datkrb/SUT_Issue/issues/49) |
+| BC-05 | Request không có body JSON làm server lỗi 500 TypeError kèm stack trace | `POST /api/login`, `PUT /api/admin/orders/:id/status` | A1 (không bao giờ 5xx) | Major / Medium | 4 | [số 50](https://github.com/datkrb/SUT_Issue/issues/50) |
+| BC-06 | Token không hợp lệ (giả, sai chữ ký, alg none) trả 403 thay vì 401 | `PUT /api/orders/:id/cancel`, `PUT /api/admin/orders/:id/status` | SEC-02 + A3 | Minor / Low | 9 | [số 51](https://github.com/datkrb/SUT_Issue/issues/51) |
+| BC-07 | API hủy đơn chấp nhận Authorization: Token <jwt> (không kiểm scheme Bearer) | `PUT /api/orders/:id/cancel` | SEC-02 (spec: `Authorization: Bearer <token>`) | Minor / Low | 1 | [số 52](https://github.com/datkrb/SUT_Issue/issues/52) |
+| BC-08 | User hủy được đơn đang shipping | `PUT /api/orders/:id/cancel` | FR-10, FR-20 | Major / High | 1 | [số 53](https://github.com/datkrb/SUT_Issue/issues/53) |
+| BC-09 | Admin chuyển được đơn canceled sang delivered | `PUT /api/admin/orders/:id/status` | FR-10 (`canceled` là trạng thái kết thúc), FR-18 | Major / High | 3 | [số 54](https://github.com/datkrb/SUT_Issue/issues/54) |
+| BC-10 | Token role user gọi được API admin đổi trạng thái đơn | `PUT /api/admin/orders/:id/status` | FR-12, SEC-03 (OWASP API5:2023) | Critical / High | 6 | [số 55](https://github.com/datkrb/SUT_Issue/issues/55) |
+| BC-11 | User hủy và admin đổi trạng thái đồng thời đều trả 200 — đơn đã hủy thành shipping (lost update) | `PUT /api/orders/:id/cancel` ‖ `PUT /api/admin/orders/:id/status` | FR-10 | Major / Medium | 1 | [số 56](https://github.com/datkrb/SUT_Issue/issues/56) |
 
 Không có Fail nào được phân loại là lỗi test (`results/execution-summary.md` §6, §9). 59 case gate fail + kiểm cứng của case quan sát API2-EXT-005 gom thành 11 bug; một case có thể thuộc nhiều bug (cột Số case fail cộng lại > 59).
 
@@ -34,7 +34,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | SEC-01, SEC-07; OpenAPI `UserPublic` (A6) |
 | Severity / Priority (đề xuất) | Critical / High |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-01.md`, ảnh `evidence/issues/BC-01.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 47](https://github.com/datkrb/SUT_Issue/issues/47) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-47.png`](../evidence/issues/issue-47.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -51,6 +51,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-01](../evidence/issues/BC-01.png)
 
+Ảnh trang GitHub issue số 47 (chụp headless, không đăng nhập):
+
+![issue 47](../evidence/issues/issue-47.png)
+
 ---
 
 ## BC-02 — Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây)
@@ -61,7 +65,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | FR-02 |
 | Severity / Priority (đề xuất) | Major / Medium |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | **Trùng** issue số 44 của `datkrb/SUT_Issue` (HW05) — không tạo mới. Lý do: Issue HW05 BC-P04-1 cùng hành vi: khóa sau 2 lần sai, khóa ~180 s (FR-02), cùng SUT 85af3ba; HW06 tái hiện đúng hành vi đó — không tạo issue mới. |
+| Trạng thái issue | **Trùng** [issue số 44](https://github.com/datkrb/SUT_Issue/issues/44) của `datkrb/SUT_Issue` (HW05) — không tạo mới. Lý do: Issue HW05 BC-P04-1 cùng hành vi: khóa sau 2 lần sai, khóa ~180 s (FR-02), cùng SUT 85af3ba; HW06 tái hiện đúng hành vi đó — không tạo issue mới. |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -87,7 +91,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | FR-02 + A1; OpenAPI login 400 |
 | Severity / Priority (đề xuất) | Minor / Medium |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-03.md`, ảnh `evidence/issues/BC-03.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 48](https://github.com/datkrb/SUT_Issue/issues/48) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-48.png`](../evidence/issues/issue-48.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -105,6 +109,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-03](../evidence/issues/BC-03.png)
 
+Ảnh trang GitHub issue số 48 (chụp headless, không đăng nhập):
+
+![issue 48](../evidence/issues/issue-48.png)
+
 ---
 
 ## BC-04 — Body JSON hỏng trả trang HTML kèm stack trace và đường dẫn tuyệt đối máy chủ
@@ -115,7 +123,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | A1 (không lộ lỗi nội bộ), slide API tr.22; OpenAPI `application/json` |
 | Severity / Priority (đề xuất) | Major / Medium |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-04.md`, ảnh `evidence/issues/BC-04.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 49](https://github.com/datkrb/SUT_Issue/issues/49) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-49.png`](../evidence/issues/issue-49.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -131,6 +139,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-04](../evidence/issues/BC-04.png)
 
+Ảnh trang GitHub issue số 49 (chụp headless, không đăng nhập):
+
+![issue 49](../evidence/issues/issue-49.png)
+
 ---
 
 ## BC-05 — Request không có body JSON làm server lỗi 500 TypeError kèm stack trace
@@ -141,7 +153,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | A1 (không bao giờ 5xx) |
 | Severity / Priority (đề xuất) | Major / Medium |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-05.md`, ảnh `evidence/issues/BC-05.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 50](https://github.com/datkrb/SUT_Issue/issues/50) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-50.png`](../evidence/issues/issue-50.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -157,6 +169,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-05](../evidence/issues/BC-05.png)
 
+Ảnh trang GitHub issue số 50 (chụp headless, không đăng nhập):
+
+![issue 50](../evidence/issues/issue-50.png)
+
 ---
 
 ## BC-06 — Token không hợp lệ (giả, sai chữ ký, alg none) trả 403 thay vì 401
@@ -167,7 +183,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | SEC-02 + A3 |
 | Severity / Priority (đề xuất) | Minor / Low |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-06.md`, ảnh `evidence/issues/BC-06.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 51](https://github.com/datkrb/SUT_Issue/issues/51) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-51.png`](../evidence/issues/issue-51.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -184,6 +200,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-06](../evidence/issues/BC-06.png)
 
+Ảnh trang GitHub issue số 51 (chụp headless, không đăng nhập):
+
+![issue 51](../evidence/issues/issue-51.png)
+
 ---
 
 ## BC-07 — API hủy đơn chấp nhận Authorization: Token <jwt> (không kiểm scheme Bearer)
@@ -194,7 +214,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | SEC-02 (spec: `Authorization: Bearer <token>`) |
 | Severity / Priority (đề xuất) | Minor / Low |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-07.md`, ảnh `evidence/issues/BC-07.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 52](https://github.com/datkrb/SUT_Issue/issues/52) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-52.png`](../evidence/issues/issue-52.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -212,6 +232,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-07](../evidence/issues/BC-07.png)
 
+Ảnh trang GitHub issue số 52 (chụp headless, không đăng nhập):
+
+![issue 52](../evidence/issues/issue-52.png)
+
 ---
 
 ## BC-08 — User hủy được đơn đang shipping
@@ -222,7 +246,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | FR-10, FR-20 |
 | Severity / Priority (đề xuất) | Major / High |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-08.md`, ảnh `evidence/issues/BC-08.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 53](https://github.com/datkrb/SUT_Issue/issues/53) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-53.png`](../evidence/issues/issue-53.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -241,6 +265,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-08](../evidence/issues/BC-08.png)
 
+Ảnh trang GitHub issue số 53 (chụp headless, không đăng nhập):
+
+![issue 53](../evidence/issues/issue-53.png)
+
 ---
 
 ## BC-09 — Admin chuyển được đơn canceled sang delivered
@@ -251,7 +279,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | FR-10 (`canceled` là trạng thái kết thúc), FR-18 |
 | Severity / Priority (đề xuất) | Major / High |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-09.md`, ảnh `evidence/issues/BC-09.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 54](https://github.com/datkrb/SUT_Issue/issues/54) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-54.png`](../evidence/issues/issue-54.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -270,6 +298,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-09](../evidence/issues/BC-09.png)
 
+Ảnh trang GitHub issue số 54 (chụp headless, không đăng nhập):
+
+![issue 54](../evidence/issues/issue-54.png)
+
 ---
 
 ## BC-10 — Token role user gọi được API admin đổi trạng thái đơn
@@ -280,7 +312,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | FR-12, SEC-03 (OWASP API5:2023) |
 | Severity / Priority (đề xuất) | Critical / High |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-10.md`, ảnh `evidence/issues/BC-10.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 55](https://github.com/datkrb/SUT_Issue/issues/55) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-55.png`](../evidence/issues/issue-55.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -298,6 +330,10 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 
 ![BC-10](../evidence/issues/BC-10.png)
 
+Ảnh trang GitHub issue số 55 (chụp headless, không đăng nhập):
+
+![issue 55](../evidence/issues/issue-55.png)
+
 ---
 
 ## BC-11 — User hủy và admin đổi trạng thái đồng thời đều trả 200 — đơn đã hủy thành shipping (lost update)
@@ -308,7 +344,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 | FR/SEC vi phạm | FR-10 |
 | Severity / Priority (đề xuất) | Major / Medium |
 | Môi trường | SUT `85af3ba`, `http://localhost:3000`, Newman 6.2.3; header `X-Student-Id: 23120229` |
-| Trạng thái issue | Mới — chưa trùng issue nào (đối chiếu 46 issue công khai ngày 2026-12-09). Body `bugs/issues/BC-11.md`, ảnh `evidence/issues/BC-11.png`; **chờ chat A đăng** (dry-run đạt). |
+| Trạng thái issue | **Đã đăng** [issue số 56](https://github.com/datkrb/SUT_Issue/issues/56) ngày 2026-12-09 09:41 +07:00 (chat A, SV cho phép 2026-12-08); verify P09: marker, tiêu đề, ảnh raw khớp. Ảnh trang issue [`evidence/issues/issue-56.png`](../evidence/issues/issue-56.png). |
 
 **Bước tái hiện tối thiểu** (token che `eyJhbGciOiJI…(che)`):
 
@@ -325,3 +361,7 @@ Không có Fail nào được phân loại là lỗi test (`results/execution-su
 **Bằng chứng:** repro tag `C11#2 (a) user cancel`, `C11#2 (b) admin shipping`, `C11#2 read-back`, `C11#1 tóm tắt`, `C11#2 tóm tắt`, `C11#3 tóm tắt`, `C11#4 tóm tắt`, `C11#5 tóm tắt`, `C11 tổng`, `C11 đối chứng tuần tự (a) user cancel`, `C11 đối chứng tuần tự (b) admin shipping` trong `evidence/p05/bug-repro-20261208.json`; `reports/newman/p05-run1-20261208-1605.html`; ảnh [`evidence/issues/BC-11.png`](../evidence/issues/BC-11.png).
 
 ![BC-11](../evidence/issues/BC-11.png)
+
+Ảnh trang GitHub issue số 56 (chụp headless, không đăng nhập):
+
+![issue 56](../evidence/issues/issue-56.png)

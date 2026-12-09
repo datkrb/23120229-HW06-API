@@ -1,0 +1,156 @@
+{
+  "taken_at": "2026-12-09T09:42:39+07:00",
+  "mode": "headless chromium, not logged in, read-only GET",
+  "shots": [
+    {
+      "file": "issue-47.png",
+      "id": "BC-01",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/47",
+      "title": "[HW06][SEC-01] POST /api/login trả mật khẩu plaintext và reset_token trong user · Issue #47 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-01 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-01.png",
+          "w": 1112,
+          "h": 348
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-48.png",
+      "id": "BC-03",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/48",
+      "title": "[HW06][FR-02] POST /api/login thiếu trường hoặc sai kiểu trả 401 thay vì 400 (và bị tính là lần sai) · Issue #48 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-03 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-03.png",
+          "w": 1112,
+          "h": 357
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-49.png",
+      "id": "BC-04",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/49",
+      "title": "[HW06][A1] Body JSON hỏng trả trang HTML kèm stack trace và đường dẫn tuyệt đối máy chủ · Issue #49 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-04 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-04.png",
+          "w": 1112,
+          "h": 381
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-50.png",
+      "id": "BC-05",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/50",
+      "title": "[HW06][A1] Request không có body JSON làm server lỗi 500 TypeError kèm stack trace · Issue #50 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-05 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-05.png",
+          "w": 1112,
+          "h": 365
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-51.png",
+      "id": "BC-06",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/51",
+      "title": "[HW06][SEC-02] Token không hợp lệ (giả, sai chữ ký, alg none) trả 403 thay vì 401 · Issue #51 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-06 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-06.png",
+          "w": 1112,
+          "h": 225
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-52.png",
+      "id": "BC-07",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/52",
+      "title": "[HW06][SEC-02] API hủy đơn chấp nhận Authorization: Token <jwt> (không kiểm scheme Bearer) · Issue #52 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-07 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-07.png",
+          "w": 1112,
+          "h": 276
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-53.png",
+      "id": "BC-08",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/53",
+      "title": "[HW06][FR-10] User hủy được đơn đang shipping · Issue #53 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-08 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-08.png",
+          "w": 1112,
+          "h": 282
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-54.png",
+      "id": "BC-09",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/54",
+      "title": "[HW06][FR-10] Admin chuyển được đơn canceled sang delivered · Issue #54 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-09 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-09.png",
+          "w": 1112,
+          "h": 371
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-55.png",
+      "id": "BC-10",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/55",
+      "title": "[HW06][FR-12][SEC-03] Token role user gọi được API admin đổi trạng thái đơn · Issue #55 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-10 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-10.png",
+          "w": 1112,
+          "h": 306
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-56.png",
+      "id": "BC-11",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/56",
+      "title": "[HW06][FR-10] User hủy và admin đổi trạng thái đồng thời đều trả 200 — đơn đã hủy thành shipping (lost update) · Issue #56 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-11 — request/response repro (token che)",
+          "src": "https://raw.githubusercontent.com/datkrb/23120229-HW06-API/main/evidence/issues/BC-11.png",
+          "w": 1112,
+          "h": 629
+        }
+      ],
+      "images_ok": true
+    }
+  ]
+}
