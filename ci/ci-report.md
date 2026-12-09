@@ -1,6 +1,6 @@
 # CI/CD report — Newman trên GitHub Actions (HW06, SV 23120229)
 
-> Khung soạn bởi chat thực hiện B (AI), P06, 2026-12-08. Ô **[CHỜ A PUSH]** được điền sau khi chat A push từng commit và Actions chạy xong.
+> Soạn bởi chat thực hiện B (AI): khung ở P06 (2026-12-08), điền kết quả ở P08 (2026-12-09) sau khi chat A push từng commit C1 → C2 → C3. Repo public: https://github.com/datkrb/23120229-HW06-API
 > Đề §6 (tr.5), §14 (tr.7): cấu hình + 2 run mẫu (1 all-pass, 1 có 1 case fail), có ảnh và link.
 
 ## 1. Mục đích
@@ -62,11 +62,11 @@ Giới hạn:
 
 Chat A push **từng commit một** và chờ Actions chạy xong mới push commit kế tiếp:
 
-| # | Commit | Nội dung | Kỳ vọng | Kết quả local (mô phỏng) | Hash | Link run | Ảnh |
+| # | Commit | Nội dung | Kỳ vọng | Kết quả local (mô phỏng) | Hash | Run GitHub Actions | Ảnh |
 |---|---|---|---|---|---|---|---|
-| C1 | `ci: newman github actions (all-pass sample)` | workflow + `ci/ci-cases.txt` (102 ID) + collection CI | **all-pass** (xanh) | 102 case, 1758 assertion, **0 fail**, 0 blocked, 672 request, 100% header (16:48) | xem checkpoint `EXEC-P06-001` | [CHỜ A PUSH] | [CHỜ A PUSH] |
-| C2 | `ci: add one failing case API2-AI-003 (sample red run)` | thêm đúng 1 ID `API2-AI-003` + sinh lại collection CI | **đúng 1 case fail** (đỏ) | 103 case, 1780 assertion, **2 assertion fail, cùng 1 case `API2-AI-003`**, 0 blocked, 681 request, 100% header (16:50) | xem checkpoint | [CHỜ A PUSH] | [CHỜ A PUSH] |
-| C3 | `ci: restore green regression set` | bỏ ID đó; `ci/ci-cases.txt` và collection CI trở về giống C1 | **khôi phục** (xanh) | giống C1 (tệp trùng từng byte) | xem checkpoint | [CHỜ A PUSH] | [CHỜ A PUSH] |
+| C1 | `ci: newman github actions (all-pass sample)` | workflow + `ci/ci-cases.txt` (102 ID) + collection CI | **all-pass** | 102 case, 1758 assertion, 0 fail (16:48) | `544dfff` | run #1 **success** — [48034695998](https://github.com/datkrb/23120229-HW06-API/actions/runs/48034695998) (2026-12-08 16:57 +07, 1m 8s) | [run-1-C1-544dfff.png](../evidence/ci/run-1-C1-544dfff.png) |
+| C2 | `ci: add one failing case API2-AI-003 (sample red run)` | thêm đúng 1 ID `API2-AI-003` + sinh lại collection CI | **đúng 1 case fail** | 103 case, 1780 assertion, 2 assertion fail cùng `API2-AI-003` (16:50) | `7ed9547` | run #2 **failure** — [48210775160](https://github.com/datkrb/23120229-HW06-API/actions/runs/48210775160) (2026-12-09 09:09 +07, 1m 9s): 681 request, 1780 assertion, **2 assertion fail đều thuộc `API2-AI-003`**; step "Chạy Newman" fail, artifact vẫn upload | [run-2-C2-7ed9547.png](../evidence/ci/run-2-C2-7ed9547.png) |
+| C3 | `ci: restore green regression set` | bỏ ID đó, trở về như C1 | **khôi phục** (xanh) | giống C1 (tệp trùng byte) | `bcc09a6` | run #3 **success** — [48212277583](https://github.com/datkrb/23120229-HW06-API/actions/runs/48212277583) (2026-12-09 09:20 +07, 1m 0s) | [run-3-C3-bcc09a6.png](../evidence/ci/run-3-C3-bcc09a6.png) |
 
 Vì sao chọn **API2-AI-003** làm case fail mẫu:
 
@@ -79,7 +79,22 @@ Vì sao chọn **API2-AI-003** làm case fail mẫu:
 
 ## 5. Kết quả trên GitHub Actions
 
-[CHỜ A PUSH]: thời gian chạy, số request/assertion, số fail lấy từ log Actions, link artifact, ảnh trang run (SV hoặc B chụp ở bước sau).
+Nguồn: API công khai của GitHub (không token) — `actions/runs/<id>`, `/jobs`, `/artifacts`, `check-runs/<job>/annotations` (bản lưu `_tools/HW06/work/p08/`), ảnh chụp headless không đăng nhập (`evidence/ci/shots.json`), và số liệu Newman của run #2 do chat A đọc từ log job bằng token.
+
+| Run | Commit | Kết luận | Job `newman` | Step fail | Artifact (kích thước) |
+|---|---|---|---|---|---|
+| #1 | `544dfff` | success | 09:57:33Z → 09:58:38Z | — | `newman-report-1` (1.83 MB) |
+| #2 | `7ed9547` | **failure** | 02:09:38Z → 02:10:43Z | 8 "Chạy Newman (collection CI + env local)"; annotation "Process completed with exit code 1." | `newman-report-2` (1.87 MB) |
+| #3 | `bcc09a6` | success | 02:20:34Z → 02:21:32Z | — | `newman-report-3` (1.83 MB) |
+
+- Các step "Lưu log backend SUT", "Upload report Newman (artifact)", "Dừng backend SUT" đều **success ở cả run #2** → `if: always()` hoạt động.
+- Run #2 khớp mô phỏng local trạng thái C2 (681 request, 1780 assertion, 2 assertion fail cùng case `API2-AI-003`, BC-08).
+- Annotation cảnh báo chung cả 3 run: `actions/checkout@v4`, `setup-node@v4`, `upload-artifact@v4` nhắm Node.js 20 (đã bị ép chạy Node 24) — không ảnh hưởng kết quả; có thể nâng phiên bản action sau.
+- Trang repo public: [evidence/repo/repo-public.png](../evidence/repo/repo-public.png).
+
+**Giới hạn:** tải artifact (`/actions/artifacts/<id>/zip` → HTTP 401) và log job (`/jobs/<id>/logs` → 403) cần đăng nhập, nên B **không** tải được report HTML/JUnit của run; annotation công khai chỉ có "exit code 1", không nêu tên case. Việc "đúng 1 case fail = `API2-AI-003`" trên Actions dựa vào log job chat A đọc bằng token + mô phỏng local (`_tools/HW06/work/p06/p06-ci-c2-20261208-1650.*`). SV đăng nhập GitHub có thể tải artifact `newman-report-2` để xem `newman-ci.html`.
+
+**Token trong report:** report Newman gốc (P05 và artifact CI) có JWT do SUT chạy localhost cấp (DB seed lại mỗi lần chạy, khóa ký nằm trong mã SUT công khai) — chat A quyết định giữ report gốc (2026-12-09); bằng chứng do B tự soạn (repro, ảnh issue) đều che token.
 
 ## 6. Bằng chứng local
 

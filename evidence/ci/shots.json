@@ -1,0 +1,47 @@
+{
+  "taken_at": "2026-12-09T09:24:03+07:00",
+  "mode": "headless chromium, not logged in, read-only GET",
+  "repo": "https://github.com/datkrb/23120229-HW06-API",
+  "shots": [
+    {
+      "file": "evidence/repo/repo-public.png",
+      "url": "https://github.com/datkrb/23120229-HW06-API",
+      "status": 200,
+      "public_label": true,
+      "title": "GitHub - datkrb/23120229-HW06-API: HW06 API Testing (Postman + Newman + GitHub Actions) — student 23120229, EShop SUT · GitHub"
+    },
+    {
+      "file": "evidence/ci/run-1-C1-544dfff.png",
+      "url": "https://github.com/datkrb/23120229-HW06-API/actions/runs/48034695998",
+      "status": 200,
+      "commit": "544dfff",
+      "text_success": true,
+      "text_failure": false,
+      "has_artifact": true,
+      "artifact": "newman-report-1",
+      "exit_code_1": false
+    },
+    {
+      "file": "evidence/ci/run-2-C2-7ed9547.png",
+      "url": "https://github.com/datkrb/23120229-HW06-API/actions/runs/48210775160",
+      "status": 200,
+      "commit": "7ed9547",
+      "text_success": false,
+      "text_failure": true,
+      "has_artifact": true,
+      "artifact": "newman-report-2",
+      "exit_code_1": true
+    },
+    {
+      "file": "evidence/ci/run-3-C3-bcc09a6.png",
+      "url": "https://github.com/datkrb/23120229-HW06-API/actions/runs/48212277583",
+      "status": 200,
+      "commit": "bcc09a6",
+      "text_success": true,
+      "text_failure": false,
+      "has_artifact": true,
+      "artifact": "newman-report-3",
+      "exit_code_1": false
+    }
+  ]
+}
