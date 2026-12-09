@@ -46,7 +46,7 @@
 ## C. Ô chờ trong tài liệu nộp (tự động)
 
 <!-- PENDING-START -->
-Sinh lúc 2026-12-09T09:35:27+07:00 bằng `_tools/HW06/list_pending.py`. **Tổng: 28 ô.**
+Sinh lúc 2026-12-09T09:38:52+07:00 bằng `_tools/HW06/list_pending.py`. **Tổng: 28 ô.**
 
 | Tệp:dòng | Ô | Ngữ cảnh |
 |---|---|---|
@@ -58,7 +58,7 @@ Sinh lúc 2026-12-09T09:35:27+07:00 bằng `_tools/HW06/list_pending.py`. **Tổ
 | `report.md:77` | [CHỜ SV] | - **[CHỜ SV]** ảnh Postman Console thể hiện header (`evidence/screenshots/postman-console-x-student-id.png`; đề §11, AI không chụp thay). |
 | `report.md:141` | [CHỜ SV] | Audit API 3 có 0 INVALID trên 70 case: tỉ lệ VALID cao bất thường, xem §11 bài học 3. **[CHỜ SV]** kiểm lại một mẫu case VALID của API 3. |
 | `report.md:196` | [CHỜ A ĐĂNG] | - **[CHỜ A ĐĂNG]** Chat A push ảnh rồi đăng 10 issue (SV đã cho phép 2026-12-08). Sau đó chụp trang issue → `evidence/issues/github/` và điền link vào |
-| `report.md:246` | [SV VẼ] | - **Sơ đồ:** `generator/diagram.png` — **[SV VẼ]** theo [`generator/diagram-brief.md`](generator/diagram-brief.md). Đề §11 yêu cầu sơ đồ tự vẽ; AI khô |
+| `report.md:246` | [SV VẼ] | - **Sơ đồ:** `generator/diagram.png` — **[SV VẼ]** theo `generator/diagram-brief.md`. Đề §11 yêu cầu sơ đồ tự vẽ; AI không vẽ. |
 | `report.md:251` | [CHỜ SV] | - **Video demo:** tùy chọn, **[CHỜ SV]** quyết định có quay hay không. |
 | `report.md:286` | [SV VẼ] | / Sơ đồ + pseudocode generator / `generator/diagram.png` **[SV VẼ]**, `generator/pseudocode.md` / |
 | `ai-audit.md:10` | [CHỜ SV] | / Human review của sinh viên / **[CHỜ SV]** — sinh viên đọc, sửa nếu cần và xác nhận toàn bộ báo cáo này (`review/final-student-checklist.md`) / |
