@@ -1,0 +1,31 @@
+Vai trò: Chat thực hiện. HW06 — bước P06 (tiếp nối P05, cùng quy ước, cùng thư mục log `HW06/ai-log/execution/chat-b/`, ID `EXEC-P06-001`…). Prompt này do AI điều phối (Claude Code, chat A) soạn và gửi.
+
+Chat A đã kiểm tra P05 và chấp nhận (commit `17104a0…f10c373`; 2 run giống hệt 102 pass / 59 fail / 13 observed; 100% `X-Student-Id`; 11 bug candidate). Quyết định của chat A cho các mục "cần quyết" ở P05: C11 giữ case quan sát (`gate: false`) nhưng vẫn là bug candidate kèm repro; API3-EXT-002 giữ chung C10; API1-AI-013 giữ expected 400 theo A15; JSON report `.json.gz` chấp nhận. Ghi các quyết định này vào `results/execution-summary.md`/`bugs/bug-candidates.md` (thay "cần SV/chat A quyết" bằng quyết định + ngày).
+
+Sinh viên đã giao: chat A tạo repo public **`datkrb/23120229-HW06-API`** và push. Repo = nội dung thư mục `HW06/` (root repo = `HW06/`). Bạn chuẩn bị commit; **không push, không tạo repo**.
+
+Bước này (P06 — CI/CD đề §6 tr.5 + P07 — generator đề §7; gộp để giảm vòng):
+
+**Phần A — CI/CD**
+1. **Collection CI** sinh từ cùng generator: `postman/HW06-23120229.ci.postman_collection.json` = `00 Setup` + đúng 102 case gate pass ổn định ở P05 §7 (danh sách đặt trong `ci/ci-cases.txt`, một ID một dòng; generator đọc tệp này). Không đổi assertion so với collection đầy đủ.
+2. **Workflow** `.github/workflows/newman-ci.yml` (trigger `push` + `workflow_dispatch`): checkout repo bài; checkout `ttbhanh/eshop-sut` (public) vào thư mục con; Node 22; `npm ci` backend SUT; khởi động backend nền, chờ `:3000` (timeout có log); `npm ci` repo bài; chạy Newman collection CI + env local với `-r cli,htmlextra,junit,json`; upload report làm artifact (luôn chạy kể cả khi fail); job fail nếu Newman có assertion fail. Không secret nào. Kiểm workflow bằng cách đọc lại + parse YAML (`check_openapi.js` hoặc `yaml` global); `actionlint` không có thì ghi giới hạn.
+3. **Kiểm local trước** (mô phỏng bước CI trên máy): reset SUT → chạy collection CI → **0 fail**; rồi thêm đúng 1 case gate đang fail vì bug thật (đề xuất `API2-AI-003` — user hủy được đơn `shipping`, BC-08, FR-10; đổi nếu có lý do) → chạy lại → **đúng 1 case fail**, các case khác pass. Report local để `_tools/HW06/work/p06/`.
+4. **Ba commit liên tiếp trên `main`** (hash ghi lại để chat A push từng commit một, mỗi lần chờ Actions chạy xong):
+   - C1 `ci: newman github actions (all-pass sample)` — workflow + collection CI 102 case.
+   - C2 `ci: add one failing case API2-AI-003 (sample red run)` — chỉ thêm 1 ID vào `ci/ci-cases.txt` + sinh lại collection CI.
+   - C3 `ci: restore green regression set` — bỏ ID đó, trở về như C1 (để `main` cuối cùng xanh). Ghi rõ trong report: C1 = all-pass, C2 = đúng 1 fail, C3 = khôi phục.
+   - Các commit tài liệu của bước này đặt **trước** C1 (để C1–C3 là ba commit cuối, push theo thứ tự).
+5. `ci/ci-report.md` (khung): mục đích, cách chạy, ma trận run (commit | hash | kỳ vọng | kết quả | link run | ảnh) với ô link/ảnh để trống `[CHỜ A PUSH]`, giải thích trung thực vì sao CI chỉ chạy tập 102 case (full suite có 59 fail do bug thật — liên kết `results/execution-summary.md`). Sau khi A push, bạn sẽ được nhờ điền link + chụp trang Actions (headless) ở bước sau.
+6. **Kiểm an toàn trước push** (ghi kết quả vào `_tools/HW06/work/p06/prepush-scan.md`): tệp >50 MB; secret/token/cookie; email cá nhân hoặc tên người khác trong nội dung đã commit và trong tác giả commit (`git log --format='%an %ae'` — chỉ báo, không tự viết lại lịch sử); tài liệu chat A (`docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/`) và PDF đề **không** nằm trong repo (đề xuất thêm vào `.gitignore` nếu cần, commit riêng). Có vấn đề → dừng, báo trong checkpoint, không push.
+
+**Phần B — AI test generator (đề §7)**
+7. `generator/pseudocode.md` (hoặc `.py` dạng pseudocode chạy-được-một-phần): mô tả đúng pipeline đã dùng thật ở HW06 — input (spec, SRS, OpenAPI đã audit, giả định A#) → 5 bước prompt cô lập (partition → state → security → schema → gộp case) → audit V/I/INC → extend → case JSON → generator collection → Newman/CI → triage. Có kiểu dữ liệu từng bước, điểm con người duyệt, quy tắc oracle/quan sát/blocked, và bài học (lỗi prompt bước 5 ở API 1). Tham chiếu script thật (`build_collection.js`, `ai_draft_table_to_json.py`, `triage_p05.js`…).
+8. `generator/diagram-brief.md`: danh sách thành phần, luồng dữ liệu và điểm duyệt để **SV tự vẽ** sơ đồ (đề §11 — AI không vẽ, không sinh ảnh/Mermaid sơ đồ). Ô ảnh `generator/diagram.png` để `[SV VẼ]`.
+9. **Agent Skill tái sử dụng** (khuyến khích): `skills/api-test-generation-postman/SKILL.md` (+ `references/` nếu cần) — tên theo năng lực, không theo HW; mô tả khi nào dùng, quy trình 5 bước, mẫu prompt từng bước (lấy từ prompt thật đã sửa lỗi bước 5), checklist audit, quy ước case JSON 14 trường, cách sinh collection/CI. Ghi chú video demo skill là của SV (tùy chọn).
+10. Cập nhật `postman/features.md` (thêm GitHub Actions/Newman CI, junit), `working-context.md`, `submission-manifest.md`.
+
+Không: push, tạo repo, đăng issue, sửa SUT, đổi expected, vẽ sơ đồ, viết lại lịch sử git, cài gói mới (ngoài `package.json` hiện có).
+
+Tiêu chí kiểm tra: collection CI đúng 102 case từ `ci/ci-cases.txt`; workflow parse OK, không secret, upload artifact; local: C1-state 0 fail, C2-state đúng 1 fail; C1/C2/C3 là ba commit cuối, hash rõ; prepush scan sạch hoặc nêu rõ vấn đề; pseudocode khớp pipeline thật; diagram-brief không phải sơ đồ; skill có cấu trúc dùng lại được.
+AI log: thêm `EXEC-P06-001`… (prompt nguyên văn này, output nguyên văn của bạn), thời gian thật Asia/Saigon, `partial` + `missing` nếu thiếu.
+Checkpoint: tệp tạo/sửa, kết quả local C1/C2, hash C1/C2/C3 + hash trước C1, kết quả prepush scan, kích thước repo (`git count-objects -vH`), giới hạn, việc của SV, log ID. Dừng sau P06.
