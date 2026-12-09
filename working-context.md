@@ -1,13 +1,13 @@
 # HW06 — Working context
 
-Cập nhật bởi chat thực hiện B sau P06, 2026-12-08 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+Cập nhật bởi chat thực hiện B sau P08, 2026-12-09 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
 
 ## Vai trò hai chat
 
 - Chế độ: thực hiện (two-chat workflow, skill `software-testing-ai-first`).
 - Chat A (phân tích/điều phối): Claude Code session `local_77d4195b-04cf-4afc-87f2-4042d3e1ee61`. Tài liệu của A: `docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/` — **chưa commit, A quyết định**.
 - Chat B (thực hiện, chat này): Claude Code, model Opus 5.5; ID theo `docs/prompt-plan.md` của A là `local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642` (hw06-exec) — B chưa tự xác minh ID. Log B: `ai-log/execution/chat-b/`.
-- Prompt cuối đã nhận/hoàn thành: **P06 CI/CD (GitHub Actions + collection CI) + P07 generator (pseudocode, brief sơ đồ, skill)** — completed (chờ A đối soát và push C1→C2→C3). P00–P05 đã được A chấp nhận.
+- Prompt cuối đã nhận/hoàn thành: **P08 (bước cuối): CI report hoàn chỉnh, bug report + chuẩn bị issue, report, AI audit, critique nháp, Excel, README, PDF, ZIP xem trước** — completed (chờ A đối soát, push, đăng issue). P00–P06 đã được A chấp nhận.
 
 ## Đề, quy định, đặc tả
 
@@ -33,11 +33,12 @@ Cập nhật bởi chat thực hiện B sau P06, 2026-12-08 (Asia/Saigon). Hỗ 
 | P04 API 2 + API 3 bản AI đầu, audit, sửa, extend | completed (chờ A đối soát) | API 2: `ai-draft/api2-cancel/` (43 case, 11 quan sát), `audit/api2-cancel-audit.md` (VALID 37/INVALID 1/INCOMPLETE 5), `testcases/api2-cancel.cases.json/.md` (49 case: ai 37, ai-fixed 6, extended 6; gate 39; dropped 1), `api2-cancel-extend-why-missed.md`. API 3: `ai-draft/api3-admin-status/` (70 case, 4 quan sát, đủ 25 cặp), `audit/api3-admin-status-audit.md` (VALID 66/INVALID 0/INCOMPLETE 4), `testcases/api3-admin-status.cases.json/.md` (75 case: ai 66, ai-fixed 4, extended 5; gate 71), `api3-admin-status-extend-why-missed.md`. OpenAPI F1/F2 0.4.1 (`openapi-audit.md` §F, `evidence/setup/check-openapi-p04-api{2,3}.txt`); `review/p04-student-checklist.md` |
 | P05 thực thi Newman | completed (chờ A đối soát) | collection sinh từ case JSON (`postman/HW06-23120229.postman_collection.json`, 174 case: API1 51, API2 48, API3 75; 436 request; `postman/case-map.md`), data-driven `postman/data/*.json` (7 nhóm, 55 iteration), 2 run chính thức `reports/newman/p05-run{1,2}-20261208-1605.*` (giống nhau; pass 102, fail 59, observed 13, blocked 0; 1045 request/run, 100% `X-Student-Id`), DD `reports/newman/p05-dd-*`, triage `results/execution-summary.md` + `.json` (0 test error; 102 case gate pass cả 2 run cho CI), `bugs/bug-candidates.md` (BC-01…BC-11) + `evidence/p05/bug-repro-20261208.json`, `postman/features.md`, `review/p05-student-checklist.md` |
 | P06 CI + generator | completed (chờ A push) | `.github/workflows/newman-ci.yml`; `ci/ci-cases.txt` (102 ID) + `postman/HW06-23120229.ci.postman_collection.json` (sinh từ generator, folder case giống hệt bản đầy đủ); `ci/ci-report.md` (khung, link/ảnh chờ push); local `_tools/HW06/work/p06/` (C1 0 fail; C2 đúng 1 case fail API2-AI-003); `generator/pseudocode.md`, `generator/diagram-brief.md` (SV vẽ `diagram.png`); `skills/api-test-generation-postman/`; prepush scan `_tools/HW06/work/p06/prepush-scan.md`; quyết định P05 của A ghi vào `results/execution-summary.md` §9, `bugs/bug-candidates.md` BC-11 |
+| P08 hoàn thiện nộp | completed (chờ A push + đăng issue) | `ci/ci-report.md` (3 run, ảnh `evidence/ci/`, `evidence/repo/`); `bugs/bug-report.md`, `bugs/issues/BC-xx.md` (10 mới, BC-02 trùng issue số 44), `evidence/issues/BC-xx.png`; `report.md`, `ai-audit.md`, `ai-critique.md` (nháp), `README.md`, `testcases/23120229_HW06_testcases.xlsx`, `git-log.txt`, `pdf/`; ZIP xem trước `D:/KI7/testing/HW06-submission/`; `review/final-student-checklist.md` |
 
 
 ## Hạ tầng
 
-- Repo bài nộp: `D:/KI7/testing/HW06` (git local, branch `main`); repo public `datkrb/23120229-HW06-API` do chat A tạo/push (B không thêm remote, không push). Tác giả commit dùng email cá nhân SV → xem prepush scan. `.gitignore`: `node_modules/`, scratch/tmp; không ignore report Newman.
+- Repo bài nộp: `D:/KI7/testing/HW06` (git local, branch `main`); repo public `datkrb/23120229-HW06-API` do chat A tạo/push; remote `origin` đã có (A thêm), B không push. Tác giả commit dùng email cá nhân SV → xem prepush scan. `.gitignore`: `node_modules/`, scratch/tmp; không ignore report Newman.
 - SUT: reset bằng `powershell -NoProfile -ExecutionPolicy Bypass -File _tools/HW06/reset_sut.ps1 -Log <log>` (stop → start → chờ :3000 → kiểm 5 sản phẩm; tệp UTF-8 có BOM cho PowerShell 5.1). Lần reset cuối 2026-12-03 ~10:44 trước smoke P01; DB hiện chứa dữ liệu smoke + negative self-test → reset trước run chính thức.
 - Git SUT đọc bằng `git -c safe.directory=D:/KI7/testing/eshop-sut …` (repo owner khác; không đổi config global). Baseline trước/sau P00: `_tools/HW06/work/sut-baseline/{before,after}.txt` — giống nhau (HEAD `85af3ba`; thay đổi có sẵn từ trước: `backend/database.sqlite`, `frontend-mobile/App.js`; untracked `.gitignore`, `LOCAL_SETUP.md`, `start.ps1`, `stop.ps1`). Hash `server.js`, `database.js`, `App.js` không đổi.
 - Script `_tools/HW06/`: `extract_pdf_pages.py` (text PDF theo trang), `probe_contract.py` (probe 3 API + precondition, che JWT), `recheck_canceled_final.py`, `recheck_canceled_final2.py` (kiểm lại canceled là final), `jwt_claims.py` (in claim JWT), `check_openapi.js` (parse YAML bằng `yaml` 2.8.2 có sẵn ở npm global + kiểm `$ref`); P01: `probe_lockout.py`, `reset_sut.ps1`, `build_collection.js` (sinh collection/env/data template từ `openapi.yaml`; `--negative-selftest` sinh bản tạm có ca âm), `newman_report_check.js` (đọc JSON report: header coverage, host, assertion); P02: `subagent_step_extract.py` (trích prompt/output/tool_use một lượt từ transcript subagent), `build_ai_draft_step.py` (ghép `ai-draft/.../stepN-*.md`, kiểm prompt gửi = prompt nhận), `ai_draft_table_to_json.py` (bảng case Markdown → JSON, kiểm cột/ID); P03: `build_api1_p03.py --stage audit|fixed|extended` (dữ liệu audit/sửa/extend API 1 → audit md, cases json/md, why-missed). Prompt đã gửi lưu `_tools/HW06/work/p02/stepN.prompt.txt`. Output tạm `_tools/HW06/work/` (`api-probe/`, `newman-smoke/`, `sut-baseline/`, `sources/`).
@@ -83,6 +84,12 @@ Cập nhật bởi chat thực hiện B sau P06, 2026-12-08 (Asia/Saigon). Hỗ 
 - Workflow pin SUT `85af3ba`; không secret; artifact `newman-report-<run>`; `actionlint` không có trên máy → chỉ parse YAML.
 - Quyết định A cho P05 (2026-12-08): C11 giữ quan sát; API3-EXT-002 chung C10; API1-AI-013 giữ 400 (A15); JSON `.json.gz` chấp nhận.
 
+## P08 — ghi chú kỹ thuật
+
+- Script mới `_tools/HW06/`: `shoot_ci.js` (chụp repo + run Actions headless), `issue_evidence_p08.py` (HTML bằng chứng + body issue từ repro thật), `render_issue_png.js`, `publish_issues.py` (dry-run/publish/verify), `make_bug_report.py`, `make_excel.py` (chạy không `-I` vì openpyxl ở user site), `count_words.py`, `list_pending.py`, `render_pdfs.py` + `print_pdfs.js` (sao chép HW05), `export_git_log.py`, `package_submission.py`.
+- Actions: artifact/log cần đăng nhập (401/403) → không tải được; annotation công khai chỉ "exit code 1".
+- Issue body tránh `#số` ngoài code (GitHub tự liên kết) — dry-run kiểm.
+
 ## Bước kế tiếp (đề xuất, A quyết định)
 
-- Chat A push từng commit C1 → C2 → C3 (chờ Actions xong mỗi lần); B điền link run + chụp trang Actions vào `ci/ci-report.md`, commit AI log `EXEC-P06-001`. Quyết định trước push: email tác giả commit, JWT trong report Newman gốc. P08: kiểm trùng BC-01…BC-11 với `datkrb/SUT_Issue` (BC-02 ≈ #44).
+- Chat A push các commit P08 (ảnh issue lên main) → `publish_issues.py publish` → `verify`; chụp trang issue (`evidence/issues/github/`), điền link `bugs/bug-report.md` (`make_bug_report.py` đọc receipts). SV làm `review/final-student-checklist.md`; sau khi SV chốt điểm: xuất lại git log, PDF, ZIP cuối.
