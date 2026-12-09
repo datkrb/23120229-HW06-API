@@ -1,13 +1,13 @@
 # HW06 — Working context
 
-Cập nhật bởi chat thực hiện B sau P08, 2026-12-09 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+Cập nhật bởi chat thực hiện B sau P09, 2026-12-09 (Asia/Saigon). Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
 
 ## Vai trò hai chat
 
 - Chế độ: thực hiện (two-chat workflow, skill `software-testing-ai-first`).
 - Chat A (phân tích/điều phối): Claude Code session `local_77d4195b-04cf-4afc-87f2-4042d3e1ee61`. Tài liệu của A: `docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/` — **chưa commit, A quyết định**.
 - Chat B (thực hiện, chat này): Claude Code, model Opus 5.5; ID theo `docs/prompt-plan.md` của A là `local_d719ec01-8eb6-4a58-8d04-2cc3e8a34642` (hw06-exec) — B chưa tự xác minh ID. Log B: `ai-log/execution/chat-b/`.
-- Prompt cuối đã nhận/hoàn thành: **P08 (bước cuối): CI report hoàn chỉnh, bug report + chuẩn bị issue, report, AI audit, critique nháp, Excel, README, PDF, ZIP xem trước** — completed (chờ A đối soát, push, đăng issue). P00–P06 đã được A chấp nhận.
+- Prompt cuối đã nhận/hoàn thành: **P09: verify 10 issue đã đăng (số 47–56), điền link, chụp ảnh trang issue, sinh lại git log/PDF/Excel/ZIP xem trước** — completed (chờ A đối soát + push). P00–P08 đã được A chấp nhận; A đã push `735610a`.
 
 ## Đề, quy định, đặc tả
 
@@ -33,7 +33,8 @@ Cập nhật bởi chat thực hiện B sau P08, 2026-12-09 (Asia/Saigon). Hỗ 
 | P04 API 2 + API 3 bản AI đầu, audit, sửa, extend | completed (chờ A đối soát) | API 2: `ai-draft/api2-cancel/` (43 case, 11 quan sát), `audit/api2-cancel-audit.md` (VALID 37/INVALID 1/INCOMPLETE 5), `testcases/api2-cancel.cases.json/.md` (49 case: ai 37, ai-fixed 6, extended 6; gate 39; dropped 1), `api2-cancel-extend-why-missed.md`. API 3: `ai-draft/api3-admin-status/` (70 case, 4 quan sát, đủ 25 cặp), `audit/api3-admin-status-audit.md` (VALID 66/INVALID 0/INCOMPLETE 4), `testcases/api3-admin-status.cases.json/.md` (75 case: ai 66, ai-fixed 4, extended 5; gate 71), `api3-admin-status-extend-why-missed.md`. OpenAPI F1/F2 0.4.1 (`openapi-audit.md` §F, `evidence/setup/check-openapi-p04-api{2,3}.txt`); `review/p04-student-checklist.md` |
 | P05 thực thi Newman | completed (chờ A đối soát) | collection sinh từ case JSON (`postman/HW06-23120229.postman_collection.json`, 174 case: API1 51, API2 48, API3 75; 436 request; `postman/case-map.md`), data-driven `postman/data/*.json` (7 nhóm, 55 iteration), 2 run chính thức `reports/newman/p05-run{1,2}-20261208-1605.*` (giống nhau; pass 102, fail 59, observed 13, blocked 0; 1045 request/run, 100% `X-Student-Id`), DD `reports/newman/p05-dd-*`, triage `results/execution-summary.md` + `.json` (0 test error; 102 case gate pass cả 2 run cho CI), `bugs/bug-candidates.md` (BC-01…BC-11) + `evidence/p05/bug-repro-20261208.json`, `postman/features.md`, `review/p05-student-checklist.md` |
 | P06 CI + generator | completed (chờ A push) | `.github/workflows/newman-ci.yml`; `ci/ci-cases.txt` (102 ID) + `postman/HW06-23120229.ci.postman_collection.json` (sinh từ generator, folder case giống hệt bản đầy đủ); `ci/ci-report.md` (khung, link/ảnh chờ push); local `_tools/HW06/work/p06/` (C1 0 fail; C2 đúng 1 case fail API2-AI-003); `generator/pseudocode.md`, `generator/diagram-brief.md` (SV vẽ `diagram.png`); `skills/api-test-generation-postman/`; prepush scan `_tools/HW06/work/p06/prepush-scan.md`; quyết định P05 của A ghi vào `results/execution-summary.md` §9, `bugs/bug-candidates.md` BC-11 |
-| P08 hoàn thiện nộp | completed (chờ A push + đăng issue) | `ci/ci-report.md` (3 run, ảnh `evidence/ci/`, `evidence/repo/`); `bugs/bug-report.md`, `bugs/issues/BC-xx.md` (10 mới, BC-02 trùng issue số 44), `evidence/issues/BC-xx.png`; `report.md`, `ai-audit.md`, `ai-critique.md` (nháp), `README.md`, `testcases/23120229_HW06_testcases.xlsx`, `git-log.txt`, `pdf/`; ZIP xem trước `D:/KI7/testing/HW06-submission/`; `review/final-student-checklist.md` |
+| P08 hoàn thiện nộp | completed, A chấp nhận; đã push `735610a`; issue số 47–56 đã đăng | `ci/ci-report.md` (3 run, ảnh `evidence/ci/`, `evidence/repo/`); `bugs/bug-report.md`, `bugs/issues/BC-xx.md` (10 mới, BC-02 trùng issue số 44), `evidence/issues/BC-xx.png`; `report.md`, `ai-audit.md`, `ai-critique.md` (nháp), `README.md`, `testcases/23120229_HW06_testcases.xlsx`, `git-log.txt`, `pdf/`; ZIP xem trước `D:/KI7/testing/HW06-submission/`; `review/final-student-checklist.md` |
+| P09 issue + đóng gói lại | completed (chờ A push) | `bugs/bug-report.md` (link issue), `bugs/issues/publication-receipts.json`, `evidence/issues/issue-47…56.png`, `report.md` §7, `README.md`, Excel, `pdf/`, `git-log.txt`, ZIP xem trước |
 
 
 ## Hạ tầng
@@ -92,4 +93,4 @@ Cập nhật bởi chat thực hiện B sau P08, 2026-12-09 (Asia/Saigon). Hỗ 
 
 ## Bước kế tiếp (đề xuất, A quyết định)
 
-- Chat A push các commit P08 (ảnh issue lên main) → `publish_issues.py publish` → `verify`; chụp trang issue (`evidence/issues/github/`), điền link `bugs/bug-report.md` (`make_bug_report.py` đọc receipts). SV làm `review/final-student-checklist.md`; sau khi SV chốt điểm: xuất lại git log, PDF, ZIP cuối.
+- Chat A push các commit P09. SV làm `review/final-student-checklist.md`; khi SV chốt điểm thì chạy `export_git_log.py` + `package_submission.py --grade NNN --final`.
